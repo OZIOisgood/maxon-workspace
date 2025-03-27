@@ -1,0 +1,56 @@
+stages:
+  - build
+  - test
+  - package-build
+  - package-test
+  - infra
+  - deploy
+  - acceptance
+  - publish
+  - infra-prod
+  - production
+
+# Global cache configuration for dependencies and pnpm store
+variables:
+  CACHE_KEY: "${CI_COMMIT_REF_SLUG}"
+
+cache:
+  key: "$CACHE_KEY"
+  paths:
+    - node_modules/
+    - .pnpm-store/
+
+build:
+  stage: build
+  image: node:alpine
+  before_script:
+    # Install pnpm globally
+    - npm install -g pnpm
+
+    # Install dependencies
+    - pnpm install --frozen-lockfile
+  script:
+    # Build all projects
+    - pnpm nx run-many --target=build --all
+  artifacts:
+    # Save build output (adjust 'dist/' if your output folder is different) and caches for later stages
+    paths:
+      - dist/
+      - node_modules/
+      - .pnpm-store/
+    expire_in: 1 day
+
+lint:
+  stage: test
+  image: node:alpine
+  # Using an empty 'needs' lets this job run as soon as possible, concurrently with build-job
+  needs: []
+  before_script:
+    # Install pnpm globally
+    - npm install -g pnpm
+
+    # Install dependencies
+    - pnpm install --frozen-lockfile
+  script:
+    # Lint all projects
+    - pnpm nx run-many --target=lint --all
