@@ -27,6 +27,9 @@ build:
     # Install pnpm globally
     - npm install -g pnpm
 
+    # Log pnpm store path to cache dependencies
+    - pnpm store path
+
     # Install dependencies
     - pnpm install --frozen-lockfile
   script:
