@@ -1,0 +1,28 @@
+.common-scripts: |
+  # Installs required packages via apt-get or apk
+  apt_install_required_packages() {
+    if command -v apt-get > /dev/null
+    then
+      # Debian
+      if ! dpkg --status "$@" > /dev/null
+      then
+        apt-get update
+        apt-get install --no-install-recommends --yes --quiet "$@"
+      fi
+    elif command -v apk > /dev/null
+    then
+      # Alpine
+      if ! apk info --installed "$@" > /dev/null
+      then
+        apk add --no-cache "$@"
+      fi
+    else
+      log_error "... didn't find any supported package manager to install $*"
+      exit 1
+    fi
+  }
+
+  # Installs required packages via pnpm
+    pnpm_install_required_packages() {
+        pnpm add --no-save "$@"
+    }

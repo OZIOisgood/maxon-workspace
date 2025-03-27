@@ -10,9 +10,24 @@ stages:
   - infra-prod
   - production
 
-build:
-  stage: build
-  image: node:alpine
+variables:
+  # Variables from CI/CD settings
+  GITLAB_TOKEN: ${SEMANTIC_RELEASE_BOT_TOKEN}
+
+  # Images
+  NODE_IMAGE: node:alpine
+
+include:
+  # Semantic-Release Component
+  - component: gitlab.com/to-be-continuous/semantic-release/gitlab-ci-semrel@3.11.1
+    inputs:
+      image: $NODE_IMAGE
+
+  # Common scripts
+  - local: "/ci/common-scripts.yml"
+
+.basic_job:
+  image: $NODE_IMAGE
   before_script:
     # Install pnpm globally
     - npm install -g pnpm
@@ -22,17 +37,21 @@ build:
 
     # Install dependencies
     - pnpm install --frozen-lockfile
-  script:
-    # Build all projects
-    - pnpm nx run-many --target=build --all
   cache:
     key:
       files:
         - pnpm-lock.yaml
     paths:
       - .pnpm-store
+
+build:
+  stage: build
+  extends: .basic_job
+  script:
+    # Build all projects
+    - pnpm nx run-many --target=build --all
   artifacts:
-    # Save build output (adjust 'dist/' if your output folder is different) and caches for later stages
+    # Save build output for later stages
     paths:
       - dist/
       - node_modules/
@@ -41,17 +60,20 @@ build:
 
 lint:
   stage: test
-  image: node:alpine
+  extends: .basic_job
   needs: []
-  before_script:
-    # Install pnpm globally
-    - npm install -g pnpm
-
-    # Set pnpm store path to current directory
-    - pnpm config set store-dir .pnpm-store
-
-    # Install dependencies
-    - pnpm install --frozen-lockfile
   script:
     # Lint all projects
     - pnpm nx run-many --target=lint --all
+
+# Semantic-Release job
+semantic-release:
+  before_script:
+    # Includes scripts from semrel component
+    - !reference [.semrel-scripts]
+    - !reference [.common-scripts]
+    # Install required packages for semantic-release
+    - apt_install_required_packages git
+    - pnpm_install_required_packages @semantic-release/git @semantic-release/exec
+    # Executes before_script from semrel component
+    - !reference [.semrel-base, before_script]
