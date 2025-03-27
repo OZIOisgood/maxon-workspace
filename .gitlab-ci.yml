@@ -10,16 +10,6 @@ stages:
   - infra-prod
   - production
 
-# Global cache configuration for dependencies and pnpm store
-variables:
-  CACHE_KEY: "${CI_COMMIT_REF_SLUG}"
-
-cache:
-  key: "$CACHE_KEY"
-  paths:
-    - node_modules/
-    - .pnpm-store/
-
 build:
   stage: build
   image: node:alpine
@@ -27,14 +17,20 @@ build:
     # Install pnpm globally
     - npm install -g pnpm
 
-    # Log pnpm store path to cache dependencies
-    - pnpm store path
+    # Set pnpm store path to current directory
+    - pnpm config set store-dir .pnpm-store
 
     # Install dependencies
     - pnpm install --frozen-lockfile
   script:
     # Build all projects
     - pnpm nx run-many --target=build --all
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+    paths:
+      - .pnpm-store
   artifacts:
     # Save build output (adjust 'dist/' if your output folder is different) and caches for later stages
     paths:
@@ -46,11 +42,13 @@ build:
 lint:
   stage: test
   image: node:alpine
-  # Using an empty 'needs' lets this job run as soon as possible, concurrently with build-job
   needs: []
   before_script:
     # Install pnpm globally
     - npm install -g pnpm
+
+    # Set pnpm store path to current directory
+    - pnpm config set store-dir .pnpm-store
 
     # Install dependencies
     - pnpm install --frozen-lockfile
