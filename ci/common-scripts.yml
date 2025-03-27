@@ -1,6 +1,6 @@
 .common-scripts: |
   # Installs required packages via apt-get or apk
-  apt_install_required_packages() {
+  apt_install() {
     if command -v apt-get > /dev/null
     then
       # Debian
@@ -22,7 +22,25 @@
     fi
   }
 
+  # Prepare repository
+  prepare_repo() {
+    # Install pnpm globally
+    npm install -g pnpm
+
+    # Set pnpm store path to current directory
+    pnpm config set store-dir .pnpm-store
+
+    # Install dependencies
+    pnpm install --frozen-lockfile
+  }
+
   # Installs required packages via pnpm
-  pnpm_install_required_packages() {
+  pnpm_install() {
       pnpm add --no-save "$@"
+  }
+
+  # Configure git for semantic-release
+  git_config_user() {
+    git config --global user.name "Semantic Release Bot"
+    git config -- global user.email "semantic-release-bot@martynus.net"
   }
