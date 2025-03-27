@@ -56,6 +56,7 @@ semantic-release:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: manual
+  needs: [build, lint]
   script:
     # Includes common scripts
     - !reference [.common-scripts]
