@@ -41,6 +41,7 @@
 
   # Configure git for semantic-release
   git_config_user() {
-    git config --global user.name "Semantic Release Bot"
-    git config -- global user.email "semantic-release-bot@martynus.net"
+    git config --global user.name "${GITLAB_USER_NAME}"
+    git config -- global user.email "${GITLAB_USER_EMAIL}"
+    git remote set-url origin "${CI_REPOSITORY_URL}"
   }

@@ -62,6 +62,8 @@ semantic-release:
     - !reference [.common-scripts]
     # Install required packages
     - apt_install git
+    # Configure git for semantic-release
+    - git_config_user
     # Analyze commits and determine the next version
     - pnpx nx affected --target=version --base=last-release
     # Tag the last release
