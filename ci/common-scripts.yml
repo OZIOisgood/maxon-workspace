@@ -23,6 +23,6 @@
   }
 
   # Installs required packages via pnpm
-    pnpm_install_required_packages() {
-        pnpm add --no-save "$@"
-    }
+  pnpm_install_required_packages() {
+      pnpm add --no-save "$@"
+  }
