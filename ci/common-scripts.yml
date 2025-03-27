@@ -43,11 +43,5 @@
   git_config_user() {
     git config --global user.name "${GITLAB_USER_NAME}"
     git config --global user.email "${GITLAB_USER_EMAIL}"
-    git remote set-url origin "https://${DEPLOY_TOKEN_USER}:${DEPLOY_TOKEN}@${CI_PROJECT_URL#https://}"
-    echo "${GITLAB_USER_NAME}"
-    echo "${GITLAB_USER_EMAIL}"
-    echo "${DEPLOY_TOKEN_USER}"
-    echo "${DEPLOY_TOKEN}"
-    echo "${CI_PROJECT_URL}"
-    echo "https://${DEPLOY_TOKEN_USER}:${DEPLOY_TOKEN}@${CI_PROJECT_URL#https://}"
+    git remote set-url origin "https://gitlab-ci-token:${DEPLOY_TOKEN}@${CI_PROJECT_URL#https://}"
   }
