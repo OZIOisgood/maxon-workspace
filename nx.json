@@ -40,8 +40,7 @@
         "tagPrefix": "{projectName}@",
         "trackDeps": true,
         "commitMessageFormat": "release({projectName}): {version}",
-        "postTargets": ["gitlab"],
-        "push": true
+        "postTargets": ["gitlab"]
       }
     },
     "gitlab": {

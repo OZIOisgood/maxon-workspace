@@ -71,6 +71,8 @@ semantic-release:
     - pnpx nx affected --target=version --base=last-release
     # Tag the last release
     - git tag -f last-release
+    # Push the tag
+    - git push origin last-release --force
 
 build-container:
   stage: package-build
