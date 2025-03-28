@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.10.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.9.0...maxon-workspace@0.10.0) (2025-03-28)
+
+
+### Features
+
+* **zap-api:** update semrel ([19c9ec9](https://gitlab.com/maxon-studios/maxon-workspace/commit/19c9ec967da9a685999beb44459adb372f8045d6))
+
 ## [0.9.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.8.0...maxon-workspace@0.9.0) (2025-03-28)
 
 
