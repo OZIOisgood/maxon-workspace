@@ -32,15 +32,6 @@
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
-    },
-    "version": {
-      "executor": "@jscutlery/semver:version",
-      "options": {
-        "preset": "conventional",
-        "tagPrefix": "{projectName}@",
-        "trackDeps": true,
-        "commitMessageFormat": "release({projectName}): {version}",
-      }
     }
   },
   "generators": {
