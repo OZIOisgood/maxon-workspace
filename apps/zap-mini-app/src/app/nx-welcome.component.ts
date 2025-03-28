@@ -532,7 +532,7 @@ import { CommonModule } from '@angular/common';
                 </svg>
                 <span>
                   Blog
-                  <span> Changelog, features & events 3 </span>
+                  <span> Changelog, features & events 4 </span>
                 </span>
                 <svg
                   fill="none"
