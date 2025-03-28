@@ -61,6 +61,11 @@ semantic-release:
       when: manual
 #  needs: [build, lint]
   script:
+    - echo "!!! ---------- !!!"
+    - echo "CI_COMMIT_BRANCH $CI_COMMIT_BRANCH"
+    - echo "CI_DEFAULT_BRANCH $CI_DEFAULT_BRANCH"
+    - echo "CI_COMMIT_TAG $CI_COMMIT_TAG"
+    - echo "!!! ---------- !!!"
     # Includes common scripts
     - !reference [.common-scripts]
     # Install required packages
