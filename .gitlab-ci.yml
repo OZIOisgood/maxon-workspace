@@ -68,7 +68,7 @@ semantic-release:
     # Configure git for semantic-release
     - git_config_user
     # Analyze commits and determine the next version
-    - pnpx run nx run maxon-workspace:version
+    - nx run maxon-workspace:version
 
 build-container:
   stage: package-build
