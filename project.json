@@ -10,7 +10,7 @@
         "tagPrefix": "{projectName}@",
         "push": true,
         "trackDeps": true,
-        "commitMessageFormat": "chore({projectName}): release version {version}"
+        "commitMessageFormat": "chore({projectName}): release version {version} [skip ci on prod]"
       }
     }
   }
