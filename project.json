@@ -12,6 +12,6 @@
         "trackDeps": true,
         "commitMessageFormat": "chore({projectName}): release version {version}"
       }
-    },
+    }
   }
 }
