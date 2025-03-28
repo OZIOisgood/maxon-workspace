@@ -5,16 +5,6 @@
   "projectType": "application",
   "tags": [],
   "targets": {
-    "version": {
-      "executor": "@jscutlery/semver:version",
-      "options": {
-        "preset": "conventional",
-        "tagPrefix": "{projectName}@",
-        "push": true,
-        "trackDeps": true,
-        "commitMessageFormat": "chore({projectName}): release version {version}"
-      }
-    },
     "build": {
       "executor": "nx:run-commands",
       "options": {

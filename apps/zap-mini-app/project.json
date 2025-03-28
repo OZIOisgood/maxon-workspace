@@ -6,15 +6,6 @@
   "sourceRoot": "apps/zap-mini-app/src",
   "tags": [],
   "targets": {
-    "version": {
-      "executor": "@jscutlery/semver:version",
-      "options": {
-        "preset": "conventional",
-        "tagPrefix": "{projectName}@",
-        "trackDeps": true,
-        "commitMessageFormat": "release({projectName}): {version}",
-      }
-    },
     "build": {
       "executor": "@angular-devkit/build-angular:application",
       "outputs": [

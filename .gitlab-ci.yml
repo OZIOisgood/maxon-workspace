@@ -68,7 +68,7 @@ semantic-release:
     # Configure git for semantic-release
     - git_config_user
     # Analyze commits and determine the next version
-    - pnpx nx affected --target=version --base=last-release
+    - pnpx run nx run workspace:version --base=last-release
     # Tag the last release
     - git tag -f last-release
     # Push the tag
