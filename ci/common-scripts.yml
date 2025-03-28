@@ -27,9 +27,6 @@
     # Install pnpm globally
     npm install -g pnpm
 
-    # Setup pnpm
-    pnpm setup
-
     # Set pnpm store path to current directory
     pnpm config set store-dir .pnpm-store
 
