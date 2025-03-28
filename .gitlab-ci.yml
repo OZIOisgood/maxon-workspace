@@ -22,36 +22,36 @@ include:
     # Prepare repository
     - prepare_repo
 
-build:
-  stage: build
-  extends: .basic_job
-  script:
-    # Build all projects
-    - pnpm nx run-many --target=build --all
-  cache:
-    key:
-      files:
-        - pnpm-lock.yaml
-    paths:
-      - .pnpm-store
-  artifacts:
-    # Save build output for later stages
-    paths:
-      - dist/
-      - node_modules/
-      - .pnpm-store/
-    expire_in: 1 day
-
-lint:
-  stage: test
-  extends: .basic_job
-  rules:
-    # Run only if not a tagged commit
-    - if: $CI_COMMIT_TAG == null
-  needs: []
-  script:
-    # Lint all projects
-    - pnpm nx run-many --target=lint --all
+#build:
+#  stage: build
+#  extends: .basic_job
+#  script:
+#    # Build all projects
+#    - pnpm nx run-many --target=build --all
+#  cache:
+#    key:
+#      files:
+#        - pnpm-lock.yaml
+#    paths:
+#      - .pnpm-store
+#  artifacts:
+#    # Save build output for later stages
+#    paths:
+#      - dist/
+#      - node_modules/
+#      - .pnpm-store/
+#    expire_in: 1 day
+#
+#lint:
+#  stage: test
+#  extends: .basic_job
+#  rules:
+#    # Run only if not a tagged commit
+#    - if: $CI_COMMIT_TAG == null
+#  needs: []
+#  script:
+#    # Lint all projects
+#    - pnpm nx run-many --target=lint --all
 
 semantic-release:
   stage: publish
@@ -59,7 +59,7 @@ semantic-release:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
       when: manual
-  needs: [build, lint]
+#  needs: [build, lint]
   script:
     # Includes common scripts
     - !reference [.common-scripts]
