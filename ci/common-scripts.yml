@@ -32,6 +32,9 @@
 
     # Install dependencies
     pnpm install --frozen-lockfile
+
+    # Install nx globally
+    pnpm add -g nx
   }
 
   # Installs required packages via pnpm
