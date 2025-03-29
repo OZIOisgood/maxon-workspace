@@ -23,7 +23,7 @@
           ]
         },
         "tagPrefix": "{projectName}@",
-        "commitMessageFormat": "💠 Release {projectName} version {version} [skip ci on prod]",
+        "commitMessageFormat": "💠 Release {projectName} version {version}",
         "postTargets": ["gitlab-release"],
         "trackDeps": true,
         "push": true
