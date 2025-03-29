@@ -2,15 +2,38 @@
   "name": "maxon-workspace",
   "$schema": "node_modules/nx/schemas/project-schema.json",
   "targets": {
-    "version": {
+    "release": {
       "executor": "@jscutlery/semver:version",
       "options": {
         "baseBranch": "HEAD:main",
-        "preset": "conventional",
+        "preset": {
+          "name": "conventional",
+          "types": [
+            { "type": "feat", "section": "🦋 Features" },
+            { "type": "fix", "section": "🪲 Bug Fixes" },
+            { "type": "refactor", "section": "🧰 Refactors" },
+            { "type": "perf", "section": "🚀 Performance Improvements" },
+            { "type": "revert", "section": "♻️ Reverts" },
+            { "type": "docs", "section": "📝 Documentation" },
+            { "type": "style", "section": "💅 Styles" },
+            { "type": "test", "section": "🎉 Tests" },
+            { "type": "build", "section": "🚧 Build System" },
+            { "type": "ci", "section": "🌐 Continuous Integration" },
+            { "type": "chore", "hidden": true }
+          ]
+        },
         "tagPrefix": "{projectName}@",
-        "push": true,
+        "commitMessageFormat": "💠 Release {projectName} version {version}",
+        "postTargets": ["gitlab-release"],
         "trackDeps": true,
-        "commitMessageFormat": "chore({projectName}): release version {version}"
+        "push": true
+      }
+    },
+    "gitlab-release": {
+      "executor": "@jscutlery/semver:gitlab",
+      "options": {
+        "tag": "{tag}",
+        "notes": "{notes}"
       }
     }
   }

@@ -83,4 +83,4 @@ semantic-release:
     # Configure git for semantic-release
     - git_config_user
     # Analyze commits and determine the next version
-    - pnpm nx run maxon-workspace:version
+    - pnpm nx run maxon-workspace:release
