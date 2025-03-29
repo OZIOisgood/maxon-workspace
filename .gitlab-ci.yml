@@ -94,8 +94,17 @@ semantic-release:
     # Includes common scripts
     - !reference [.common-scripts]
     # Install required packages
-    - apt_install git
+    - apt_install git curl
     # Configure git for semantic-release
     - git_config_user
+
+    # Install Release CLI
+    ## Download release-cli
+    - curl --location --output /usr/local/bin/release-cli "https://gitlab.com/api/v4/projects/gitlab-org%2Frelease-cli/packages/generic/release-cli/latest/release-cli-linux-amd64"
+    ## Make it executable
+    - sudo chmod +x /usr/local/bin/release-cli
+    ## Check version
+    - release-cli -v
+
     # Analyze commits and determine the next version
     - pnpm nx run maxon-workspace:release
