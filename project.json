@@ -32,8 +32,8 @@
     "gitlab-release": {
       "executor": "@jscutlery/semver:gitlab",
       "options": {
-        "tag": "{tag}",
-        "notes": "{notes}"
+        "tag": "${tag}",
+        "description": "${notes}"
       }
     }
   }
