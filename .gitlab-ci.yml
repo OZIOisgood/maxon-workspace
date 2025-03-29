@@ -29,25 +29,25 @@ include:
     # Prepare repository
     - prepare_repo
 
-#build:
-#  stage: build
-#  extends: .basic_job
-#  script:
-#    # Build all projects
-#    - pnpm nx run-many --target=build --all
-#  cache:
-#    key:
-#      files:
-#        - pnpm-lock.yaml
-#    paths:
-#      - .pnpm-store
-#  artifacts:
-#    # Save build output for later stages
-#    paths:
-#      - dist/
-#      - node_modules/
-#      - .pnpm-store/
-#    expire_in: 1 day
+build:
+  stage: build
+  extends: .basic_job
+  script:
+    # Build all projects
+    - pnpm nx run-many --target=build --all
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+  artifacts:
+    # Save build output for later stages
+    paths:
+      - dist/
+      - node_modules/
+      - .pnpm-store/
+    expire_in: 1 day
 
 lint:
   stage: test
@@ -58,10 +58,6 @@ lint:
     - when: always
   needs: []
   script:
-    - echo "!!! ------------------- !!!"
-    - echo "CI_COMMIT_TAG=${CI_COMMIT_TAG}"
-    - echo "CI_COMMIT_AUTHOR=${CI_COMMIT_AUTHOR}"
-    - echo "!!! ------------------- !!!"
     # Lint all projects
     - pnpm nx run-many --target=lint --all
 
@@ -73,10 +69,6 @@ build-container:
       when: never
     - when: always
   script:
-    - echo "!!! ------------------- !!!"
-    - echo "CI_COMMIT_TAG=${CI_COMMIT_TAG}"
-    - echo "CI_COMMIT_AUTHOR=${CI_COMMIT_AUTHOR}"
-    - echo "!!! ------------------- !!!"
     - echo "!!! Build container !!!"
 
 semantic-release:
