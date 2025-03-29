@@ -58,6 +58,10 @@ lint:
     - when: always
   needs: []
   script:
+    - echo "!!! ------------------- !!!"
+    - echo "CI_COMMIT_TAG=${CI_COMMIT_TAG}"
+    - echo "CI_COMMIT_AUTHOR=${CI_COMMIT_AUTHOR}"
+    - echo "!!! ------------------- !!!"
     # Lint all projects
     - pnpm nx run-many --target=lint --all
 
@@ -69,6 +73,10 @@ build-container:
       when: never
     - when: always
   script:
+    - echo "!!! ------------------- !!!"
+    - echo "CI_COMMIT_TAG=${CI_COMMIT_TAG}"
+    - echo "CI_COMMIT_AUTHOR=${CI_COMMIT_AUTHOR}"
+    - echo "!!! ------------------- !!!"
     - echo "!!! Build container !!!"
 
 semantic-release:
