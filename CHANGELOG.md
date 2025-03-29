@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.2...maxon-workspace@0.11.3) (2025-03-29)
+
+
+### 🌐 Continuous Integration
+
+* update CI rules to skip jobs based on commit message ([697a355](https://gitlab.com/maxon-studios/maxon-workspace/commit/697a355250c47d16e6f6dffb488ed46f258f6cda))
+
 ## [0.11.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.1...maxon-workspace@0.11.2) (2025-03-29)
 
 
