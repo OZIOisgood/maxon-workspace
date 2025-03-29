@@ -1,3 +1,10 @@
+#workflow:
+#  rules:
+#    - if: '$CI_COMMIT_MESSAGE =~ "/\[(ci skip|skip ci) on ([^],]*,)*prod(,[^],]*)*\]/" && $CI_COMMIT_REF_NAME =~ $PROD_REF'
+#      when: never
+#    - when: always
+
+
 stages:
   - build
   - test
