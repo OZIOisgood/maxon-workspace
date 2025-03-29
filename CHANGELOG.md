@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.6](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.5...maxon-workspace@0.11.6) (2025-03-29)
+
+
+### 🌐 Continuous Integration
+
+* add debug information for CI_COMMIT_TAG and CI_COMMIT_AUTHOR in .gitlab-ci.yml ([3bfed51](https://gitlab.com/maxon-studios/maxon-workspace/commit/3bfed51f1e1fc789cc25f56b078768f5578d15de))
+
 ## [0.11.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.4...maxon-workspace@0.11.5) (2025-03-29)
 
 
