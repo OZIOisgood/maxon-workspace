@@ -102,7 +102,7 @@ semantic-release:
     ## Download release-cli
     - curl --location --output /usr/local/bin/release-cli "https://gitlab.com/api/v4/projects/gitlab-org%2Frelease-cli/packages/generic/release-cli/latest/release-cli-linux-amd64"
     ## Make it executable
-    - sudo chmod +x /usr/local/bin/release-cli
+    - chmod +x /usr/local/bin/release-cli
     ## Check version
     - release-cli -v
 
