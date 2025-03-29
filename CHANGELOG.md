@@ -2,6 +2,18 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.10.0...maxon-workspace@0.11.0) (2025-03-29)
+
+
+### 🦋 Features
+
+* **maxon-workspace:** update release configuration for semantic versioning ([b86cbab](https://gitlab.com/maxon-studios/maxon-workspace/commit/b86cbabfcc7990f5093ebd79f59bba72ad377fc9))
+
+
+### 🌐 Continuous Integration
+
+* **project:** update commit message format to include [skip ci on prod] ([e7e3a96](https://gitlab.com/maxon-studios/maxon-workspace/commit/e7e3a9670dcc650e01f1b0af334ed7868dc852be))
+
 ## [0.10.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.9.0...maxon-workspace@0.10.0) (2025-03-28)
 
 
