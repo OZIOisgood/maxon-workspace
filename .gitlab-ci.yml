@@ -1,8 +1,10 @@
-#workflow:
-#  rules:
-#    - if: '$CI_COMMIT_MESSAGE =~ "/\[(ci skip|skip ci) on ([^],]*,)*prod(,[^],]*)*\]/" && $CI_COMMIT_REF_NAME =~ $PROD_REF'
+workflow:
+  rules:
+    - if: $CI_COMMIT_TAG == null && $CI_COMMIT_AUTHOR != "semantic-release-bot@martynus.net"
+      when: never
+#    - if: $CI_COMMIT_TAG == null && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 #      when: never
-#    - when: always
+    - when: always
 
 
 stages:
@@ -52,13 +54,10 @@ include:
 lint:
   stage: test
   extends: .basic_job
-#  rules:
-#    - if: $CI_COMMIT_MESSAGE =~ /skip ci/
-#      when: never
-#    - if: $CI_COMMIT_TAG
-#      when: never
-#    - if: $CI_COMMIT_TAG == null
-#      when: always
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - when: always
   needs: []
   script:
     - echo "!!! ------------------ !!!"
@@ -73,8 +72,7 @@ build-container:
   rules:
     - if: $CI_COMMIT_TAG == null
       when: never
-    - if: $CI_COMMIT_TAG
-      when: always
+    - when: always
   script:
     - echo "!!! Build container !!!"
 
@@ -82,12 +80,15 @@ semantic-release:
   stage: publish
   extends: .basic_job
   rules:
-    - if: $CI_COMMIT_MESSAGE =~ /skip ci/
-      when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
       when: manual
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG
-      when: never
+    - when: never
+#    - if: $CI_COMMIT_MESSAGE =~ /skip ci/
+#      when: never
+#    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
+#      when: manual
+#    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG
+#      when: never
 #  needs: [build, lint]
   script:
     # Includes common scripts
