@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.7](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.6...maxon-workspace@0.11.7) (2025-03-29)
+
+
+### 🌐 Continuous Integration
+
+* update CI_COMMIT_AUTHOR format for workflow rules in .gitlab-ci.yml ([f86df41](https://gitlab.com/maxon-studios/maxon-workspace/commit/f86df41f69f32e3132b027b0a9a50c50678e3eef))
+
 ## [0.11.6](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.5...maxon-workspace@0.11.6) (2025-03-29)
 
 
