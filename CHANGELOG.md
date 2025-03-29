@@ -2,6 +2,8 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.0...maxon-workspace@0.11.1) (2025-03-29)
+
 ## [0.11.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.10.0...maxon-workspace@0.11.0) (2025-03-29)
 
 
