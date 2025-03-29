@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.4...maxon-workspace@0.11.5) (2025-03-29)
+
+
+### 🌐 Continuous Integration
+
+* refine workflow rules in .gitlab-ci.yml for semantic-release-bot ([f4bf284](https://gitlab.com/maxon-studios/maxon-workspace/commit/f4bf2849a16a30110187823a5430c7e936bf5e66))
+
 ## [0.11.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.3...maxon-workspace@0.11.4) (2025-03-29)
 
 
