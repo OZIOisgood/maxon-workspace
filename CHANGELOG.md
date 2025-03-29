@@ -2,6 +2,16 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.3...maxon-workspace@0.11.4) (2025-03-29)
+
+
+### 🌐 Continuous Integration
+
+* add curl installation and Release CLI setup to CI pipeline ([c5071d4](https://gitlab.com/maxon-studios/maxon-workspace/commit/c5071d40603bf340d54e45256eb0e494c6ca166e))
+* add curl installation and Release CLI setup to CI pipeline ([af5e897](https://gitlab.com/maxon-studios/maxon-workspace/commit/af5e8971c2506651a7593525cf49fcb67b6e21aa))
+* comment out workflow rules in .gitlab-ci.yml ([79beb3d](https://gitlab.com/maxon-studios/maxon-workspace/commit/79beb3d2dc9666fdd9d3f3bc375e1aeaf3f3c96a))
+* update CI rules and improve release CLI setup ([19da4b6](https://gitlab.com/maxon-studios/maxon-workspace/commit/19da4b6c610deb7a3c7a638aa7c285b0581bc2a4))
+
 ## [0.11.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.2...maxon-workspace@0.11.3) (2025-03-29)
 
 
