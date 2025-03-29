@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_TAG == null && $CI_COMMIT_AUTHOR == "semantic-release-bot@martynus.net"
+    - if: $CI_COMMIT_TAG == null && $CI_COMMIT_AUTHOR == "Semantic Release Bot <semantic-release-bot@martynus.net>"
       when: never
     - when: always
 
