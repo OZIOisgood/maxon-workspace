@@ -7,7 +7,7 @@
       "options": {
         "baseBranch": "HEAD:main",
         "preset": {
-          "name": "conventional",
+          "name": "angular",
           "types": [
             { "type": "feat", "section": "🦋 Features" },
             { "type": "fix", "section": "🪲 Bug Fixes" },
