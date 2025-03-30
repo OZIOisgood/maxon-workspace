@@ -90,12 +90,12 @@ terraform:
 
     # Go to terraform directory
     - cd terraform
-    # Initialize terraform
-    - terraform init
-    # Plan Terraform changes
-    - terraform plan
-#    # Apply Terraform changes
-#    - terraform apply -auto-approve
+    # Initialize tofu
+    - tofu init
+    # Plan Tofu changes
+    - tofu plan
+#    # Apply Tofu changes
+#    - tofu apply -auto-approve
 
 #semantic-release:
 #  stage: publish
