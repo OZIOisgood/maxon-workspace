@@ -22,8 +22,8 @@
     fi
   }
 
-  # Prepare repository
-  prepare_repo() {
+  # Prepare pnpm repository
+  prepare_pnpm() {
     # PNPM
     ## Install pnpm globally
     npm install -g pnpm
@@ -33,9 +33,35 @@
     pnpm install --frozen-lockfile
   }
 
+  # Prepare terraform repository
+  prepare_terraform() {
+    # Terraform
+    ## Install unzip
+    apt_install unzip
+    ## Download terraform
+    curl -sSL https://releases.hashicorp.com/terraform/1.5.0/terraform_1.5.0_linux_amd64.zip -o terraform.zip
+    ## Unzip terraform
+    unzip terraform.zip
+    ## Move terraform to /usr/local/bin
+    mv terraform /usr/local/bin/
+    ## Remove terraform.zip
+    rm terraform.zip
+  }
+
   # Installs required packages via pnpm
   pnpm_install() {
       pnpm add --no-save "$@"
+  }
+
+  # Installs release-cli
+  install_release_cli() {
+    # Install Release CLI
+    ## Download release-cli
+    curl --location --output /usr/local/bin/release-cli "https://gitlab.com/api/v4/projects/gitlab-org%2Frelease-cli/packages/generic/release-cli/latest/release-cli-linux-amd64"
+    ## Make it executable
+    chmod +x /usr/local/bin/release-cli
+    ## Check version
+    release-cli -v
   }
 
   # Configure git for semantic-release
