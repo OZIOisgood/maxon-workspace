@@ -44,16 +44,6 @@
     ./install-opentofu.sh --install-method standalone
     ## Remove the installer:
     rm -f install-opentofu.sh
-
-#    # Terraform
-#    ## Install unzip
-#    apt_install unzip
-#    ## Download terraform
-#    curl -sSL https://releases.hashicorp.com/terraform/1.5.0/terraform_1.5.0_linux_amd64.zip -o terraform.zip
-#    ## Unzip terraform
-#    unzip -o terraform.zip
-#    ## Move terraform to /usr/local/bin
-#    mv terraform /usr/local/bin/
   }
 
   # Installs required packages via pnpm
