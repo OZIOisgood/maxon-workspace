@@ -6,5 +6,5 @@ provider "aws" {
 
 resource "aws_instance" "ubuntu" {
   ami           = "ami-0bdb7aa9d654d4878"
-  instance_type = "t3.micro"
+  instance_type = "t4g.micro"
 }
