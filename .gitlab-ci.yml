@@ -83,7 +83,7 @@ terraform:
     # Includes common scripts
     - !reference [.common-scripts]
     # Install required packages
-    - apt_install curl
+    - apt_install curl gnupg
     # Prepare terraform repository
     - prepare_terraform
 
