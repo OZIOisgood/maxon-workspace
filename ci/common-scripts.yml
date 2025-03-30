@@ -44,8 +44,6 @@
     unzip -o terraform.zip
     ## Move terraform to /usr/local/bin
     mv terraform /usr/local/bin/
-    ## Remove terraform.zip
-    rm terraform.zip
   }
 
   # Installs required packages via pnpm
