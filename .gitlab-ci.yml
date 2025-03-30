@@ -94,8 +94,8 @@ terraform:
     - tofu init
     # Plan Tofu changes
     - tofu plan
-#    # Apply Tofu changes
-#    - tofu apply -auto-approve
+    # Apply Tofu changes
+    - tofu apply -auto-approve
 
 #semantic-release:
 #  stage: publish
