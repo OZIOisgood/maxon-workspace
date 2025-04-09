@@ -2,6 +2,40 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## 0.0.1 (2025-04-09)
+
+
+### 🪲 Bug Fixes
+
+* update greeting message in AppService ([c3857e6](https://gitlab.com/maxon-studios/maxon-workspace/commit/c3857e6f52e1bfe8dc448dad7a82ab9e52ea274b))
+
+
+### 🧰 Refactors
+
+* move semantic-release job definition to the correct position in the CI configuration ([9ba9b76](https://gitlab.com/maxon-studios/maxon-workspace/commit/9ba9b7646afd310cf2ad56767091336b4d89c8d8))
+* streamline Docker build job by removing redundant script references ([b08078c](https://gitlab.com/maxon-studios/maxon-workspace/commit/b08078c48fc86b52ecbb17111eb23e91273cf1d5))
+
+
+### 🌐 Continuous Integration
+
+* add rules to docker build job for conditional execution ([475c887](https://gitlab.com/maxon-studios/maxon-workspace/commit/475c887c6b02bda7ce20de8879f4aab4a8c7b2c6))
+* disable AWS instance configuration for t4g.micro ([a558bf1](https://gitlab.com/maxon-studios/maxon-workspace/commit/a558bf1819c64e751fbbc7e71dde77244e80cf69))
+* enable AWS instance configuration for t4g.micro ([b2e325c](https://gitlab.com/maxon-studios/maxon-workspace/commit/b2e325c9d9b5649cbdd08aa76d4eb59ad540ff8b))
+* enable build stage in .gitlab-ci.yml and clean up debug output ([bbc5aac](https://gitlab.com/maxon-studios/maxon-workspace/commit/bbc5aac437f04552aa3462eda32957a80af41b30))
+* refactor Docker build process and remove unused package.json files ([8c88d2e](https://gitlab.com/maxon-studios/maxon-workspace/commit/8c88d2ee1a2067ca6252a01b57943876d9d29794))
+* remove commented-out Terraform installation steps from common-scripts.yml ([f20027a](https://gitlab.com/maxon-studios/maxon-workspace/commit/f20027a5b15a9b167e8fe3270b68434338bbc4db))
+* remove terraform.zip cleanup step from common-scripts.yml ([9bbf81f](https://gitlab.com/maxon-studios/maxon-workspace/commit/9bbf81fdfcf2c59b576f1445922f8e8396f83f00))
+* remove terraform.zip cleanup step from common-scripts.yml ([3261e48](https://gitlab.com/maxon-studios/maxon-workspace/commit/3261e48ffe6537adb6cda0533fdd95ee882373c0))
+* update AWS instance type from t3.micro to t4g.micro ([dd63475](https://gitlab.com/maxon-studios/maxon-workspace/commit/dd6347599d42495dfac9e4522352b934ab2fbfad))
+* update AWS instance type from t3.micro to t4g.micro ([0954857](https://gitlab.com/maxon-studios/maxon-workspace/commit/09548572bc84abed7a43f072e5d1cacc4f788c04))
+* update CI pipeline for Terraform integration and repository preparation ([321164e](https://gitlab.com/maxon-studios/maxon-workspace/commit/321164ee0fe30bde4728011dd19968b1a41b71cd))
+* update CI pipeline for Terraform integration and repository preparation ([814a926](https://gitlab.com/maxon-studios/maxon-workspace/commit/814a92650700cdb0975adcf1ee6d0f6729dca458))
+* update CI pipeline to use Tofu commands instead of Terraform ([e492f1c](https://gitlab.com/maxon-studios/maxon-workspace/commit/e492f1c102c87b8bd479449578597649d3f4e83a))
+* update CI pipeline to use Tofu commands instead of Terraform ([f1b5a65](https://gitlab.com/maxon-studios/maxon-workspace/commit/f1b5a655bb000cd9c71fdf4d31ff686502a79f82))
+* update CI/CD configuration and Docker setup for zap-api and zap-mini-app ([f30c156](https://gitlab.com/maxon-studios/maxon-workspace/commit/f30c156ef85f59b3214ca777d464f791666a18b3))
+* update package installation in CI pipeline to include gnupg ([b1c1dfa](https://gitlab.com/maxon-studios/maxon-workspace/commit/b1c1dfa437ea73956400fd93e8a1611729462bc1))
+* update Terraform installation method to use OpenTofu installer script ([6643897](https://gitlab.com/maxon-studios/maxon-workspace/commit/6643897be3b30bd8142aa447b398b9fad9d814c4))
+
 ## [0.11.7](https://gitlab.com/maxon-studios/maxon-workspace/compare/maxon-workspace@0.11.6...maxon-workspace@0.11.7) (2025-03-29)
 
 
