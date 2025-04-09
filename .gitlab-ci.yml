@@ -108,7 +108,7 @@ semantic-release:
     - cd 'apps/{APP_NAME}'
     # Build the docker image
     - docker build -t $DOCKER_APP_IMAGE_PATH -f Dockerfile ../..
-    -
+    # Push the docker image
     - docker push $DOCKER_APP_IMAGE_PATH
 
 build-zap-api-container:
@@ -118,9 +118,6 @@ build-zap-api-container:
     - build
   variables:
     APP_NAME: 'zap-api'
-  script:
-    # Build the app
-    - !reference [.docker_build_job, script]
 
 build-zap-mini-app-container:
   stage: package-build
@@ -129,9 +126,6 @@ build-zap-mini-app-container:
     - build
   variables:
     APP_NAME: 'zap-mini-app'
-  script:
-    # Build the app
-    - !reference [.docker_build_job, script]
 
 terraform:
   stage: infra-prod
