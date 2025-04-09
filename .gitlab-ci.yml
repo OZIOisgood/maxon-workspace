@@ -4,7 +4,6 @@ workflow:
       when: never
     - when: always
 
-
 stages:
   - build
   - test
@@ -19,7 +18,16 @@ stages:
 
 include:
   # Common scripts
-  - local: "/ci/common-scripts.yml"
+  - local: '/ci/common-scripts.yml'
+
+variables:
+  # Docker registry settings
+  DOCKER_REGISTRY: '${CI_REGISTRY}'
+  DOCKER_REGISTRY_USER: '${CI_REGISTRY_USER}'
+  DOCKER_REGISTRY_PASSWORD: '${CI_REGISTRY_PASSWORD}'
+  # Docker image names
+  DOCKER_IMAGE_API: '${CI_REGISTRY_IMAGE}/zap-api'
+  DOCKER_IMAGE_MINI_APP: '${CI_REGISTRY_IMAGE}/zap-mini-app'
 
 .basic_job:
   image: node:alpine
@@ -29,56 +37,76 @@ include:
     # Prepare pnpm repository
     - prepare_pnpm
 
-#build:
-#  stage: build
-#  extends: .basic_job
-#  script:
-#    # Build all projects
-#    - pnpm nx run-many --target=build --all
-#  cache:
-#    key:
-#      files:
-#        - pnpm-lock.yaml
-#    paths:
-#      - .pnpm-store
-#  artifacts:
-#    # Save build output for later stages
-#    paths:
-#      - dist/
-#      - node_modules/
-#      - .pnpm-store/
-#    expire_in: 1 day
+build:
+  stage: build
+  extends: .basic_job
+  script:
+    # Build all projects
+    - pnpm nx run-many --target=build --all
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+  artifacts:
+    # Save build output for later stages
+    paths:
+      - dist/
+      - node_modules/
+      - .pnpm-store/
+    expire_in: 1 day
 
-#lint:
-#  stage: test
-#  extends: .basic_job
-#  rules:
-#    - if: $CI_COMMIT_TAG
-#      when: never
-#    - when: always
-#  needs: []
-#  script:
-#    # Lint all projects
-#    - pnpm nx run-many --target=lint --all
+lint:
+  stage: test
+  extends: .basic_job
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - when: always
+  needs: []
+  script:
+    # Lint all projects
+    - pnpm nx run-many --target=lint --all
 
-#build-container:
-#  stage: package-build
-#  extends: .basic_job
-#  rules:
-#    - if: $CI_COMMIT_TAG == null
-#      when: never
-#    - when: always
-#  script:
-#    - echo "!!! Build container !!!"
+.docker_build_job:
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker login -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY
+
+build-zap-api-container:
+  stage: package-build
+  extends: .docker_build_job
+  needs:
+    - build
+  script:
+    - export VERSION=${CI_COMMIT_TAG:-latest}
+    - cd apps/zap-api
+    - docker build -t $DOCKER_IMAGE_API:$VERSION -t $DOCKER_IMAGE_API:latest -f Dockerfile ../..
+    - docker push $DOCKER_IMAGE_API:$VERSION
+    - if [[ "$VERSION" != "latest" ]]; then docker push $DOCKER_IMAGE_API:latest; fi
+
+build-zap-mini-app-container:
+  stage: package-build
+  extends: .docker_build_job
+  needs:
+    - build
+  script:
+    - export VERSION=${CI_COMMIT_TAG:-latest}
+    - cd apps/zap-mini-app
+    - docker build -t $DOCKER_IMAGE_MINI_APP:$VERSION -t $DOCKER_IMAGE_MINI_APP:latest -f Dockerfile ../..
+    - docker push $DOCKER_IMAGE_MINI_APP:$VERSION
+    - if [[ "$VERSION" != "latest" ]]; then docker push $DOCKER_IMAGE_MINI_APP:latest; fi
 
 terraform:
   stage: infra-prod
   rules:
-#    - if: $CI_COMMIT_TAG == null
-#      when: never
+    - if: $CI_COMMIT_TAG == null
+      when: never
     - when: always
   image: alpine:latest
-#  image: registry.hub.docker.com/hashicorp/terraform:latest
   script:
     # Includes common scripts
     - !reference [.common-scripts]
@@ -86,7 +114,6 @@ terraform:
     - apt_install curl gnupg
     # Prepare terraform repository
     - prepare_terraform
-
 
     # Go to terraform directory
     - cd terraform
@@ -97,23 +124,23 @@ terraform:
     # Apply Tofu changes
     - tofu apply -auto-approve
 
-#semantic-release:
-#  stage: publish
-#  extends: .basic_job
-#  rules:
-#    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
-#      when: manual
-#    - when: never
-##  needs: [build, lint]
-#  script:
-#    # Includes common scripts
-#    - !reference [.common-scripts]
-#    # Install required packages
-#    - apt_install git curl
-#    # Configure git for semantic-release
-#    - git_config_user
-#    # Install Release CLI
-#    - install_release_cli
-#
-#    # Analyze commits and determine the next version
-#    - pnpm nx run maxon-workspace:release
+semantic-release:
+  stage: publish
+  extends: .basic_job
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
+      when: manual
+    - when: never
+  needs: [build, lint]
+  script:
+    # Includes common scripts
+    - !reference [.common-scripts]
+    # Install required packages
+    - apt_install git curl
+    # Configure git for semantic-release
+    - git_config_user
+    # Install Release CLI
+    - install_release_cli
+
+    # Analyze commits and determine the next version
+    - pnpm nx run maxon-workspace:release

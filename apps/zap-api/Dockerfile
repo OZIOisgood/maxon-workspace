@@ -1,0 +1,46 @@
+# Multi-stage build for zap-api
+FROM node:alpine AS build
+
+# Set working directory
+WORKDIR /app
+
+# Install pnpm globally
+RUN npm install -g pnpm
+
+# Copy package files
+COPY package.json pnpm-lock.yaml ./
+
+# Install dependencies
+RUN pnpm install
+
+# Copy source
+COPY . .
+
+# Build the application
+RUN pnpm nx build zap-api
+
+# Production stage
+FROM node:alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json pnpm-lock.yaml ./
+
+# Install pnpm globally in production image
+RUN npm install -g pnpm
+
+# Install production dependencies only
+RUN pnpm install --prod
+
+# Copy built application from the build stage
+COPY --from=build /app/dist/apps/zap-api ./dist
+
+# Set environment variables
+ENV NODE_ENV production
+
+# Expose the API port
+EXPOSE ${ZAP_API_PORT}
+
+# Start the application
+CMD ["node", "dist/main.js"]
