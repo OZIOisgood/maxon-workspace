@@ -106,9 +106,9 @@ semantic-release:
     - docker login -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY
   script:
     # Set the docker image path
-    - DOCKER_APP_IMAGE_PATH='${CI_REGISTRY_IMAGE}/${APP_NAME}:${VERSION}'
+    - DOCKER_APP_IMAGE_PATH="${CI_REGISTRY_IMAGE}/${APP_NAME}:${VERSION}"
     # Go to the app build path
-    - cd 'apps/${APP_NAME}'
+    - cd apps/${APP_NAME}
     # Build the docker image
     - docker build -t $DOCKER_APP_IMAGE_PATH -f Dockerfile ../..
     # Push the docker image
