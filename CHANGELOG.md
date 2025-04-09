@@ -2,6 +2,18 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.0.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.0.1...0.0.2) (2025-04-09)
+
+
+### 🪲 Bug Fixes
+
+* correct syntax for Docker image path and directory change ([5aac747](https://gitlab.com/maxon-studios/maxon-workspace/commit/5aac7472843be9bcbd3458ba4318863a63d67275))
+
+
+### 🧰 Refactors
+
+* rename basic job reference and streamline build container definitions ([c51cb0f](https://gitlab.com/maxon-studios/maxon-workspace/commit/c51cb0f0b815be4efef78e5ae9faae032c2e10a2))
+
 ## 0.0.1 (2025-04-09)
 
 
