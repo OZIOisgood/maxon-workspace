@@ -22,7 +22,6 @@
             { "type": "chore", "hidden": true }
           ]
         },
-        "tagPrefix": "{projectName}@",
         "commitMessageFormat": "💠 Release {projectName} version {version}",
         "postTargets": ["gitlab-release"],
         "trackDeps": true,
