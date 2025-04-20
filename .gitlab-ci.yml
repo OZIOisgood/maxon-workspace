@@ -144,7 +144,7 @@ terraform:
     - cd infra
 
     # Save GCP credentials to file
-    - echo "$gcp-credentials" > gcp-key.json
+    - echo "$GCP_CREDENTIALS_JSON_RAW" > gcp-key.json
     # Export GCP credentials to environment variable for Terraform
     - export GOOGLE_APPLICATION_CREDENTIALS="$CI_PROJECT_DIR/infra/gcp-key.json"
   script:
@@ -154,8 +154,3 @@ terraform:
     - tofu plan
     # Apply Tofu changes
     - tofu apply -auto-approve
-  artifacts:
-    # Save gcp-key.json for later stages
-    paths:
-      - infra
-    expire_in: 1 day
