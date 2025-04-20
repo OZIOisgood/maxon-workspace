@@ -1,3 +1,11 @@
+locals {
+  zap_api_image_remote = replace(
+    var.project.apps.zap.api.image,
+    "registry.gitlab.com/",
+    "${var.project.region}-docker.pkg.dev/${var.project.id}/gitlab-proxy/"
+  )
+}
+
 resource "google_cloud_run_service" "zap-api" {
   name     = "zap-api"
   location = var.project.region
@@ -5,7 +13,7 @@ resource "google_cloud_run_service" "zap-api" {
   template {
     spec {
       containers {
-        image = var.project.apps.zap.api.image
+        image = local.zap_api_image_remote
       }
     }
   }

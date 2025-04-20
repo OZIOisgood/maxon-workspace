@@ -11,11 +11,6 @@ variable "project" {
           domain = string
           image  = string
         })
-        mini_app = object({
-          name = string
-          domain = string
-          image  = string
-        })
       })
     })
   })
@@ -30,11 +25,6 @@ variable "project" {
           name   = "zap-api"
           domain = "api.zap.m4xon.com"
           image  = "registry.gitlab.com/maxon-studios/maxon-workspace/zap-api:0.0.2"
-        }
-        mini_app = {
-          name   = "zap-mini-app"
-          domain = "mini.zap.m4xon.com"
-          image  = "registry.gitlab.com/maxon-studios/maxon-workspace/zap-mini-app:0.0.1"
         }
       }
     }
