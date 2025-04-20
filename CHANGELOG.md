@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.1.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.2...0.1.3) (2025-04-20)
+
+
+### 🪲 Bug Fixes
+
+* simplify Google Cloud service account activation command ([3b032ed](https://gitlab.com/maxon-studios/maxon-workspace/commit/3b032edf847d542b05afbc89dfa308b9431e5a26))
+
 ## [0.1.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.1...0.1.2) (2025-04-20)
 
 
