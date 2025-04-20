@@ -111,8 +111,8 @@ semantic-release:
     # Install required packages for Terraform
     - apt_install docker-cli
     
-    # Decode and activate Google Cloud service account
-    - echo "$GOOGLE_APPLICATION_CREDENTIALS" | tr -d '\r' > /tmp/gcp-key.json
+    # Activate Google Cloud service account
+    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > /tmp/gcp-key.json
     - gcloud auth activate-service-account --key-file=/tmp/gcp-key.json
     # Configure Docker to use gcloud as a credential helper
     - gcloud auth configure-docker --quiet
