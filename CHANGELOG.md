@@ -2,6 +2,14 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.1...0.2.2) (2025-04-20)
+
+
+### 🧰 Refactors
+
+* simplify CI configuration by removing unused job definitions and updating test stage ([e0d9beb](https://gitlab.com/maxon-studios/maxon-workspace/commit/e0d9beb50d355fb8b487ae9577b025dba646f12f))
+* streamline CI configuration by consolidating job definitions and improving build process ([17a7f56](https://gitlab.com/maxon-studios/maxon-workspace/commit/17a7f563ee85bc5201f1723e0cbe97f8ba96c126))
+
 ## [0.2.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.0...0.2.1) (2025-04-20)
 
 
