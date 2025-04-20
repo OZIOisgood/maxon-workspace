@@ -151,8 +151,8 @@ terraform:
     # # GCP_CREDENTIALS_JSON_RAW is already a file path
     # - export GOOGLE_APPLICATION_CREDENTIALS="$GCP_CREDENTIALS_JSON_RAW"
     
-    # log in to GCP
-    - cat gcp-key.json
+    # # log in to GCP
+    # - cat gcp-key.json
   script:
     # Initialize tofu
     - tofu init
