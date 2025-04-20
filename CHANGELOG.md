@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.1.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.1...0.1.2) (2025-04-20)
+
+
+### 🪲 Bug Fixes
+
+* update Google Cloud service account activation command to use tr for line endings ([f015077](https://gitlab.com/maxon-studios/maxon-workspace/commit/f015077721f4900f15e6e9f34394d4e718935eb7))
+
 ## [0.1.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.0...0.1.1) (2025-04-20)
 
 
