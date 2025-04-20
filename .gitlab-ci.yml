@@ -60,18 +60,6 @@ build:
       - .pnpm-store/
     expire_in: 1 day
 
-# lint:
-#   stage: test
-#   extends: .basic_node_job
-#   rules:
-#     - if: $CI_COMMIT_TAG
-#       when: never
-#     - when: always
-#   needs: []
-#   script:
-#     # Lint all projects
-#     - pnpm nx run-many --target=lint --all
-
 semantic-release:
   stage: publish
   extends: .basic_node_job
@@ -79,7 +67,7 @@ semantic-release:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
       when: manual
     - when: never
-  # needs: [build, lint]
+  needs: [build]
   script:
     # Includes common scripts
     - !reference [.common-scripts]
@@ -113,18 +101,6 @@ semantic-release:
     
     # Activate Google Cloud service account
     - echo "$GOOGLE_APPLICATION_CREDENTIALS" > /tmp/gcp-key.json
-    #   - gcloud auth activate-service-account --key-file=/tmp/gcp-key.json
-    #   # Configure Docker to use gcloud as a credential helper
-    #   - gcloud auth configure-docker --quiet
-    # script:
-    #   # Set the docker image path
-    #   - DOCKER_APP_IMAGE_PATH="${DOCKER_REGISTRY_PATH}/${APP_NAME}:${VERSION}"
-    #   # Go to the app build path
-    #   - cd apps/${APP_NAME}
-    #   # Build the docker image
-    #   - docker build -t $DOCKER_APP_IMAGE_PATH -f Dockerfile ../..
-    #   # Push the docker image
-    #   - docker push $DOCKER_APP_IMAGE_PATH
   artifacts:
     # Save the tmp folder for testing
     paths:
@@ -135,29 +111,3 @@ zap-api:build-container:
   extends: .build-container
   variables:
     APP_NAME: 'zap-api'
-
-# terraform:
-#   stage: infra-prod
-#   image: alpine:latest
-#   rules:
-#     - if: $CI_COMMIT_TAG == null
-#       when: never
-#     - when: always
-#   before_script:
-#     # Includes common scripts
-#     - !reference [.common-scripts]
-  
-#     # Install required packages for Terraform
-#     - apt_install curl gnupg
-#     # Install terraform
-#     - install_terraform
-    
-#     # Go to terraform directory
-#     - cd infra
-#   script:
-#     # Initialize tofu
-#     - tofu init
-#     # Plan Tofu changes
-#     - tofu plan
-#     # Apply Tofu changes
-#     - tofu apply -auto-approve
