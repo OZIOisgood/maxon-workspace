@@ -112,8 +112,10 @@ semantic-release:
     - apt_install docker-cli
     
     # Activate Google Cloud service account
-    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > /tmp/gcp-key.json
-    - gcloud auth activate-service-account --key-file=/tmp/gcp-key.json
+    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > gcp-key.json
+    - echo "$GOOGLE_APPLICATION_CREDENTIALS"
+    - cat gcp-key.json
+    - gcloud auth activate-service-account --key-file=gcp-key.json
     # Configure Docker to use gcloud as a credential helper
     - gcloud auth configure-docker --quiet
   script:
