@@ -113,6 +113,8 @@ semantic-release:
     
     # Activate Google Cloud service account
     - echo "$GOOGLE_APPLICATION_CREDENTIALS" > /tmp/gcp-key.json
+  script:
+    - echo "Building Docker image for $APP_NAME"
   artifacts:
     # Save the tmp folder for testing
     paths:
