@@ -3,7 +3,7 @@ resource "google_artifact_registry_repository" "gitlab_proxy" {
   location      = var.project.region
   repository_id = "gitlab-proxy"
   format        = "DOCKER"
-  mode          = "REMOTE"
+  mode          = "REMOTE_REPOSITORY"
 
   description = "Pull‑through cache for registry.gitlab.com"
 
