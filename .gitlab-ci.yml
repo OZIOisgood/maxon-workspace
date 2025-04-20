@@ -154,3 +154,8 @@ terraform:
     - tofu plan
     # Apply Tofu changes
     - tofu apply -auto-approve
+  artifacts:
+    # Save gcp-key.json for later stages
+    paths:
+      - infra
+    expire_in: 1 day
