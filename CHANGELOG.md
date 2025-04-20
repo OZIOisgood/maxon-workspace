@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.1.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.0...0.1.1) (2025-04-20)
+
+
+### 🪲 Bug Fixes
+
+* decode Google Cloud service account credentials before activation ([d132d17](https://gitlab.com/maxon-studios/maxon-workspace/commit/d132d1718a3c831aa2545b1aabb22e7f7d2094fd))
+
 ## [0.1.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.0.2...0.1.0) (2025-04-20)
 
 
