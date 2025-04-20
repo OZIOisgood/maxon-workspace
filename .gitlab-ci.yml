@@ -131,16 +131,23 @@ terraform:
   #   - if: $CI_COMMIT_TAG == null
   #     when: never
   #   - when: always
-  script:
+  before_script:
     # Includes common scripts
     - !reference [.common-scripts]
+  
     # Install required packages
     - apt_install curl gnupg
     # Prepare terraform repository
     - prepare_terraform
-
+    
     # Go to terraform directory
-    - cd terraform
+    - cd infra
+
+    # Save GCP credentials to file
+    - echo "$gcp-credentials" > gcp-key.json
+    # Export GCP credentials to environment variable for Terraform
+    - export GOOGLE_APPLICATION_CREDENTIALS="$CI_PROJECT_DIR/infra/gcp-key.json"
+  script:
     # Initialize tofu
     - tofu init
     # Plan Tofu changes
