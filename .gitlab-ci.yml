@@ -135,10 +135,10 @@ terraform:
     # Includes common scripts
     - !reference [.common-scripts]
   
-    # Install required packages
+    # Install required packages for Terraform
     - apt_install curl gnupg
-    # Prepare terraform repository
-    - prepare_terraform
+    # Install terraform
+    - install_terraform
     
     # Go to terraform directory
     - cd infra
