@@ -24,7 +24,7 @@ variable "project" {
         api = {
           name   = "zap-api"
           domain = "api.zap.m4xon.com"
-          image  = "registry.gitlab.com/maxon-studios/maxon-workspace/zap-api:0.0.2"
+          image  = "gcr.io/maxon-455314/zap-api:0.0.2"
         }
       }
     }

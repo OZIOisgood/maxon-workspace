@@ -23,11 +23,14 @@ include:
 variables:
   # Common variables
   VERSION: ${CI_COMMIT_TAG}
-
-  # Docker registry settings
-  DOCKER_REGISTRY: '${CI_REGISTRY}'
-  DOCKER_REGISTRY_USER: '${CI_REGISTRY_USER}'
-  DOCKER_REGISTRY_PASSWORD: '${CI_REGISTRY_PASSWORD}'
+  
+  # GCP settings
+  GCP_PROJECT_ID: "maxon-455314"
+  GCP_REGION: "europe-west3"
+  # Docker registry settings for GCP Container Registry
+  DOCKER_REGISTRY: "gcr.io"
+  # Full registry path with project ID
+  DOCKER_REGISTRY_PATH: "gcr.io/${GCP_PROJECT_ID}"
 
 .basic_node_job:
   image: node:alpine
@@ -92,7 +95,7 @@ semantic-release:
 
 .build-container:
   stage: package-build
-  image: docker:latest
+  image: google/cloud-sdk:alpine
   needs:
     - build
   rules:
@@ -102,11 +105,20 @@ semantic-release:
   services:
     - docker:dind
   before_script:
-    # Login to Docker registry
-    - docker login -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY
+    # Includes common scripts
+    - !reference [.common-scripts]
+  
+    # Install required packages for Terraform
+    - apt_install docker-cli
+    
+    # Decode and activate Google Cloud service account
+    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > /tmp/gcp-key.json
+    - gcloud auth activate-service-account --key-file=/tmp/gcp-key.json
+    # Configure Docker to use gcloud as a credential helper
+    - gcloud auth configure-docker --quiet
   script:
     # Set the docker image path
-    - DOCKER_APP_IMAGE_PATH="${CI_REGISTRY_IMAGE}/${APP_NAME}:${VERSION}"
+    - DOCKER_APP_IMAGE_PATH="${DOCKER_REGISTRY_PATH}/${APP_NAME}:${VERSION}"
     # Go to the app build path
     - cd apps/${APP_NAME}
     # Build the docker image

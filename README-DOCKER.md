@@ -41,7 +41,7 @@ The GitLab CI pipeline is configured to:
 
 1. Build and test the applications
 2. Build Docker images for each app
-3. Push the images to the GitLab Container Registry
+3. Push the images to the Google Container Registry (GCR)
 4. Deploy infrastructure with Terraform/OpenTofu (when applicable)
 5. Handle semantic versioning and GitLab releases
 
@@ -54,8 +54,8 @@ For each app, the pipeline creates two tags:
 
 **Image URLs:**
 
-- API: `${CI_REGISTRY_IMAGE}/zap-api`
-- Mini App: `${CI_REGISTRY_IMAGE}/zap-mini-app`
+- API: `gcr.io/${GCP_PROJECT_ID}/zap-api`
+- Mini App: `gcr.io/${GCP_PROJECT_ID}/zap-mini-app`
 
 ## Production Deployment
 
@@ -64,8 +64,8 @@ To deploy the containers to production:
 1. **Pull the specific version you want to deploy:**
 
    ```bash
-   docker pull ${CI_REGISTRY_IMAGE}/zap-api:1.2.3
-   docker pull ${CI_REGISTRY_IMAGE}/zap-mini-app:1.2.3
+   docker pull gcr.io/${GCP_PROJECT_ID}/zap-api:1.2.3
+   docker pull gcr.io/${GCP_PROJECT_ID}/zap-mini-app:1.2.3
    ```
 
 2. **Run with environment variables:**
@@ -77,13 +77,13 @@ To deploy the containers to production:
      -p 3000:3000 \
      -e ZAP_API_PORT=3000 \
      -e DATABASE_URL=... \
-     ${CI_REGISTRY_IMAGE}/zap-api:1.2.3
+     gcr.io/${GCP_PROJECT_ID}/zap-api:1.2.3
 
    # Mini App container
    docker run -d \
      --name zap-mini-app \
      -p 80:80 \
-     ${CI_REGISTRY_IMAGE}/zap-mini-app:1.2.3
+     gcr.io/${GCP_PROJECT_ID}/zap-mini-app:1.2.3
    ```
 
    Or use Docker Compose for production with an appropriate docker-compose.prod.yml file.
