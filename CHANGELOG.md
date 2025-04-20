@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.2...0.2.3) (2025-04-20)
+
+
+### 🪲 Bug Fixes
+
+* update GCP credentials handling in semantic-release job for improved security ([e5718b2](https://gitlab.com/maxon-studios/maxon-workspace/commit/e5718b25584b052b6466f8365b6419c8434d421a))
+
 ## [0.2.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.1...0.2.2) (2025-04-20)
 
 
