@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.0...0.2.1) (2025-04-20)
+
+
+### 🪲 Bug Fixes
+
+* update Docker image build step to use correct path for GCP credentials ([716d4d4](https://gitlab.com/maxon-studios/maxon-workspace/commit/716d4d45fc51e2faecb2aabf354fb64dbf93ce2c))
+
 ## [0.2.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.3...0.2.0) (2025-04-20)
 
 
