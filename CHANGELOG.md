@@ -2,6 +2,35 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.1.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.0.2...0.1.0) (2025-04-20)
+
+
+### 🦋 Features
+
+* add artifacts configuration to save gcp-key.json for later stages in Terraform ([226d02b](https://gitlab.com/maxon-studios/maxon-workspace/commit/226d02b60664b0af4a552824cd1702870a6c67c7))
+* add Route 53 hosted zone and output for nameservers in Terraform ([df9a133](https://gitlab.com/maxon-studios/maxon-workspace/commit/df9a133f9d5fde969b1a822a58f15055fe208a98))
+* implement GCP Cloud Run services and domain mapping for zap-api ([15f1529](https://gitlab.com/maxon-studios/maxon-workspace/commit/15f1529a750357dbc063f35cfa59a631a9b46ded))
+* refactor zap-api image handling and add gitlab proxy repository ([e0a448c](https://gitlab.com/maxon-studios/maxon-workspace/commit/e0a448c012518faefcb4e335e79700a360795a01))
+
+
+### 🪲 Bug Fixes
+
+* change echo to printf for saving GCP credentials in Terraform job ([f960a7f](https://gitlab.com/maxon-studios/maxon-workspace/commit/f960a7fec00041e5c272f14fb4559d347ba9ab0d))
+* comment out GCP login command in Terraform job to prevent credential exposure ([f3c7f44](https://gitlab.com/maxon-studios/maxon-workspace/commit/f3c7f44aefe5f859251e7e958735208defbaaaa3))
+* log GCP credentials after saving to gcp-key.json in Terraform job ([e6ec2dc](https://gitlab.com/maxon-studios/maxon-workspace/commit/e6ec2dc8802ae1dced7f16384f2b969d3ba254ad))
+* rename function prepare_terraform to install_terraform for consistency ([20e03d7](https://gitlab.com/maxon-studios/maxon-workspace/commit/20e03d77656f9039844692595d6b3352ac81d795))
+* uncomment docker_repository configuration in gitlab_proxy repository ([2036b96](https://gitlab.com/maxon-studios/maxon-workspace/commit/2036b96a1def33d76ccf2449e998c56296d4ccf5))
+* update Docker registry references to use Google Container Registry (GCR) ([df3ce76](https://gitlab.com/maxon-studios/maxon-workspace/commit/df3ce769c1ca19687dd1c60a0fe911cd470527b9))
+* update GCP credentials handling in Terraform CI job ([1411b0c](https://gitlab.com/maxon-studios/maxon-workspace/commit/1411b0ceada8a564818f2cd578418a371da4da37))
+* update GCP credentials handling in Terraform job to use file path directly ([0605b88](https://gitlab.com/maxon-studios/maxon-workspace/commit/0605b880a64228d8c9f08cd6dc1b8d9b0fb99395))
+* update mode in gitlab_proxy repository configuration to use REMOTE_REPOSITORY ([5e01ddd](https://gitlab.com/maxon-studios/maxon-workspace/commit/5e01dddba8187090a1673be10a94f086c12c0214))
+* update Terraform setup in CI pipeline to install required packages and Terraform ([8257bb5](https://gitlab.com/maxon-studios/maxon-workspace/commit/8257bb5b737a6647658f3630aba0742eab85defc))
+
+
+### 🧰 Refactors
+
+* restore and update CI jobs for building and linting; remove unused remote repository configuration ([77b4706](https://gitlab.com/maxon-studios/maxon-workspace/commit/77b470658413d0b91cee8b9a75d146ca7926b148))
+
 ## [0.0.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.0.1...0.0.2) (2025-04-09)
 
 
