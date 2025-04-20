@@ -2,6 +2,22 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.3...0.2.0) (2025-04-20)
+
+
+### 🦋 Features
+
+* add Docker image build step to semantic-release job ([3a17b8c](https://gitlab.com/maxon-studios/maxon-workspace/commit/3a17b8c69185a84a481e66ac206113c85531a16f))
+* add linting stage and update semantic-release dependencies ([0a576c5](https://gitlab.com/maxon-studios/maxon-workspace/commit/0a576c5c228c66d351fc0d2fd61882cc05819d14))
+
+
+### 🧰 Refactors
+
+* comment out unused dependencies and service account activation in CI configuration ([aeafbfd](https://gitlab.com/maxon-studios/maxon-workspace/commit/aeafbfdf8bc0c7daac558a805170bffa762731fa))
+* comment out unused lint and terraform stages in CI configuration ([7aaaa3d](https://gitlab.com/maxon-studios/maxon-workspace/commit/7aaaa3d3d3dd8b3b2861bf5f418bacc1d88da112))
+* remove commented-out lint and terraform stages from CI configuration ([793e012](https://gitlab.com/maxon-studios/maxon-workspace/commit/793e01222ac1e11379637dad2c6b5413c7a124b6))
+* update CI configuration by removing unused Docker build steps and commenting out Terraform stage ([ac41113](https://gitlab.com/maxon-studios/maxon-workspace/commit/ac411132e4cc94c162705e73c206245aa0d5e2fa))
+
 ## [0.1.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.1.2...0.1.3) (2025-04-20)
 
 
