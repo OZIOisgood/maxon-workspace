@@ -144,7 +144,7 @@ terraform:
     - cd infra
 
     # Save GCP credentials to file
-    - echo "$GCP_CREDENTIALS_JSON_RAW" > gcp-key.json
+    - printf "%s" "$GCP_CREDENTIALS_JSON_RAW" > gcp-key.json
     # Export GCP credentials to environment variable for Terraform
     - export GOOGLE_APPLICATION_CREDENTIALS="$CI_PROJECT_DIR/infra/gcp-key.json"
   script:
