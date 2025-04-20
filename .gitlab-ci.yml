@@ -112,13 +112,12 @@ semantic-release:
     - apt_install docker-cli
     
     # Activate Google Cloud service account
-    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > /tmp/gcp-key.json
+    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > gcp-key.json
   script:
-    - echo "Building Docker image for $APP_NAME"
+    - cat gcp-key.json
   artifacts:
-    # Save the tmp folder for testing
     paths:
-      - tmp/
+      - gcp-key.json
     expire_in: 1 day
 
 zap-api:build-container:
