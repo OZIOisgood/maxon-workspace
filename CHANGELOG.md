@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.7](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.6...0.2.7) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* update semantic-release job to always run on default branch and improve Google Cloud credentials handling ([2239617](https://gitlab.com/maxon-studios/maxon-workspace/commit/223961701551304447dccf154dab5b9e216606ca))
+
 ## [0.2.6](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.5...0.2.6) (2025-04-21)
 
 
