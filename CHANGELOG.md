@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.10](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.9...0.2.10) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* include common scripts in zap-api build container and add dependency for apply stage ([c32a683](https://gitlab.com/maxon-studios/maxon-workspace/commit/c32a683d1face39a143d65f60d1e56b2197470e0))
+
 ## [0.2.9](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.8...0.2.9) (2025-04-21)
 
 
