@@ -30,6 +30,8 @@ variables:
   # GCP settings
   GCP_PROJECT_ID: "maxon-455314"
   GCP_REGION: "europe-west3"
+  GCP_CREDENTIALS_FILE_PATH: "gcp-key.json"
+
   # Docker registry settings for GCP Container Registry
   DOCKER_REGISTRY: "gcr.io"
   # Full registry path with project ID
@@ -122,8 +124,8 @@ semantic-release:
     - apt_install docker-cli
     
     # Activate Google Cloud service account
-    - echo "$GOOGLE_SERVICE_ACCOUNT_CREDENTIALS" | base64 -d > gcp-key.json
-    - gcloud auth activate-service-account --key-file=gcp-key.json
+    - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
+    - gcloud auth activate-service-account --key-file="$GCP_CREDENTIALS_FILE_PATH"
     # Configure Docker to use gcloud as a credential helper
     - gcloud auth configure-docker --quiet
   script:
@@ -150,20 +152,22 @@ zap-api:build-container:
     # Terraform variables with TF_VAR_ prefix
     TF_VAR_project_id: ${GCP_PROJECT_ID}
     TF_VAR_region: ${GCP_REGION}
+    TF_VAR_credentials: ${GCP_CREDENTIALS_FILE_PATH}
     TF_VAR_zap_api_image: "${MAXON_APPS_ZAP_API_IMAGE}"
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
+    
+    # Go to terraform directory
+    - cd infra
   
     # Write credentials to a file
-    - echo "$GOOGLE_SERVICE_ACCOUNT_CREDENTIALS" | base64 -d > infra/gcp-key.json
+    - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
+    
     # Install required packages for Terraform
     - apt_install curl gnupg
     # Install terraform
     - install_terraform
-    
-    # Go to terraform directory
-    - cd infra
     
     # Initialize tofu
     - tofu init

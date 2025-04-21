@@ -1,5 +1,5 @@
 provider "google" {
-  project     = var.project.id
-  region      = var.project.region
-  credentials = "gcp-key.json"
+  project     = var.project_id
+  region      = var.region
+  credentials = var.credentials
 }

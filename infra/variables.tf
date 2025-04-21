@@ -8,6 +8,11 @@ variable "region" {
   type        = string
 }
 
+variable "credentials" {
+  description = "Path to GCP credentials file"
+  type        = string
+}
+
 variable "zap_api_name" {
   description = "Name for the ZAP API"
   type        = string
