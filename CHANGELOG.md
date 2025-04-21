@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.8](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.7...0.2.8) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* update Google Cloud credentials handling in CI configuration and Terraform provider ([ed04289](https://gitlab.com/maxon-studios/maxon-workspace/commit/ed042897eb5ae5d437186c51b9234c5809c9c8af))
+
 ## [0.2.7](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.6...0.2.7) (2025-04-21)
 
 
