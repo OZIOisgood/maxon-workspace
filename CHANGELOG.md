@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.9](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.8...0.2.9) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* correct job names and update Google Cloud credentials handling in CI configuration ([eb6d028](https://gitlab.com/maxon-studios/maxon-workspace/commit/eb6d0280ad7f987b4e38c8b2f1194dc217871c1c))
+
 ## [0.2.8](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.7...0.2.8) (2025-04-21)
 
 
