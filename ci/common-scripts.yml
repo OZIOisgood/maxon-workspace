@@ -66,5 +66,5 @@
   git_config_user() {
     git config --global user.name "Semantic Release Bot"
     git config --global user.email "semantic-release-bot@martynus.net"
-    git remote set-url origin "https://${DEPLOY_TOKEN_NAME}:${DEPLOY_ACCESS_TOKEN}@${CI_PROJECT_URL#https://}.git"
+    git remote set-url origin "https://${GL_TOKEN_NAME}:${GL_ACCESS_TOKEN}@${CI_PROJECT_URL#https://}.git"
   }

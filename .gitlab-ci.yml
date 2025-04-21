@@ -24,6 +24,10 @@ variables:
   # Common variables
   VERSION: ${CI_COMMIT_TAG}
 
+  # Gitlab access token variables
+  GL_TOKEN_NAME: ${GL_TOKEN_NAME}
+  GL_ACCESS_TOKEN: ${GL_ACCESS_TOKEN}
+
   # Apps names
   MAXON_APPS_ZAP_API_NAME: 'zap-api'
   
@@ -31,11 +35,8 @@ variables:
   GCP_PROJECT_ID: "maxon-455314"
   GCP_REGION: "europe-west3"
   GCP_CREDENTIALS_FILE_PATH: "gcp-key.json"
-
-  # Docker registry settings for GCP Container Registry
-  DOCKER_REGISTRY: "gcr.io"
-  # Full registry path with project ID
-  DOCKER_REGISTRY_PATH: "${DOCKER_REGISTRY}/${GCP_PROJECT_ID}"
+  GCP_DOCKER_REGISTRY: "gcr.io"
+  GCP_DOCKER_REGISTRY_PATH: "${GCP_DOCKER_REGISTRY}/${GCP_PROJECT_ID}"
 
   # Apps image paths
   MAXON_APPS_ZAP_API_IMAGE: "${DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${VERSION}"
@@ -130,7 +131,7 @@ semantic-release:
     - gcloud auth configure-docker --quiet
   script:
     # Set the docker image path
-    - DOCKER_APP_IMAGE_PATH="${DOCKER_REGISTRY_PATH}/${APP_NAME}:${VERSION}"
+    - DOCKER_APP_IMAGE_PATH="${GCP_DOCKER_REGISTRY_PATH}/${APP_NAME}:${VERSION}"
     # Go to the app build path
     - cd apps/${APP_NAME}
     # Build the docker image
@@ -141,7 +142,7 @@ semantic-release:
 zap-api:build-container:
   extends: .build-container
   variables:
-    APP_NAME: 'zap-api'
+    APP_NAME: ${MAXON_APPS_ZAP_API_NAME}
 
 
 
