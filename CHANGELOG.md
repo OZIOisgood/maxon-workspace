@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.0...0.3.1) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* update GitLab CI variables and refactor remote URL configuration for semantic-release ([0e5db2b](https://gitlab.com/maxon-studios/maxon-workspace/commit/0e5db2be1bae108f50596e6831a2ec9e36299b74))
+
 ## [0.3.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.11...0.3.0) (2025-04-21)
 
 
