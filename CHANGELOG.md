@@ -2,6 +2,18 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.11...0.3.0) (2025-04-21)
+
+
+### 🦋 Features
+
+* add GCP region and credentials variable for improved configuration management ([d61e3cf](https://gitlab.com/maxon-studios/maxon-workspace/commit/d61e3cfe0ba195f146539ecd6c0b0194a44d9f6b))
+
+
+### 🪲 Bug Fixes
+
+* refactor variables and update image paths for zap-api in CI and Terraform configurations ([53354bf](https://gitlab.com/maxon-studios/maxon-workspace/commit/53354bfac06fc877810459b3312bac25746beb2a))
+
 ## [0.2.11](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.10...0.2.11) (2025-04-21)
 
 
