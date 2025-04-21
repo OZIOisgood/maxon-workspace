@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.4...0.2.5) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* update semantic-release job to include Docker configuration and remove sensitive echo statements ([00d88c9](https://gitlab.com/maxon-studios/maxon-workspace/commit/00d88c98d434effbfb5602bd5f20de15871e4030))
+
 ## [0.2.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.3...0.2.4) (2025-04-21)
 
 
