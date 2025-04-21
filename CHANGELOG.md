@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.6](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.5...0.2.6) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* update terraform job to use google/cloud-sdk image and install necessary packages ([48af619](https://gitlab.com/maxon-studios/maxon-workspace/commit/48af619c9182f407de9a9e2a15602e962477aab1))
+
 ## [0.2.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.4...0.2.5) (2025-04-21)
 
 
