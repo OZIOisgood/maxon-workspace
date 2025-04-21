@@ -140,6 +140,9 @@ zap-api:build-container:
   stage: infra-prod
   image: google/cloud-sdk:alpine
   before_script:
+    # Includes common scripts
+    - !reference [.common-scripts]
+  
     # Write credentials to a file
     - echo "$GOOGLE_SERVICE_ACCOUNT_CREDENTIALS" | base64 -d > infra/gcp-key.json
     # Install required packages for Terraform
@@ -165,6 +168,8 @@ plan:
 
 apply:
   extends: .basic-infra-job
+  needs:
+    - plan
   rules:
     - if: $CI_COMMIT_TAG == null
       when: never
