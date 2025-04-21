@@ -77,7 +77,7 @@ semantic-release:
   extends: .basic_node_job
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
-      when: manual
+      when: always # manual
     - when: never
   needs: [build, lint]
   script:
@@ -148,9 +148,13 @@ terraform:
     # Install required packages for Terraform
     - apt_install docker-cli
     
-    # Activate Google Cloud service account
+    # Properly handle Google Cloud credentials
+    # Write credentials to a file
     - echo "$GOOGLE_APPLICATION_CREDENTIALS" > gcp-key.json
-    - gcloud auth activate-service-account --key-file=gcp-key.json
+    # Set environment variable to point to credentials file
+    - export GOOGLE_APPLICATION_CREDENTIALS=$(pwd)/gcp-key.json
+    # Activate the service account
+    - gcloud auth activate-service-account --key-file=$GOOGLE_APPLICATION_CREDENTIALS
   script:
     # Install required packages for Terraform
     - apt_install curl gnupg
