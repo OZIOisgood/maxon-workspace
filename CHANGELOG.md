@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.2.11](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.10...0.2.11) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* update zap-api configuration to use variables for name and image path ([040437c](https://gitlab.com/maxon-studios/maxon-workspace/commit/040437cffb8e782165c08be33b596997af459f03))
+
 ## [0.2.10](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.2.9...0.2.10) (2025-04-21)
 
 
