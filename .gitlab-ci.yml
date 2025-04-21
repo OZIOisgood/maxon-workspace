@@ -32,7 +32,7 @@ variables:
   # Full registry path with project ID
   DOCKER_REGISTRY_PATH: "gcr.io/${GCP_PROJECT_ID}"
 
-.basic_node_job:
+.basic-node-job:
   image: node:alpine
   before_script:
     # Includes common scripts
@@ -42,7 +42,7 @@ variables:
 
 build:
   stage: build
-  extends: .basic_node_job
+  extends: .basic-node-job
   script:
     # Build all projects
     - pnpm nx run-many --target=build --all
@@ -62,7 +62,7 @@ build:
 
 lint:
   stage: test
-  extends: .basic_node_job
+  extends: .basic-node-job
   rules:
     - if: $CI_COMMIT_TAG
       when: never
@@ -74,7 +74,7 @@ lint:
 
 semantic-release:
   stage: publish
-  extends: .basic_node_job
+  extends: .basic-node-job
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
       when: always # manual
@@ -115,7 +115,7 @@ semantic-release:
     - apt_install docker-cli
     
     # Activate Google Cloud service account
-    - echo "$GOOGLE_SERVICE_ACCOUNT_CREDENTIALS" > gcp-key.json
+    - echo "$GOOGLE_SERVICE_ACCOUNT_CREDENTIALS" | base64 -d > gcp-key.json
     - gcloud auth activate-service-account --key-file=gcp-key.json
     # Configure Docker to use gcloud as a credential helper
     - gcloud auth configure-docker --quiet
@@ -134,16 +134,14 @@ zap-api:build-container:
   variables:
     APP_NAME: 'zap-api'
 
-terraform:
+
+
+.basic-infra-job:
   stage: infra-prod
   image: google/cloud-sdk:alpine
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: always
   before_script:
     # Write credentials to a file
-    - echo "$GOOGLE_SERVICE_ACCOUNT_CREDENTIALS" > infra/gcp-key.json
+    - echo "$GOOGLE_SERVICE_ACCOUNT_CREDENTIALS" | base64 -d > infra/gcp-key.json
     # Install required packages for Terraform
     - apt_install curl gnupg
     # Install terraform
@@ -151,10 +149,26 @@ terraform:
     
     # Go to terraform directory
     - cd infra
-  script:
+    
     # Initialize tofu
     - tofu init
+
+plan:
+  extends: .basic-infra-job
+  rules:
+    - if: $CI_COMMIT_TAG == null
+      when: never
+    - when: always
+  script:
     # Plan Tofu changes
     - tofu plan
+
+apply:
+  extends: .basic-infra-job
+  rules:
+    - if: $CI_COMMIT_TAG == null
+      when: never
+    - when: manual
+  script:
     # Apply Tofu changes
     - tofu apply -auto-approve
