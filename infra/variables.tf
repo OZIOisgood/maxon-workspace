@@ -1,42 +1,26 @@
-variable "project" {
-  description = "Project configuration"
+variable "project_id" {
+  description = "GCP Project ID"
+  type        = string
+}
 
-  type = object({
-    id     = string
-    region = string
-    version = string
+variable "region" {
+  description = "GCP Region"
+  type        = string
+}
 
-    registry = object({
-      path = string
-    })
+variable "zap_api_name" {
+  description = "Name for the ZAP API"
+  type        = string
+  default     = "zap-api"
+}
 
-    apps = object({
-      zap = object({
-        api = object({
-          name = string
-          domain = string
-          image  = string
-        })
-      })
-    })
-  })
+variable "zap_api_domain" {
+  description = "Domain for the ZAP API"
+  type        = string
+  default     = "api.zap.m4xon.com" 
+}
 
-  default = {
-    id     = env("GCP_PROJECT_ID")
-    region = env("GCP_REGION")
-    version = env("VERSION")
-
-    registry = {
-      path = env("DOCKER_REGISTRY_PATH")
-    }
-
-    apps = {
-      zap = {
-        api = {
-          name   = "zap-api"
-          domain = "api.zap.m4xon.com"
-        }
-      }
-    }
-  }
+variable "zap_api_image" {
+  description = "Docker image for the ZAP API"
+  type        = string
 }
