@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.1...0.3.2) (2025-04-21)
+
+
+### 🪲 Bug Fixes
+
+* correct GCP Docker registry path for zap-api image variable ([95b56bd](https://gitlab.com/maxon-studios/maxon-workspace/commit/95b56bdf143e88f89f5b0e3abf355c5def4c85bb))
+
 ## [0.3.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.0...0.3.1) (2025-04-21)
 
 
