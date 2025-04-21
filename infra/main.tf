@@ -1,11 +1,11 @@
 resource "google_cloud_run_service" "zap-api" {
-  name     = "zap-api"
+  name     = var.project.apps.zap.api.name
   location = var.project.region
 
   template {
     spec {
       containers {
-        image = var.project.apps.zap.api.image
+        image = "${var.project.registry.path}/${var.project.apps.zap.api.name}:${var.project.version}"
       }
     }
   }

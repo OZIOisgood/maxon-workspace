@@ -4,6 +4,12 @@ variable "project" {
   type = object({
     id     = string
     region = string
+    version = string
+
+    registry = object({
+      path = string
+    })
+
     apps = object({
       zap = object({
         api = object({
@@ -16,15 +22,19 @@ variable "project" {
   })
 
   default = {
-    id     = "maxon-455314"
-    region = "europe-west3"
+    id     = env("GCP_PROJECT_ID")
+    region = env("GCP_REGION")
+    version = env("VERSION")
+
+    registry = {
+      path = env("DOCKER_REGISTRY_PATH")
+    }
 
     apps = {
       zap = {
         api = {
           name   = "zap-api"
           domain = "api.zap.m4xon.com"
-          image  = "gcr.io/maxon-455314/zap-api:0.0.2"
         }
       }
     }
