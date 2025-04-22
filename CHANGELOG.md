@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.2...0.3.3) (2025-04-22)
+
+
+### 🪲 Bug Fixes
+
+* update Dockerfile and Terraform configuration for ZAP API environment variables and port exposure ([a1155ca](https://gitlab.com/maxon-studios/maxon-workspace/commit/a1155ca4e04e348e0ec7afff0d7a0cb9eb689628))
+
 ## [0.3.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.1...0.3.2) (2025-04-21)
 
 
