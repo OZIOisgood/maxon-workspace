@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.4...0.3.5) (2025-04-22)
+
+
+### 🪲 Bug Fixes
+
+* update port configuration for ZAP API to support Cloud Run environment ([78d651b](https://gitlab.com/maxon-studios/maxon-workspace/commit/78d651b3bb8f69309c0775a19d2927eb9691687b))
+
 ## [0.3.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.3...0.3.4) (2025-04-22)
 
 
