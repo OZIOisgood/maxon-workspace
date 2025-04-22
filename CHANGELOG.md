@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.6](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.5...0.3.6) (2025-04-22)
+
+
+### 🪲 Bug Fixes
+
+* update port exposure in Dockerfile for Cloud Run compatibility ([9506b9d](https://gitlab.com/maxon-studios/maxon-workspace/commit/9506b9db339b4cdf705ffae5d4351def4dad0af4))
+
 ## [0.3.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.4...0.3.5) (2025-04-22)
 
 
