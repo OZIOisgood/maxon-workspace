@@ -40,7 +40,7 @@ COPY --from=build /app/dist/apps/zap-api ./dist
 ENV NODE_ENV production
 
 # Expose the API port
-EXPOSE ${ZAP_API_PORT}
+EXPOSE $ZAP_API_PORT
 
 # Start the application
 CMD ["node", "dist/main.js"]

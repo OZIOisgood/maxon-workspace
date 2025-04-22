@@ -6,6 +6,17 @@ resource "google_cloud_run_service" "zap-api" {
     spec {
       containers {
         image = var.zap_api_image
+
+        # Add environment variables
+        env {
+          name = "ZAP_API_PORT"
+          value = tostring(var.zap_api_port)
+        }
+
+        # Add port configuration
+        ports {
+          container_port = var.zap_api_port
+        }
       }
     }
   }
