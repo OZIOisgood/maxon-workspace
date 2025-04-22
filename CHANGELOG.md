@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.3...0.3.4) (2025-04-22)
+
+
+### 🪲 Bug Fixes
+
+* add missing environment variable for ZAP API container ([fd676ca](https://gitlab.com/maxon-studios/maxon-workspace/commit/fd676cafe9ce1e11a68b3f3573e78bb9742ec887))
+
 ## [0.3.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.2...0.3.3) (2025-04-22)
 
 
