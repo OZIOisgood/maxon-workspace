@@ -11,7 +11,10 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const globalPrefix = 'api';
   app.setGlobalPrefix(globalPrefix);
-  const port = process.env.ZAP_API_PORT;
+  
+  // Use PORT (set by Cloud Run) or fall back to ZAP_API_PORT (for local dev)
+  const port = process.env.PORT || process.env.ZAP_API_PORT || 8080;
+  
   await app.listen(port);
   Logger.log(
     `🚀 Application is running on: http://localhost:${port}/${globalPrefix}`
