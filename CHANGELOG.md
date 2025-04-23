@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.4.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.1...0.4.2) (2025-04-23)
+
+
+### 🪲 Bug Fixes
+
+* adjust GCP credentials handling in CI and remove commented domain mapping ([1b6b77a](https://gitlab.com/maxon-studios/maxon-workspace/commit/1b6b77ae175539768336d59e74f056fce96dca59))
+
 ## [0.4.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.0...0.4.1) (2025-04-23)
 
 
