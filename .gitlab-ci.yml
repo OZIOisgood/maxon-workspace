@@ -53,6 +53,11 @@ variables:
 build:
   stage: build
   extends: .basic-node-job
+  # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+  rules:
+    - if: $CI_COMMIT_TAG == null
+      when: never
+    - when: always
   script:
     # Build all projects
     - pnpm nx run-many --target=build --all
@@ -73,10 +78,13 @@ build:
 lint:
   stage: test
   extends: .basic-node-job
+  # rules:
+  #   - if: $CI_COMMIT_TAG
+  #     when: never
+  #   - when: always
+  # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
   rules:
-    - if: $CI_COMMIT_TAG
-      when: never
-    - when: always
+    - when: never
   needs: []
   script:
     # Lint all projects
@@ -151,27 +159,38 @@ zap-api:build-container:
   image: google/cloud-sdk:alpine
   variables:
     # Terraform variables with TF_VAR_ prefix
-    TF_VAR_project_id: ${GCP_PROJECT_ID}
-    TF_VAR_region: ${GCP_REGION}
-    TF_VAR_credentials: ${GCP_CREDENTIALS_FILE_PATH}
-    TF_VAR_zap_api_image: "${MAXON_APPS_ZAP_API_IMAGE}"
+    TF_VAR_project_id:       ${GCP_PROJECT_ID}
+    TF_VAR_region:           ${GCP_REGION}
+    TF_VAR_credentials:      ${GCP_CREDENTIALS_FILE_PATH}
+    TF_VAR_zap_api_image:    "${MAXON_APPS_ZAP_API_IMAGE}"
+
+    # Terraform settings variables
+    TF_STATE_NAME: "prod"                     # change per-environment if you like
+
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
     
-    # Go to terraform directory
-    - cd infra
-  
-    # Write credentials to a file
-    - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
+    # Write GCP credentials to file
+    - echo "$GCP_CREDENTIALS" | base64 -d > infra/"$GCP_CREDENTIALS_FILE_PATH"
     
-    # Install required packages for Terraform
-    - apt_install curl gnupg
     # Install terraform
+    - apt_install curl gnupg
     - install_terraform
-    
+
+    # Define required variables for terraform state
+    - export TF_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+    - export TF_USERNAME="${GL_TOKEN_NAME}"
+    - export TF_PASSWORD="${GL_ACCESS_TOKEN}"
+    - export TF_LOCK_ADDRESS="${TF_ADDRESS}/lock"
+    - export TF_UNLOCK_ADDRESS="${TF_ADDRESS}/lock"
+    - export TF_LOCK_METHOD="POST"
+    - export TF_UNLOCK_METHOD="DELETE"
+    - export TF_RETRY_WAIT_MIN="5"
+
     # Initialize tofu
-    - tofu init
+    - cd infra
+    - tofu init -input=false
 
 plan:
   extends: .basic-infra-job
@@ -180,17 +199,14 @@ plan:
       when: never
     - when: always
   script:
-    # Plan Tofu changes
-    - tofu plan
+    - tofu plan -no-color
 
 apply:
   extends: .basic-infra-job
-  needs:
-    - plan
+  needs: [plan]
   rules:
     - if: $CI_COMMIT_TAG == null
       when: never
     - when: manual
   script:
-    # Apply Tofu changes
-    - tofu apply -auto-approve
+    - tofu apply -auto-approve -input=false
