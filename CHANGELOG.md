@@ -2,6 +2,14 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.4.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.0...0.4.1) (2025-04-23)
+
+
+### 🪲 Bug Fixes
+
+* update GitLab CI configuration for build and lint stages, refine Terraform settings ([c167206](https://gitlab.com/maxon-studios/maxon-workspace/commit/c167206dd28c47a76d4b4601542bb1476e4acdbc))
+* update semantic-release rules and remove temporary needs ([6a2b362](https://gitlab.com/maxon-studios/maxon-workspace/commit/6a2b362451cf7acdd218d076aff4e7d86a2ca390))
+
 ## [0.4.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.8...0.4.0) (2025-04-23)
 
 
