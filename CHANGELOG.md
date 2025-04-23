@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.3.8](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.7...0.3.8) (2025-04-23)
+
+
+### 🪲 Bug Fixes
+
+* refactor GCP settings and app names in GitLab CI configuration ([7e4da6d](https://gitlab.com/maxon-studios/maxon-workspace/commit/7e4da6dd267f5278f8f437f797f0ad649419ca7f))
+
 ## [0.3.7](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.6...0.3.7) (2025-04-23)
 
 
