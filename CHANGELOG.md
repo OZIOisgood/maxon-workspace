@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.4.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.8...0.4.0) (2025-04-23)
+
+
+### 🦋 Features
+
+* add IAM policy for Cloud Run service to allow public access ([a074713](https://gitlab.com/maxon-studios/maxon-workspace/commit/a07471356b8a24cef6e0060b4b9c12e848617ff9))
+
 ## [0.3.8](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.3.7...0.3.8) (2025-04-23)
 
 
