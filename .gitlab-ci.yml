@@ -27,16 +27,16 @@ variables:
   # Gitlab access token variables
   GL_TOKEN_NAME: ${GL_TOKEN_NAME}
   GL_ACCESS_TOKEN: ${GL_ACCESS_TOKEN}
-
-  # Apps names
-  MAXON_APPS_ZAP_API_NAME: 'zap-api'
   
   # GCP settings
-  GCP_PROJECT_ID: "maxon-455314"
-  GCP_REGION: "europe-west3"
+  GCP_PROJECT_ID: "${GCP_PROJECT_ID}"
+  GCP_REGION: "${GCP_REGION}"
   GCP_CREDENTIALS_FILE_PATH: "gcp-key.json"
   GCP_DOCKER_REGISTRY: "gcr.io"
   GCP_DOCKER_REGISTRY_PATH: "${GCP_DOCKER_REGISTRY}/${GCP_PROJECT_ID}"
+
+  # Apps names
+  MAXON_APPS_ZAP_API_NAME: 'zap-api'
 
   # Apps image paths
   MAXON_APPS_ZAP_API_IMAGE: "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${VERSION}"
