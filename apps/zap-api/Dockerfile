@@ -38,10 +38,9 @@ COPY --from=build /app/dist/apps/zap-api ./dist
 
 # Set environment variables
 ENV NODE_ENV production
-ENV PORT 8080
 
-# Expose port 8080 that Cloud Run expects
-EXPOSE 8080
+# Expose the API port
+EXPOSE $ZAP_API_PORT
 
 # Start the application
 CMD ["node", "dist/main.js"]
