@@ -178,7 +178,8 @@ zap-api:build-container:
     - !reference [.common-scripts]
     
     # Write GCP credentials to file
-    - echo "$GCP_CREDENTIALS" | base64 -d > infra/"$GCP_CREDENTIALS_FILE_PATH"
+    - cd infra
+    - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
     
     # Install terraform
     - apt_install curl gnupg
@@ -195,7 +196,6 @@ zap-api:build-container:
     - export TF_RETRY_WAIT_MIN="5"
 
     # Initialize tofu
-    - cd infra
     - tofu init -input=false
 
 plan:
