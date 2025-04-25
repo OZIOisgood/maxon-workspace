@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.4.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.3...0.4.4) (2025-04-25)
+
+
+### 🪲 Bug Fixes
+
+* update IAM policy resource references to use zap-api service ([ffdc782](https://gitlab.com/maxon-studios/maxon-workspace/commit/ffdc782bcb901157db4f3f3f44f32271b8e94f36))
+
 ## [0.4.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.2...0.4.3) (2025-04-25)
 
 
