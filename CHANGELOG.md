@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.4.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.2...0.4.3) (2025-04-25)
+
+
+### 🧰 Refactors
+
+* reorganize Cloud Run resources and clean up commented code ([026f4b7](https://gitlab.com/maxon-studios/maxon-workspace/commit/026f4b7fe3fcb2061aba48815cd60f43a906c81d))
+
 ## [0.4.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.1...0.4.2) (2025-04-23)
 
 
