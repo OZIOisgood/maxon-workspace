@@ -49,9 +49,9 @@ data "google_iam_policy" "noauth" {
 
 // Apply the policy to the Cloud Run service.
 resource "google_cloud_run_service_iam_policy" "noauth" {
-  location = google_cloud_run_service.parma_mining_discord_cloud_run.location
-  project  = google_cloud_run_service.parma_mining_discord_cloud_run.project
-  service  = google_cloud_run_service.parma_mining_discord_cloud_run.name
+  location = google_cloud_run_service.zap-api.location
+  project  = google_cloud_run_service.zap-api.project
+  service  = google_cloud_run_service.zap-api.name
 
   policy_data = data.google_iam_policy.noauth.policy_data
 }
