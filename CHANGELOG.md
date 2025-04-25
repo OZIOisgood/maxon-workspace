@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.4.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.4...0.4.5) (2025-04-25)
+
+
+### 🧰 Refactors
+
+* comment out unused domain mapping and IAM policy resources in Cloud Run configuration ([d1a9687](https://gitlab.com/maxon-studios/maxon-workspace/commit/d1a968704dd99b2e0f4727310f08b54aca774000))
+
 ## [0.4.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.3...0.4.4) (2025-04-25)
 
 
