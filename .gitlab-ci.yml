@@ -1,3 +1,6 @@
+# TODO:
+# -  use 'only' to simplify rules
+
 workflow:
   rules:
     - if: $CI_COMMIT_TAG == null && $CI_COMMIT_AUTHOR == "Semantic Release Bot <semantic-release-bot@martynus.net>"
@@ -42,121 +45,180 @@ variables:
   MAXON_APPS_ZAP_API_IMAGE: "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${VERSION}"
   
 
-.basic-node-job:
-  image: node:alpine
-  before_script:
-    # Includes common scripts
-    - !reference [.common-scripts]
-    # Prepare pnpm repository
-    - prepare_pnpm
+# .basic-node-job:
+#   image: node:alpine
+#   before_script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
+#     # Prepare pnpm repository
+#     - prepare_pnpm
 
-build:
-  stage: build
-  extends: .basic-node-job
-  # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: always
-  script:
-    # Build all projects
-    - pnpm nx run-many --target=build --all
-  cache:
-    key:
-      files:
-        - pnpm-lock.yaml
-    paths:
-      - .pnpm-store
-  artifacts:
-    # Save build output for later stages
-    paths:
-      - dist/
-      - node_modules/
-      - .pnpm-store/
-    expire_in: 1 day
+# build:
+#   stage: build
+#   extends: .basic-node-job
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: always
+#   script:
+#     # Build all projects
+#     - pnpm nx run-many --target=build --all
+#   cache:
+#     key:
+#       files:
+#         - pnpm-lock.yaml
+#     paths:
+#       - .pnpm-store
+#   artifacts:
+#     # Save build output for later stages
+#     paths:
+#       - dist/
+#       - node_modules/
+#       - .pnpm-store/
+#     expire_in: 1 day
 
-lint:
-  stage: test
-  extends: .basic-node-job
-  # rules:
-  #   - if: $CI_COMMIT_TAG
-  #     when: never
-  #   - when: always
-  # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
-  rules:
-    - when: never
-  needs: []
-  script:
-    # Lint all projects
-    - pnpm nx run-many --target=lint --all
+# lint:
+#   stage: test
+#   extends: .basic-node-job
+#   # rules:
+#   #   - if: $CI_COMMIT_TAG
+#   #     when: never
+#   #   - when: always
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   rules:
+#     - when: never
+#   needs: []
+#   script:
+#     # Lint all projects
+#     - pnpm nx run-many --target=lint --all
 
-semantic-release:
-  stage: publish
-  extends: .basic-node-job
-  # rules:
-  #   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
-  #     when: manual
-  #   - when: never
-  # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
-      when: always
-    - when: never
-  # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
-  # needs: [build, lint]
-  script:
-    # Includes common scripts
-    - !reference [.common-scripts]
-    # Install required packages
-    - apt_install git curl
-    # Configure git for semantic-release
-    - git_config_user
-    # Install Release CLI
-    - install_release_cli
+# semantic-release:
+#   stage: publish
+#   extends: .basic-node-job
+#   # rules:
+#   #   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
+#   #     when: manual
+#   #   - when: never
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
+#       when: always
+#     - when: never
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   # needs: [build, lint]
+#   script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
+#     # Install required packages
+#     - apt_install git curl
+#     # Configure git for semantic-release
+#     - git_config_user
+#     # Install Release CLI
+#     - install_release_cli
 
-    # Analyze commits and determine the next version
-    - pnpm nx run maxon-workspace:release
+#     # Analyze commits and determine the next version
+#     - pnpm nx run maxon-workspace:release
 
-.build-container:
-  stage: package-build
-  image: google/cloud-sdk:alpine
-  needs:
-    - build
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: always
-  services:
-    - docker:dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-  before_script:
-    # Includes common scripts
-    - !reference [.common-scripts]
+# .build-container:
+#   stage: package-build
+#   image: google/cloud-sdk:alpine
+#   needs:
+#     - build
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: always
+#   services:
+#     - docker:dind
+#   variables:
+#     DOCKER_HOST: tcp://docker:2375
+#     DOCKER_TLS_CERTDIR: ""
+#   before_script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
   
-    # Install required packages for Terraform
-    - apt_install docker-cli
+#     # Install required packages for Terraform
+#     - apt_install docker-cli
     
-    # Activate Google Cloud service account
-    - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
-    - gcloud auth activate-service-account --key-file="$GCP_CREDENTIALS_FILE_PATH"
-    # Configure Docker to use gcloud as a credential helper
-    - gcloud auth configure-docker --quiet
-  script:
-    # Set the docker image path
-    - DOCKER_APP_IMAGE_PATH="${GCP_DOCKER_REGISTRY_PATH}/${APP_NAME}:${VERSION}"
-    # Go to the app build path
-    - cd apps/${APP_NAME}
-    # Build the docker image
-    - docker build -t $DOCKER_APP_IMAGE_PATH -f Dockerfile ../..
-    # Push the docker image
-    - docker push $DOCKER_APP_IMAGE_PATH
+#     # Activate Google Cloud service account
+#     - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
+#     - gcloud auth activate-service-account --key-file="$GCP_CREDENTIALS_FILE_PATH"
+#     # Configure Docker to use gcloud as a credential helper
+#     - gcloud auth configure-docker --quiet
+#   script:
+#     # Set the docker image path
+#     - DOCKER_APP_IMAGE_PATH="${GCP_DOCKER_REGISTRY_PATH}/${APP_NAME}:${VERSION}"
+#     # Go to the app build path
+#     - cd apps/${APP_NAME}
+#     # Build the docker image
+#     - docker build -t $DOCKER_APP_IMAGE_PATH -f Dockerfile ../..
+#     # Push the docker image
+#     - docker push $DOCKER_APP_IMAGE_PATH
 
-zap-api:build-container:
-  extends: .build-container
-  variables:
-    APP_NAME: ${MAXON_APPS_ZAP_API_NAME}
+# zap-api:build-container:
+#   extends: .build-container
+#   variables:
+#     APP_NAME: ${MAXON_APPS_ZAP_API_NAME}
+
+
+
+# .basic-infra-job:
+#   stage: infra-prod
+#   image: google/cloud-sdk:alpine
+#   variables:
+#     # Terraform variables with TF_VAR_ prefix
+#     TF_VAR_project_id:       ${GCP_PROJECT_ID}
+#     TF_VAR_region:           ${GCP_REGION}
+#     TF_VAR_credentials:      ${GCP_CREDENTIALS_FILE_PATH}
+#     TF_VAR_zap_api_image:    "${MAXON_APPS_ZAP_API_IMAGE}"
+
+#     # Terraform settings variables
+#     TF_STATE_NAME: "prod"                     # change per-environment if you like
+
+#   before_script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
+    
+#     # Write GCP credentials to file
+#     - cd infra
+#     - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
+    
+#     # Install terraform
+#     - apt_install curl gnupg
+#     - install_terraform
+
+#     # Define required variables for terraform state
+#     - export TF_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+#     - export TF_USERNAME="${GL_TOKEN_NAME}"
+#     - export TF_PASSWORD="${GL_ACCESS_TOKEN}"
+#     - export TF_LOCK_ADDRESS="${TF_ADDRESS}/lock"
+#     - export TF_UNLOCK_ADDRESS="${TF_ADDRESS}/lock"
+#     - export TF_LOCK_METHOD="POST"
+#     - export TF_UNLOCK_METHOD="DELETE"
+#     - export TF_RETRY_WAIT_MIN="5"
+
+#     # Initialize tofu
+#     - tofu init -input=false
+
+# plan:
+#   extends: .basic-infra-job
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: always
+#   script:
+#     - tofu plan -no-color
+
+# apply:
+#   extends: .basic-infra-job
+#   needs: [plan]
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: manual
+#   script:
+#     - tofu apply -auto-approve -input=false
 
 
 
@@ -168,10 +230,18 @@ zap-api:build-container:
     TF_VAR_project_id:       ${GCP_PROJECT_ID}
     TF_VAR_region:           ${GCP_REGION}
     TF_VAR_credentials:      ${GCP_CREDENTIALS_FILE_PATH}
-    TF_VAR_zap_api_image:    "${MAXON_APPS_ZAP_API_IMAGE}"
+    TF_VAR_zap_api_image:    "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${0.4.5}" # "${MAXON_APPS_ZAP_API_IMAGE}"
 
     # Terraform settings variables
-    TF_STATE_NAME: "prod"                     # change per-environment if you like
+    TF_STATE_NAME: "production"
+    TF_ADDRESS: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+    TF_USERNAME: "${GL_TOKEN_NAME}"
+    TF_PASSWORD: "${GL_ACCESS_TOKEN}"
+    TF_LOCK_ADDRESS: "${TF_ADDRESS}/lock"
+    TF_UNLOCK_ADDRESS: "${TF_ADDRESS}/lock"
+    TF_LOCK_METHOD: "POST"
+    TF_UNLOCK_METHOD: "DELETE"
+    TF_RETRY_WAIT_MIN: "5"
 
   before_script:
     # Includes common scripts
@@ -185,34 +255,11 @@ zap-api:build-container:
     - apt_install curl gnupg
     - install_terraform
 
-    # Define required variables for terraform state
-    - export TF_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
-    - export TF_USERNAME="${GL_TOKEN_NAME}"
-    - export TF_PASSWORD="${GL_ACCESS_TOKEN}"
-    - export TF_LOCK_ADDRESS="${TF_ADDRESS}/lock"
-    - export TF_UNLOCK_ADDRESS="${TF_ADDRESS}/lock"
-    - export TF_LOCK_METHOD="POST"
-    - export TF_UNLOCK_METHOD="DELETE"
-    - export TF_RETRY_WAIT_MIN="5"
-
     # Initialize tofu
-    - tofu init -input=false
+    - tofu init
 
-plan:
+plan-and-apply:
   extends: .basic-infra-job
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: always
   script:
-    - tofu plan -no-color
-
-apply:
-  extends: .basic-infra-job
-  needs: [plan]
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: manual
-  script:
-    - tofu apply -auto-approve -input=false
+    - tofu plan
+    - tofu apply -auto-approve

@@ -39,19 +39,19 @@ resource "google_cloud_run_service" "zap-api" {
 
 # /* --------------------------------------- IAM -------------------------------------- */
 
-# // Define a policy that allows any user to invoke the Cloud Run service.
 # data "google_iam_policy" "noauth" {
 #   binding {
-#     role    = "roles/run.invoker"
-#     members = ["allUsers"]
+#     role = "roles/run.invoker"
+#     members = [
+#       "allUsers",
+#     ]
 #   }
 # }
 
-# // Apply the policy to the Cloud Run service.
 # resource "google_cloud_run_service_iam_policy" "noauth" {
-#   location = google_cloud_run_service.zap-api.location
-#   project  = google_cloud_run_service.zap-api.project
-#   service  = google_cloud_run_service.zap-api.name
+#   location    = google_cloud_run_service.default.location
+#   project     = google_cloud_run_service.default.project
+#   service     = google_cloud_run_service.default.name
 
 #   policy_data = data.google_iam_policy.noauth.policy_data
 # }
