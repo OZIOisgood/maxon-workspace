@@ -1,3 +1,5 @@
+/* --------------------------------- GCP --------------------------------- */
+
 variable "project_id" {
   description = "GCP Project ID"
   type        = string
@@ -12,6 +14,8 @@ variable "credentials" {
   description = "Path to GCP credentials file"
   type        = string
 }
+
+/* --------------------------------- ZAP API --------------------------------- */
 
 variable "zap_api_name" {
   description = "Name for the ZAP API"
@@ -36,7 +40,8 @@ variable "zap_api_image" {
   type        = string
 }
 
-/* --------------------------------- TF BACKEND HTTP --------------------------------- */
+/* --------------------------------- BACKEND HTTP --------------------------------- */
+
 variable "backend_http_address" {
   description = "HTTP backend address"
   type        = string

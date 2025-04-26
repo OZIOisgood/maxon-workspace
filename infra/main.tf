@@ -24,18 +24,18 @@ resource "google_cloud_run_service" "zap-api" {
 
 # /* --------------------------------- DOMAIN MAPPING --------------------------------- */
 
-# resource "google_cloud_run_domain_mapping" "zap-api-domain" {
-#   location = var.region
-#   name     = var.zap_api_domain
+resource "google_cloud_run_domain_mapping" "zap-api-domain" {
+  location = var.region
+  name     = var.zap_api_domain
 
-#   metadata {
-#     namespace = var.project_id
-#   }
+  metadata {
+    namespace = var.project_id
+  }
 
-#   spec {
-#     route_name = google_cloud_run_service.zap-api.name
-#   }
-# }
+  spec {
+    route_name = google_cloud_run_service.zap-api.name
+  }
+}
 
 # /* --------------------------------------- IAM -------------------------------------- */
 
