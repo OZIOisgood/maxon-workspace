@@ -35,3 +35,47 @@ variable "zap_api_image" {
   description = "Docker image for the ZAP API"
   type        = string
 }
+
+/* --------------------------------- TF BACKEND HTTP --------------------------------- */
+variable "backend_http_address" {
+  description = "HTTP backend address"
+  type        = string
+}
+
+variable "backend_http_lock_address" {
+  description = "HTTP backend lock address"
+  type        = string
+}
+
+variable "backend_http_unlock_address" {
+  description = "HTTP backend unlock address"
+  type        = string
+}
+
+variable "backend_http_username" {
+  description = "HTTP backend username"
+  type        = string
+}
+
+variable "backend_http_password" {
+  description = "HTTP backend password"
+  type        = string
+}
+
+variable "backend_http_lock_method" {
+  description = "HTTP backend lock method"
+  type        = string
+  default     = "POST"
+}
+
+variable "backend_http_unlock_method" {
+  description = "HTTP backend unlock method"
+  type        = string
+  default     = "DELETE"
+}
+
+variable "backend_http_retry_wait_min" {
+  description = "HTTP backend retry wait minimum time in seconds"
+  type        = number
+  default     = 5
+}

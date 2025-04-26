@@ -233,15 +233,22 @@ variables:
     TF_VAR_zap_api_image:    "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${0.4.5}" # "${MAXON_APPS_ZAP_API_IMAGE}"
 
     # Terraform settings variables
-    TF_STATE_NAME: "production"
-    TF_ADDRESS: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
-    TF_USERNAME: "${GL_TOKEN_NAME}"
-    TF_PASSWORD: "${GL_ACCESS_TOKEN}"
-    TF_LOCK_ADDRESS: "${TF_ADDRESS}/lock"
-    TF_UNLOCK_ADDRESS: "${TF_ADDRESS}/lock"
-    TF_LOCK_METHOD: "POST"
-    TF_UNLOCK_METHOD: "DELETE"
-    TF_RETRY_WAIT_MIN: "5"
+    TF_VAR_state_name: "production"
+    TF_VAR_backend_http_address: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_VAR_state_name}"
+    TF_VAR_backend_http_lock_address: "${TF_VAR_backend_http_address}/lock"
+    TF_VAR_backend_http_unlock_address: "${TF_VAR_backend_http_address}/lock"
+    TF_VAR_backend_http_username: "${GL_TOKEN_NAME}"
+    TF_VAR_backend_http_password: "${GL_ACCESS_TOKEN}"
+    # TF_STATE_NAME: "production"
+    # TF_ADDRESS: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+    # TF_USERNAME: "${GL_TOKEN_NAME}"
+    # TF_PASSWORD: "${GL_ACCESS_TOKEN}"
+    # TF_LOCK_ADDRESS: "${TF_ADDRESS}/lock"
+    # TF_UNLOCK_ADDRESS: "${TF_ADDRESS}/lock"
+
+    # TF_LOCK_METHOD: "POST"
+    # TF_UNLOCK_METHOD: "DELETE"
+    # TF_RETRY_WAIT_MIN: "5"
 
   before_script:
     # Includes common scripts
@@ -256,16 +263,16 @@ variables:
     - install_terraform
 
     # Initialize tofu
-    # - tofu init
-    - tofu init \
-      -backend-config=address=${TF_ADDRESS} \
-      -backend-config=lock_address=${TF_LOCK_ADDRESS} \
-      -backend-config=unlock_address=${TF_UNLOCK_ADDRESS} \
-      -backend-config=username=${TF_USERNAME} \
-      -backend-config=password=${TF_PASSWORD} \
-      -backend-config=lock_method=${TF_LOCK_METHOD} \
-      -backend-config=unlock_method=${TF_UNLOCK_METHOD} \
-      -backend-config=retry_wait_min=${TF_RETRY_WAIT_MIN}
+    - tofu init
+    # - tofu init |
+    #   -backend-config=address=${TF_ADDRESS}
+    #   -backend-config=lock_address=${TF_LOCK_ADDRESS}
+    #   -backend-config=unlock_address=${TF_UNLOCK_ADDRESS}
+    #   -backend-config=username=${TF_USERNAME}
+    #   -backend-config=password=${TF_PASSWORD}
+    #   -backend-config=lock_method=${TF_LOCK_METHOD}
+    #   -backend-config=unlock_method=${TF_UNLOCK_METHOD}
+    #   -backend-config=retry_wait_min=${TF_RETRY_WAIT_MIN}
 
 plan-and-apply:
   extends: .basic-infra-job
