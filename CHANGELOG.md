@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.0...0.5.1) (2025-04-29)
+
+
+### 🧰 Refactors
+
+* reorganize Terraform variables in GitLab CI/CD configuration ([982830b](https://gitlab.com/maxon-studios/maxon-workspace/commit/982830bdfcf817eb8c4fbc711780f7d0aca1c103))
+
 ## [0.5.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.5...0.5.0) (2025-04-29)
 
 
