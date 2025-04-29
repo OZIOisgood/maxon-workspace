@@ -15,31 +15,6 @@ variable "credentials" {
   type        = string
 }
 
-/* --------------------------------- ZAP API --------------------------------- */
-
-variable "zap_api_name" {
-  description = "Name for the ZAP API"
-  type        = string
-  default     = "zap-api"
-}
-
-variable "zap_api_domain" {
-  description = "Domain for the ZAP API"
-  type        = string
-  default     = "api.zap.m4xon.com"
-}
-
-variable "zap_api_port" {
-  description = "Port for the ZAP API"
-  type        = number
-  default     = 8080
-}
-
-variable "zap_api_image" {
-  description = "Docker image for the ZAP API"
-  type        = string
-}
-
 /* --------------------------------- BACKEND HTTP --------------------------------- */
 
 variable "backend_http_address" {
@@ -83,4 +58,54 @@ variable "backend_http_retry_wait_min" {
   description = "HTTP backend retry wait minimum time in seconds"
   type        = number
   default     = 5
+}
+
+/* --------------------------------- ZAP API --------------------------------- */
+
+variable "zap_api_name" {
+  description = "Name for the ZAP API"
+  type        = string
+  default     = "zap-api"
+}
+
+variable "zap_api_domain" {
+  description = "Domain for the ZAP API"
+  type        = string
+  default     = "api.zap.m4xon.com"
+}
+
+variable "zap_api_port" {
+  description = "Port for the ZAP API"
+  type        = number
+  default     = 8080
+}
+
+variable "zap_api_image" {
+  description = "Docker image for the ZAP API"
+  type        = string
+}
+
+/* --------------------------------- ZAP MINI APP --------------------------------- */
+
+variable "zap_mini_app_name" {
+  description = "Name for the ZAP MINI APP"
+  type        = string
+  default     = "zap-mini-app"
+}
+
+variable "zap_mini_app_domain" {
+  description = "Domain for the ZAP MINI APP"
+  type        = string
+  default     = "mini-app.zap.m4xon.com"
+}
+
+variable "zap_mini_app_port" {
+  description = "Port for the ZAP MINI APP"
+  type        = number
+  default     = 8080
+}
+
+variable "zap_mini_app_image" {
+  description = "Docker image for the ZAP MINI APP"
+  type        = string
 }
