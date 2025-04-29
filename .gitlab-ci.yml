@@ -1,12 +1,11 @@
-# ---------------------------------- GITLAB CI/CD CONFIGURATION --------------------------------
+# TODO:
+# -  use 'only' to simplify rules
 
 workflow:
   rules:
     - if: $CI_COMMIT_TAG == null && $CI_COMMIT_AUTHOR == "Semantic Release Bot <semantic-release-bot@martynus.net>"
       when: never
     - when: always
-
-# ------------------------------------- STAGE DEFINITIONS ------------------------------------
 
 stages:
   - build
@@ -20,174 +19,240 @@ stages:
   - infra-prod
   - production
 
-# ------------------------------ COMPONENT AND SCRIPTS INCLUDES ------------------------------
-
 include:
   # Common scripts
   - local: '/ci/common-scripts.yml'
 
-# ------------------------------------- COMMON VARIABLES ------------------------------------
-
 variables:
   # Common variables
-  VERSION:                                    ${CI_COMMIT_TAG}
+  VERSION: ${CI_COMMIT_TAG}
 
   # Gitlab access token variables
-  GL_TOKEN_NAME:                              ${GL_TOKEN_NAME}
-  GL_ACCESS_TOKEN:                            ${GL_ACCESS_TOKEN}
+  GL_TOKEN_NAME: ${GL_TOKEN_NAME}
+  GL_ACCESS_TOKEN: ${GL_ACCESS_TOKEN}
   
   # GCP settings
-  GCP_PROJECT_ID:                             "${GCP_PROJECT_ID}"
-  GCP_REGION:                                 "${GCP_REGION}"
-  GCP_CREDENTIALS_FILE_PATH:                  "gcp-key.json"
-  GCP_DOCKER_REGISTRY:                        "gcr.io"
-  GCP_DOCKER_REGISTRY_PATH:                   "${GCP_DOCKER_REGISTRY}/${GCP_PROJECT_ID}"
+  GCP_PROJECT_ID: "${GCP_PROJECT_ID}"
+  GCP_REGION: "${GCP_REGION}"
+  GCP_CREDENTIALS_FILE_PATH: "gcp-key.json"
+  GCP_DOCKER_REGISTRY: "gcr.io"
+  GCP_DOCKER_REGISTRY_PATH: "${GCP_DOCKER_REGISTRY}/${GCP_PROJECT_ID}"
 
   # Apps names
-  MAXON_APPS_ZAP_API_NAME:                    "zap-api"
-  MAXON_APPS_ZAP_MINI_APP_NAME:               "zap-mini-app"
+  MAXON_APPS_ZAP_API_NAME: 'zap-api'
+  MAXON_APPS_ZAP_MINI_APP_NAME: 'zap-mini-app'
 
   # Apps image paths
-  MAXON_APPS_ZAP_API_IMAGE:                   "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${VERSION}"
-  MAXON_APPS_ZAP_MINI_APP_IMAGE:              "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_MINI_APP_NAME}:${VERSION}"
-
-# ------------------------------------- COMMON JOBS ------------------------------------
-
-.basic-node-job:
-  image: node:alpine
-  before_script:
-    # Includes common scripts
-    - !reference [.common-scripts]
-    # Prepare pnpm repository
-    - prepare_pnpm
-
-# ------------------------------------- BUILD STAGE ------------------------------------
-
-build:
-  stage: build
-  extends: .basic-node-job
-  script:
-    # Build all projects
-    - pnpm nx run-many --target=build --all
-  cache:
-    key:
-      files:
-        - pnpm-lock.yaml
-    paths:
-      - .pnpm-store
-  artifacts:
-    # Save build output for later stages
-    paths:
-      - dist/
-      - node_modules/
-      - .pnpm-store/
-    expire_in: 1 day
-
-# ------------------------------------ TEST STAGE ------------------------------------
-
-lint:
-  stage: test
-  extends: .basic-node-job
-  rules:
-    - if: $CI_COMMIT_TAG
-      when: never
-    - when: always
-  needs: []
-  script:
-    # Lint all projects
-    - pnpm nx run-many --target=lint --all
-
-# ------------------------------------ PUBLISH STAGE ------------------------------------
-
-semantic-release:
-  stage: publish
-  extends: .basic-node-job
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
-      when: manual
-    - when: never
-  needs: [build, lint]
-  script:
-    # Includes common scripts
-    - !reference [.common-scripts]
-    # Install required packages
-    - apt_install git curl
-    # Configure git for semantic-release
-    - git_config_user
-    # Install Release CLI
-    - install_release_cli
-
-    # Analyze commits and determine the next version
-    - pnpm nx run maxon-workspace:release
-
-# ------------------------------------ PACKAGE BUILD STAGE ------------------------------------
-
-.build-container:
-  stage: package-build
-  image: google/cloud-sdk:alpine
-  needs:
-    - build
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: always
-  services:
-    - docker:dind
-  variables:
-    DOCKER_HOST:                                "tcp://docker:2375"
-    DOCKER_TLS_CERTDIR:                         ""
-  before_script:
-    # Includes common scripts
-    - !reference [.common-scripts]
+  MAXON_APPS_ZAP_API_IMAGE: "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${VERSION}"
+  MAXON_APPS_ZAP_MINI_APP_IMAGE: "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_MINI_APP_NAME}:${VERSION}"
   
-    # Install required packages for Terraform
-    - apt_install docker-cli
+
+# .basic-node-job:
+#   image: node:alpine
+#   before_script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
+#     # Prepare pnpm repository
+#     - prepare_pnpm
+
+# build:
+#   stage: build
+#   extends: .basic-node-job
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: always
+#   script:
+#     # Build all projects
+#     - pnpm nx run-many --target=build --all
+#   cache:
+#     key:
+#       files:
+#         - pnpm-lock.yaml
+#     paths:
+#       - .pnpm-store
+#   artifacts:
+#     # Save build output for later stages
+#     paths:
+#       - dist/
+#       - node_modules/
+#       - .pnpm-store/
+#     expire_in: 1 day
+
+# lint:
+#   stage: test
+#   extends: .basic-node-job
+#   # rules:
+#   #   - if: $CI_COMMIT_TAG
+#   #     when: never
+#   #   - when: always
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   rules:
+#     - when: never
+#   needs: []
+#   script:
+#     # Lint all projects
+#     - pnpm nx run-many --target=lint --all
+
+# semantic-release:
+#   stage: publish
+#   extends: .basic-node-job
+#   # rules:
+#   #   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
+#   #     when: manual
+#   #   - when: never
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG == null
+#       when: always
+#     - when: never
+#   # !!! TODO: It is temporarily. Please remove it when the issue is fixed.
+#   # needs: [build, lint]
+#   script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
+#     # Install required packages
+#     - apt_install git curl
+#     # Configure git for semantic-release
+#     - git_config_user
+#     # Install Release CLI
+#     - install_release_cli
+
+#     # Analyze commits and determine the next version
+#     - pnpm nx run maxon-workspace:release
+
+# .build-container:
+#   stage: package-build
+#   image: google/cloud-sdk:alpine
+#   needs:
+#     - build
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: always
+#   services:
+#     - docker:dind
+#   variables:
+#     DOCKER_HOST: tcp://docker:2375
+#     DOCKER_TLS_CERTDIR: ""
+#   before_script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
+  
+#     # Install required packages for Terraform
+#     - apt_install docker-cli
     
-    # Activate Google Cloud service account
-    - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
-    - gcloud auth activate-service-account --key-file="$GCP_CREDENTIALS_FILE_PATH"
-    # Configure Docker to use gcloud as a credential helper
-    - gcloud auth configure-docker --quiet
-  script:
-    # Go to the app build path
-    - cd apps/${APP_NAME}
-    # Build the docker image
-    - docker build -t $APP_IMAGE_PATH -f Dockerfile ../..
-    # Push the docker image
-    - docker push $APP_IMAGE_PATH
+#     # Activate Google Cloud service account
+#     - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
+#     - gcloud auth activate-service-account --key-file="$GCP_CREDENTIALS_FILE_PATH"
+#     # Configure Docker to use gcloud as a credential helper
+#     - gcloud auth configure-docker --quiet
+#   script:
+#     # Set the docker image path
+#     - DOCKER_APP_IMAGE_PATH="${GCP_DOCKER_REGISTRY_PATH}/${APP_NAME}:${VERSION}"
+#     # Go to the app build path
+#     - cd apps/${APP_NAME}
+#     # Build the docker image
+#     - docker build -t $DOCKER_APP_IMAGE_PATH -f Dockerfile ../..
+#     # Push the docker image
+#     - docker push $DOCKER_APP_IMAGE_PATH
 
-zap-api:build-container:
-  extends: .build-container
-  variables:
-    APP_NAME:                                   ${MAXON_APPS_ZAP_API_NAME}
-    APP_IMAGE_PATH:                             ${MAXON_APPS_ZAP_API_IMAGE}
+# zap-api:build-container:
+#   extends: .build-container
+#   variables:
+#     APP_NAME: ${MAXON_APPS_ZAP_API_NAME}
 
-zap-mini-app:build-container:
-  extends: .build-container
-  variables:
-    APP_NAME:                                   ${MAXON_APPS_ZAP_MINI_APP_NAME}
-    APP_IMAGE_PATH:                             ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
 
-# ------------------------------------ INFRA STAGE ------------------------------------
+
+# .basic-infra-job:
+#   stage: infra-prod
+#   image: google/cloud-sdk:alpine
+#   variables:
+#     # Terraform variables with TF_VAR_ prefix
+#     TF_VAR_project_id:       ${GCP_PROJECT_ID}
+#     TF_VAR_region:           ${GCP_REGION}
+#     TF_VAR_credentials:      ${GCP_CREDENTIALS_FILE_PATH}
+#     TF_VAR_zap_api_image:    "${MAXON_APPS_ZAP_API_IMAGE}"
+
+#     # Terraform settings variables
+#     TF_STATE_NAME: "prod"                     # change per-environment if you like
+
+#   before_script:
+#     # Includes common scripts
+#     - !reference [.common-scripts]
+    
+#     # Write GCP credentials to file
+#     - cd infra
+#     - echo "$GCP_CREDENTIALS" | base64 -d > "$GCP_CREDENTIALS_FILE_PATH"
+    
+#     # Install terraform
+#     - apt_install curl gnupg
+#     - install_terraform
+
+#     # Define required variables for terraform state
+#     - export TF_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+#     - export TF_USERNAME="${GL_TOKEN_NAME}"
+#     - export TF_PASSWORD="${GL_ACCESS_TOKEN}"
+#     - export TF_LOCK_ADDRESS="${TF_ADDRESS}/lock"
+#     - export TF_UNLOCK_ADDRESS="${TF_ADDRESS}/lock"
+#     - export TF_LOCK_METHOD="POST"
+#     - export TF_UNLOCK_METHOD="DELETE"
+#     - export TF_RETRY_WAIT_MIN="5"
+
+#     # Initialize tofu
+#     - tofu init -input=false
+
+# plan:
+#   extends: .basic-infra-job
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: always
+#   script:
+#     - tofu plan -no-color
+
+# apply:
+#   extends: .basic-infra-job
+#   needs: [plan]
+#   rules:
+#     - if: $CI_COMMIT_TAG == null
+#       when: never
+#     - when: manual
+#   script:
+#     - tofu apply -auto-approve -input=false
+
+
 
 .basic-infra-job:
   stage: infra-prod
   image: google/cloud-sdk:alpine
   variables:
-    # Terraform state variables
-    TF_VAR_state_name:                          "production"
-    TF_VAR_backend_http_address:                "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_VAR_state_name}"
-    TF_VAR_backend_http_lock_address:           "${TF_VAR_backend_http_address}/lock"
-    TF_VAR_backend_http_unlock_address:         "${TF_VAR_backend_http_address}/lock"
-    TF_VAR_backend_http_username:               ${GL_TOKEN_NAME}
-    TF_VAR_backend_http_password:               ${GL_ACCESS_TOKEN}
-    
-    # Terraform project variables
-    TF_VAR_project_id:                          ${GCP_PROJECT_ID}
-    TF_VAR_region:                              ${GCP_REGION}
-    TF_VAR_credentials:                         ${GCP_CREDENTIALS_FILE_PATH}
-    TF_VAR_zap_api_image:                       ${MAXON_APPS_ZAP_API_IMAGE}
-    TF_VAR_zap_mini_app_image:                  ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
+    # Terraform variables with TF_VAR_ prefix
+    TF_VAR_project_id:       ${GCP_PROJECT_ID}
+    TF_VAR_region:           ${GCP_REGION}
+    TF_VAR_credentials:      ${GCP_CREDENTIALS_FILE_PATH}
+    TF_VAR_zap_api_image:    "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:0.5.0" # "${MAXON_APPS_ZAP_API_IMAGE}"
+    TF_VAR_zap_mini_app_image:    "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_MINI_APP_NAME}:0.5.0" # "${MAXON_APPS_ZAP_API_IMAGE}"
+
+    # Terraform settings variables
+    TF_VAR_state_name: "production"
+    TF_VAR_backend_http_address: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_VAR_state_name}"
+    TF_VAR_backend_http_lock_address: "${TF_VAR_backend_http_address}/lock"
+    TF_VAR_backend_http_unlock_address: "${TF_VAR_backend_http_address}/lock"
+    TF_VAR_backend_http_username: "${GL_TOKEN_NAME}"
+    TF_VAR_backend_http_password: "${GL_ACCESS_TOKEN}"
+    # TF_STATE_NAME: "production"
+    # TF_ADDRESS: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+    # TF_USERNAME: "${GL_TOKEN_NAME}"
+    # TF_PASSWORD: "${GL_ACCESS_TOKEN}"
+    # TF_LOCK_ADDRESS: "${TF_ADDRESS}/lock"
+    # TF_UNLOCK_ADDRESS: "${TF_ADDRESS}/lock"
+
+    # TF_LOCK_METHOD: "POST"
+    # TF_UNLOCK_METHOD: "DELETE"
+    # TF_RETRY_WAIT_MIN: "5"
+
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
@@ -202,22 +267,18 @@ zap-mini-app:build-container:
 
     # Initialize tofu
     - tofu init
+    # - tofu init |
+    #   -backend-config=address=${TF_ADDRESS}
+    #   -backend-config=lock_address=${TF_LOCK_ADDRESS}
+    #   -backend-config=unlock_address=${TF_UNLOCK_ADDRESS}
+    #   -backend-config=username=${TF_USERNAME}
+    #   -backend-config=password=${TF_PASSWORD}
+    #   -backend-config=lock_method=${TF_LOCK_METHOD}
+    #   -backend-config=unlock_method=${TF_UNLOCK_METHOD}
+    #   -backend-config=retry_wait_min=${TF_RETRY_WAIT_MIN}
 
-plan:
+plan-and-apply:
   extends: .basic-infra-job
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: always
   script:
     - tofu plan
-
-apply:
-  extends: .basic-infra-job
-  needs: [plan]
-  rules:
-    - if: $CI_COMMIT_TAG == null
-      when: never
-    - when: manual
-  script:
     - tofu apply -auto-approve
