@@ -35,14 +35,6 @@ variables:
   # Gitlab access token variables
   GL_TOKEN_NAME:                              ${GL_TOKEN_NAME}
   GL_ACCESS_TOKEN:                            ${GL_ACCESS_TOKEN}
-
-  # Terraform state variables
-  TF_VAR_state_name:                          "production"
-  TF_VAR_backend_http_address:                "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_VAR_state_name}"
-  TF_VAR_backend_http_lock_address:           "${TF_VAR_backend_http_address}/lock"
-  TF_VAR_backend_http_unlock_address:         "${TF_VAR_backend_http_address}/lock"
-  TF_VAR_backend_http_username:               ${GL_TOKEN_NAME}
-  TF_VAR_backend_http_password:               ${GL_ACCESS_TOKEN}
   
   # GCP settings
   GCP_PROJECT_ID:                             "${GCP_PROJECT_ID}"
@@ -58,13 +50,6 @@ variables:
   # Apps image paths
   MAXON_APPS_ZAP_API_IMAGE:                   "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_API_NAME}:${VERSION}"
   MAXON_APPS_ZAP_MINI_APP_IMAGE:              "${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ZAP_MINI_APP_NAME}:${VERSION}"
-  
-  # Terraform project variables
-  TF_VAR_project_id:                          ${GCP_PROJECT_ID}
-  TF_VAR_region:                              ${GCP_REGION}
-  TF_VAR_credentials:                         ${GCP_CREDENTIALS_FILE_PATH}
-  TF_VAR_zap_api_image:                       ${MAXON_APPS_ZAP_API_IMAGE}
-  TF_VAR_zap_mini_app_image:                  ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
 
 # ------------------------------------- COMMON JOBS ------------------------------------
 
@@ -149,8 +134,8 @@ semantic-release:
   services:
     - docker:dind
   variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST:                                "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR:                         ""
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
@@ -174,20 +159,35 @@ semantic-release:
 zap-api:build-container:
   extends: .build-container
   variables:
-    APP_NAME: ${MAXON_APPS_ZAP_API_NAME}
-    APP_IMAGE_PATH: ${MAXON_APPS_ZAP_API_IMAGE}
+    APP_NAME:                                   ${MAXON_APPS_ZAP_API_NAME}
+    APP_IMAGE_PATH:                             ${MAXON_APPS_ZAP_API_IMAGE}
 
 zap-mini-app:build-container:
   extends: .build-container
   variables:
-    APP_NAME: ${MAXON_APPS_ZAP_MINI_APP_NAME}
-    APP_IMAGE_PATH: ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
+    APP_NAME:                                   ${MAXON_APPS_ZAP_MINI_APP_NAME}
+    APP_IMAGE_PATH:                             ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
 
 # ------------------------------------ INFRA STAGE ------------------------------------
 
 .basic-infra-job:
   stage: infra-prod
   image: google/cloud-sdk:alpine
+  variables:
+    # Terraform state variables
+    TF_VAR_state_name:                          "production"
+    TF_VAR_backend_http_address:                "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_VAR_state_name}"
+    TF_VAR_backend_http_lock_address:           "${TF_VAR_backend_http_address}/lock"
+    TF_VAR_backend_http_unlock_address:         "${TF_VAR_backend_http_address}/lock"
+    TF_VAR_backend_http_username:               ${GL_TOKEN_NAME}
+    TF_VAR_backend_http_password:               ${GL_ACCESS_TOKEN}
+    
+    # Terraform project variables
+    TF_VAR_project_id:                          ${GCP_PROJECT_ID}
+    TF_VAR_region:                              ${GCP_REGION}
+    TF_VAR_credentials:                         ${GCP_CREDENTIALS_FILE_PATH}
+    TF_VAR_zap_api_image:                       ${MAXON_APPS_ZAP_API_IMAGE}
+    TF_VAR_zap_mini_app_image:                  ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
