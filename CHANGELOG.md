@@ -2,6 +2,30 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.5...0.5.0) (2025-04-29)
+
+
+### 🦋 Features
+
+* add Terraform backend HTTP configuration variables and update initialization script ([0709b45](https://gitlab.com/maxon-studios/maxon-workspace/commit/0709b459bfcb21d67d8b189fc9fc73284acced39))
+* add zap-mini-app service and domain mapping to Cloud Run ([c257118](https://gitlab.com/maxon-studios/maxon-workspace/commit/c257118cd85f61501a6f8eea8d975298da848e31))
+
+
+### 🪲 Bug Fixes
+
+* correct version syntax for TF_VAR_zap_api_image in CI configuration ([44d6539](https://gitlab.com/maxon-studios/maxon-workspace/commit/44d6539a8b09d3e0c047ff996c70f574d7dd1f14))
+* update IAM policy resource references to use zap-api service ([8844f3a](https://gitlab.com/maxon-studios/maxon-workspace/commit/8844f3aaa71e5e5ec51140af4a3ae9e1854f379d))
+* update TF_VAR_zap_api_image version to 0.4.4 in CI configuration ([d675b49](https://gitlab.com/maxon-studios/maxon-workspace/commit/d675b490b7cf0c385a39966d62b33d777cf52510))
+* update TF_VAR_zap_api_image version to 0.4.5 and uncomment IAM policy configuration in main.tf ([f942a99](https://gitlab.com/maxon-studios/maxon-workspace/commit/f942a991f38cfcd96cb49f6d40dcffda463b644b))
+* update tofu init command with backend configuration options ([5f2de05](https://gitlab.com/maxon-studios/maxon-workspace/commit/5f2de05ff958789a1b0189d32e4c8499caf329e7))
+
+
+### 🧰 Refactors
+
+* enhance GitLab CI/CD configuration with improved variable handling and structure ([351d2ac](https://gitlab.com/maxon-studios/maxon-workspace/commit/351d2ac4fc7c61465b9bb493272ade41c29c0995))
+* organize GitLab CI variables and add zap-mini-app build configuration ([a986b66](https://gitlab.com/maxon-studios/maxon-workspace/commit/a986b669b75fbbfca426ec8bea5504ef12917539))
+* uncomment domain mapping resource in main.tf and organize variable sections in variables.tf ([a2bdcf1](https://gitlab.com/maxon-studios/maxon-workspace/commit/a2bdcf161a73ce46f4a7297a9f7efe134a5d9748))
+
 ## [0.4.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.4.4...0.4.5) (2025-04-25)
 
 
