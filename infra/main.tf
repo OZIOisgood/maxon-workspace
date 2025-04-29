@@ -83,7 +83,7 @@ data "google_iam_policy" "noauth" {
   }
 }
 
-resource "google_cloud_run_service_iam_policy" "noauth" {
+resource "google_cloud_run_service_iam_policy" "zap-api-iam-policy" {
   location    = google_cloud_run_service.zap-api.location
   project     = google_cloud_run_service.zap-api.project
   service     = google_cloud_run_service.zap-api.name
@@ -91,7 +91,7 @@ resource "google_cloud_run_service_iam_policy" "noauth" {
   policy_data = data.google_iam_policy.noauth.policy_data
 }
 
-resource "google_cloud_run_service_iam_policy" "noauth" {
+resource "google_cloud_run_service_iam_policy" "zap-mini-app-iam-policy" {
   location    = google_cloud_run_service.zap-mini-app.location
   project     = google_cloud_run_service.zap-mini-app.project
   service     = google_cloud_run_service.zap-mini-app.name
