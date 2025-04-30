@@ -2,6 +2,18 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.6](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.5...0.5.6) (2025-04-30)
+
+
+### 🪲 Bug Fixes
+
+* update Nginx configuration to listen on port 8080 ([d7a2253](https://gitlab.com/maxon-studios/maxon-workspace/commit/d7a2253c0a3a7a9614726c2e0d822d9c7f7fc023))
+
+
+### 🧰 Refactors
+
+* replace hardcoded port with environment variable for Nginx configuration ([9c0ca2a](https://gitlab.com/maxon-studios/maxon-workspace/commit/9c0ca2a4f56c24e1263351bbccb0fe3def82981a))
+
 ## [0.5.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.4...0.5.5) (2025-04-30)
 
 
