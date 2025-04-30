@@ -2,6 +2,15 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.1...0.5.2) (2025-04-30)
+
+
+### 🧰 Refactors
+
+* rename IAM policy resources for clarity and consistency ([7da5a2f](https://gitlab.com/maxon-studios/maxon-workspace/commit/7da5a2f78e70f814f53eded0e24bc6b6ec3e3644))
+* simplify GitLab CI/CD configuration and enhance variable handling ([529e7c5](https://gitlab.com/maxon-studios/maxon-workspace/commit/529e7c59e45d0f348ccb03ad1397f969665374d0))
+* streamline GitLab CI/CD configuration and enhance variable management ([84371d1](https://gitlab.com/maxon-studios/maxon-workspace/commit/84371d143df722eddee95056f00a310d71c0f6f7))
+
 ## [0.5.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.0...0.5.1) (2025-04-29)
 
 
