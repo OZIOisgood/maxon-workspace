@@ -29,7 +29,7 @@ COPY --from=build /app/dist/apps/zap-mini-app/browser /usr/share/nginx/html
 COPY apps/zap-mini-app/nginx.conf /etc/nginx/conf.d/default.conf
 
 # Expose the web port
-EXPOSE 80
+EXPOSE 8080
 
 # Start Nginx server
 CMD ["nginx", "-g", "daemon off;"]
