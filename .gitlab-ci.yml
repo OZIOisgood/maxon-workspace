@@ -172,12 +172,12 @@ semantic-release:
     # Push the docker image
     - docker push $DOCKER_APP_IMAGE_PATH
 
-"${MAXON_APPS_ZAP_API_NAME}:build-container":
+zap-api:build-container:
   extends: .build-container
   variables:
     APP_NAME: ${MAXON_APPS_ZAP_API_NAME}
 
-"${MAXON_APPS_ZAP_MINI_APP_NAME}:build-container":
+zap-mini-app:build-container:
   extends: .build-container
   variables:
     APP_NAME: ${MAXON_APPS_ZAP_API_NAME}
