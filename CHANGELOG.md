@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.4...0.5.5) (2025-04-30)
+
+
+### 🧰 Refactors
+
+* align variable formatting in GitLab CI/CD configuration ([f311aa7](https://gitlab.com/maxon-studios/maxon-workspace/commit/f311aa7a4c240726299bc05e9b3d96f2e5a73294))
+
 ## [0.5.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.3...0.5.4) (2025-04-30)
 
 
