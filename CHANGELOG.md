@@ -2,6 +2,14 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.2...0.5.3) (2025-04-30)
+
+
+### 🧰 Refactors
+
+* add test job with Terraform variables for infrastructure production stage ([b2fce5e](https://gitlab.com/maxon-studios/maxon-workspace/commit/b2fce5e4ba194ad99fdb9de529e0a12ac8506931))
+* update job names for zap-api and zap-mini-app build containers ([126569a](https://gitlab.com/maxon-studios/maxon-workspace/commit/126569ac05eed1c822f13ee16cd00e367734102d))
+
 ## [0.5.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.1...0.5.2) (2025-04-30)
 
 
