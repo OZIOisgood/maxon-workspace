@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.3...0.5.4) (2025-04-30)
+
+
+### 🧰 Refactors
+
+* remove unused test job and associated variables from CI/CD configuration ([55fd395](https://gitlab.com/maxon-studios/maxon-workspace/commit/55fd395dbe5012c5af438386115d7fc2c3ff5d73))
+
 ## [0.5.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.2...0.5.3) (2025-04-30)
 
 
