@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.5.7](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.6...0.5.7) (2025-05-02)
+
+
+### 🧰 Refactors
+
+* correct server block comment in Nginx configuration ([785f14f](https://gitlab.com/maxon-studios/maxon-workspace/commit/785f14f355857a2f502075def7a254ef6d9dd7fb))
+
 ## [0.5.6](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.5...0.5.6) (2025-04-30)
 
 
