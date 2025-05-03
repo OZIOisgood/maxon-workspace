@@ -1,2 +1,17 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+@let text = message();
+
+<mat-card class="app-card" appearance="outlined">
+  <mat-card-content>
+    <mat-list>
+      <button mat-fab extended (click)="onButtonClick()">
+        <mat-icon>cloud_download</mat-icon>
+        Make a request
+      </button>
+
+      @if (text !== null) {
+        <mat-divider class="app-card__divider" />
+        "{{ text }}"
+      }
+    </mat-list>
+  </mat-card-content>
+</mat-card>
