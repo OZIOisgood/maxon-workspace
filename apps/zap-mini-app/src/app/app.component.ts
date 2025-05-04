@@ -1,14 +1,13 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
-
-const API_BASE_URL = 'http://localhost:7002/api';
+import { RouterModule } from '@angular/router';
+import { map, Observable } from 'rxjs';
+import { RuntimeConfigService } from './runtime-config.service';
 
 interface HelloWorldResponseDto {
   message: string;
@@ -28,8 +27,11 @@ interface HelloWorldResponseDto {
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+  title = 'ZAP!';
+
   // Services
   private http = inject(HttpClient);
+  protected runtimeConfig = inject(RuntimeConfigService);
 
   // Signals
   protected message = signal<string | null>(null);
@@ -52,7 +54,7 @@ export class AppComponent {
    * @returns {Observable<string>} An observable that emits the hello world message.
    */
   protected getHelloWorld(): Observable<string> {
-    return this.http.get<HelloWorldResponseDto>(API_BASE_URL).pipe(
+    return this.http.get<HelloWorldResponseDto>(this.runtimeConfig.apiUrl).pipe(
       map((dto) => {
         return dto.message;
       })

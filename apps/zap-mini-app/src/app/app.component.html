@@ -3,6 +3,10 @@
 <mat-card class="app-card" appearance="outlined">
   <mat-card-content>
     <mat-list>
+      {{ runtimeConfig.apiUrl }}
+
+      <mat-divider class="app-card__divider" />
+
       <button mat-fab extended (click)="onButtonClick()">
         <mat-icon>cloud_download</mat-icon>
         Make a request

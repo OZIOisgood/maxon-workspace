@@ -7,7 +7,7 @@ services:
     build:
       context: .
       dockerfile: apps/zap-api/Dockerfile
-      target: build # Use the build stage for development to enable hot reloading
+      target: development
     ports:
       - '${ZAP_API_PORT}:${ZAP_API_PORT}'
     depends_on:
@@ -25,7 +25,7 @@ services:
     build:
       context: .
       dockerfile: apps/zap-mini-app/Dockerfile
-      target: build # Use the build stage for development to enable hot reloading
+      target: development
     ports:
       - '${ZAP_MINI_APP_PORT}:${ZAP_MINI_APP_PORT}'
     networks:
