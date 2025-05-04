@@ -1,5 +1,6 @@
-# Multi-stage build for zap-api
-FROM node:alpine AS build
+# --------- Development stage ---------
+
+  FROM node:alpine AS development
 
 # Set working directory
 WORKDIR /app
@@ -18,6 +19,8 @@ COPY . .
 
 # Build the application
 RUN pnpm nx build zap-api
+
+# --------- Production stage ---------
 
 # Production stage
 FROM node:alpine
