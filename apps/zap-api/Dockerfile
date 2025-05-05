@@ -1,3 +1,25 @@
+# --------- Build stage ---------
+
+FROM node:alpine AS build
+
+# Set working directory
+WORKDIR /app
+
+# Install pnpm globally
+RUN npm install -g pnpm
+
+# Copy package files
+COPY package.json pnpm-lock.yaml ./
+
+# Install dependencies
+RUN pnpm install
+
+# Copy source
+COPY . .
+
+# Build the application
+RUN pnpm nx build zap-api
+
 # --------- Production stage ---------
 
 # Production stage
