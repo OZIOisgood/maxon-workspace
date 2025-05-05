@@ -2,6 +2,19 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.6.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.7...0.6.0) (2025-05-05)
+
+
+### 🦋 Features
+
+* Implement runtime configuration and entrypoint script for zap-mini-app ([ce3fbbf](https://gitlab.com/maxon-studios/maxon-workspace/commit/ce3fbbfb57483dbd54f6f3d0931dc991110d1bc3))
+* Refactor app component to use Angular signals and integrate HTTP client for API calls ([dcb4992](https://gitlab.com/maxon-studios/maxon-workspace/commit/dcb49926af44b3a0f5ea7b4fb9dd79143b30e16d))
+
+
+### 🧰 Refactors
+
+* Update Dockerfile for zap-mini-app to streamline development stage and set entrypoint ([de0fdf3](https://gitlab.com/maxon-studios/maxon-workspace/commit/de0fdf3e9625aa385a4211b88db0c73182bf541b))
+
 ## [0.5.7](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.6...0.5.7) (2025-05-02)
 
 
