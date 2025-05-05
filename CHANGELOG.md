@@ -2,6 +2,19 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.6.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.6.0...0.6.1) (2025-05-05)
+
+
+### 🧰 Refactors
+
+* Remove development stage from Dockerfiles for zap-api and zap-mini-app ([8571e4f](https://gitlab.com/maxon-studios/maxon-workspace/commit/8571e4fd65f88e2f804b6d557c44338a8575e7f6))
+* Remove Dockerfile and README-DOCKER.md as part of project cleanup ([26dcec4](https://gitlab.com/maxon-studios/maxon-workspace/commit/26dcec47032bde39edaed5277f686191150d5082))
+* Remove Tiltfile as part of project cleanup ([fb6d4d4](https://gitlab.com/maxon-studios/maxon-workspace/commit/fb6d4d4dbd0c5b15584b9864c52ad2812b370bc2))
+* Remove unused runtime configuration files from zap-mini-app ([bc1f11a](https://gitlab.com/maxon-studios/maxon-workspace/commit/bc1f11abc41a04cb9ca2c1c88b3c2ba3f9745cae))
+* Remove zap-api and zap-mini-app services from docker-compose.yml ([4015615](https://gitlab.com/maxon-studios/maxon-workspace/commit/4015615b2c1a470b2e9bf7ef3fe38a1ed7cdbcbf))
+* Replace RuntimeConfigService with EnvService and update environment handling ([6a0f1f0](https://gitlab.com/maxon-studios/maxon-workspace/commit/6a0f1f05acb98224430f355bfc7846206de4f41a))
+* Simplify Dockerfile for zap-mini-app by removing unused scripts and dependencies ([056f8bb](https://gitlab.com/maxon-studios/maxon-workspace/commit/056f8bba9a87b6e1a6216a731016f56255552b05))
+
 ## [0.6.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.5.7...0.6.0) (2025-05-05)
 
 
