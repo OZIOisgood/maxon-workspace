@@ -3,7 +3,7 @@
 <mat-card class="app-card" appearance="outlined">
   <mat-card-content>
     <mat-list>
-      {{ runtimeConfig.apiUrl }}
+      {{ env.env | json }}
 
       <mat-divider class="app-card__divider" />
 
@@ -13,9 +13,8 @@
       </button>
 
       @if (text !== null) {
-        <mat-divider class="app-card__divider" />
-        "{{ text }}"
-      }
+      <mat-divider class="app-card__divider" />
+      "{{ text }}" }
     </mat-list>
   </mat-card-content>
 </mat-card>

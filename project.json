@@ -9,22 +9,57 @@
         "preset": {
           "name": "angular",
           "types": [
-            { "type": "feat", "section": "🦋 Features" },
-            { "type": "fix", "section": "🪲 Bug Fixes" },
-            { "type": "refactor", "section": "🧰 Refactors" },
-            { "type": "perf", "section": "🚀 Performance Improvements" },
-            { "type": "revert", "section": "♻️ Reverts" },
-            { "type": "docs", "section": "📝 Documentation" },
-            { "type": "style", "section": "💅 Styles" },
-            { "type": "test", "section": "🎉 Tests" },
-            { "type": "build", "section": "🚧 Build System" },
-            { "type": "ci", "section": "🌐 Continuous Integration" },
-            { "type": "chore", "hidden": true }
+            {
+              "type": "feat",
+              "section": "🦋 Features"
+            },
+            {
+              "type": "fix",
+              "section": "🪲 Bug Fixes"
+            },
+            {
+              "type": "refactor",
+              "section": "🧰 Refactors"
+            },
+            {
+              "type": "perf",
+              "section": "🚀 Performance Improvements"
+            },
+            {
+              "type": "revert",
+              "section": "♻️ Reverts"
+            },
+            {
+              "type": "docs",
+              "section": "📝 Documentation"
+            },
+            {
+              "type": "style",
+              "section": "💅 Styles"
+            },
+            {
+              "type": "test",
+              "section": "🎉 Tests"
+            },
+            {
+              "type": "build",
+              "section": "🚧 Build System"
+            },
+            {
+              "type": "ci",
+              "section": "🌐 Continuous Integration"
+            },
+            {
+              "type": "chore",
+              "hidden": true
+            }
           ]
         },
         "tagPrefix": "",
         "commitMessageFormat": "💠 Release {projectName} version {version}",
-        "postTargets": ["gitlab-release"],
+        "postTargets": [
+          "gitlab-release"
+        ],
         "trackDeps": true,
         "push": true
       }
