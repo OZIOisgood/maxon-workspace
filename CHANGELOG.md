@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.6.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.6.1...0.6.2) (2025-05-05)
+
+
+### 🧰 Refactors
+
+* Update Dockerfiles for zap-api and zap-mini-app to include build stages ([c551074](https://gitlab.com/maxon-studios/maxon-workspace/commit/c551074ee7a86e36aa573890214440a5c3532635))
+
 ## [0.6.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.6.0...0.6.1) (2025-05-05)
 
 
