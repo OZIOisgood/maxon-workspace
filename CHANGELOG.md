@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.7.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.6.2...0.7.0) (2025-05-05)
+
+
+### 🦋 Features
+
+* Enable CORS for all origins ([17d15b8](https://gitlab.com/maxon-studios/maxon-workspace/commit/17d15b8f4749d2ef58b09114a17c0254747f46c5))
+
 ## [0.6.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.6.1...0.6.2) (2025-05-05)
 
 
