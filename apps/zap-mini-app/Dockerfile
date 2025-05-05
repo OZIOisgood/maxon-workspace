@@ -1,35 +1,3 @@
-# --------- Development stage ---------
-
-FROM node:alpine AS development
-
-# Set working directory
-WORKDIR /app
-
-# Install pnpm globally
-RUN npm install -g pnpm
-
-# Install gettext for envsubst in development
-RUN apk add --no-cache gettext
-
-# Copy package files
-COPY package.json pnpm-lock.yaml ./
-
-# Install dependencies
-RUN pnpm install
-
-# Copy source (including config.template.js)
-COPY . .
-
-# Copy the entrypoint script
-COPY apps/zap-mini-app/entrypoint.sh /entrypoint.sh
-# Make it executable
-RUN chmod +x /entrypoint.sh
-
-# Set the development entrypoint
-ENTRYPOINT ["/entrypoint.sh"]
-
-RUN pnpm nx build zap-mini-app
-
 # --------- Production stage ---------
 
 # Production stage with Nginx to serve the Angular app
