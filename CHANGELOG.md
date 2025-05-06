@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.8.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.3...0.8.4) (2025-05-06)
+
+
+### 🪲 Bug Fixes
+
+* Ensure Prisma client generation occurs after source code is copied in Dockerfile ([d5ce5ce](https://gitlab.com/maxon-studios/maxon-workspace/commit/d5ce5cec1afe07a7e0767b849b79cc4b84f18e41))
+
 ## [0.8.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.2...0.8.3) (2025-05-06)
 
 
