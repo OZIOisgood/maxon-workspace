@@ -7,12 +7,9 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { RouterModule } from '@angular/router';
+import { Post } from '@prisma/client';
 import { map, Observable } from 'rxjs';
 import { EnvService } from './services/env.service';
-
-interface HelloWorldResponseDto {
-  message: string;
-}
 
 @Component({
   imports: [
@@ -36,7 +33,7 @@ export class AppComponent {
   protected env = inject(EnvService);
 
   // Signals
-  protected message = signal<string | null>(null);
+  protected posts = signal<string[] | null>(null);
 
   // Methods
   /**
@@ -45,8 +42,8 @@ export class AppComponent {
    * @returns {void}
    */
   protected onButtonClick(): void {
-    this.getHelloWorld().subscribe((message) => {
-      this.message.set(message);
+    this.getHelloWorld().subscribe((posts) => {
+      this.posts.set(posts);
     });
   }
 
@@ -55,10 +52,10 @@ export class AppComponent {
    *
    * @returns {Observable<string>} An observable that emits the hello world message.
    */
-  protected getHelloWorld(): Observable<string> {
-    return this.http.get<HelloWorldResponseDto>(this.env.apiUrl).pipe(
+  protected getHelloWorld(): Observable<string[]> {
+    return this.http.get<Post[]>(this.env.apiUrl).pipe(
       map((dto) => {
-        return dto.message;
+        return dto.map((post) => post.text);
       })
     );
   }

@@ -1,4 +1,4 @@
-@let text = message();
+@let messages = posts();
 
 <mat-card class="app-card" appearance="outlined">
   <mat-card-content>
@@ -12,9 +12,11 @@
         Make a request
       </button>
 
-      @if (text !== null) {
+      @if (messages !== null) {
       <mat-divider class="app-card__divider" />
-      "{{ text }}" }
+
+      {{ messages | json }}
+      }
     </mat-list>
   </mat-card-content>
 </mat-card>
