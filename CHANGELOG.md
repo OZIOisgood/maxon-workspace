@@ -2,6 +2,18 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.8.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.7.0...0.8.0) (2025-05-06)
+
+
+### 🦋 Features
+
+* Refactor API service and controller to integrate Prisma for post management ([ac42f14](https://gitlab.com/maxon-studios/maxon-workspace/commit/ac42f1420587def0c9d6ea58ecfebe0f1267c807))
+
+
+### 🪲 Bug Fixes
+
+* Set default port for zap-api and add port configuration for development in zap-mini-app ([9184114](https://gitlab.com/maxon-studios/maxon-workspace/commit/9184114f7650c99ec70ef394e556bfb1e9b9818a))
+
 ## [0.7.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.6.2...0.7.0) (2025-05-05)
 
 
