@@ -17,6 +17,9 @@ RUN pnpm install
 # Copy source
 COPY . .
 
+# Generate Prisma client
+RUN pnpx prisma generate
+
 # Build the application
 RUN pnpm nx build zap-api
 
