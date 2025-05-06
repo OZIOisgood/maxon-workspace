@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.8.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.0...0.8.1) (2025-05-06)
+
+
+### 🪲 Bug Fixes
+
+* Update prisma migration command and add client generation step ([d71206e](https://gitlab.com/maxon-studios/maxon-workspace/commit/d71206e2c6807bf26b5110eef32cf4213bc9fb54))
+
 ## [0.8.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.7.0...0.8.0) (2025-05-06)
 
 
