@@ -71,7 +71,8 @@
           "buildTarget": "zap-mini-app:build:production"
         },
         "development": {
-          "buildTarget": "zap-mini-app:build:development"
+          "buildTarget": "zap-mini-app:build:development",
+          "port": 7001
         }
       },
       "defaultConfiguration": "development"
