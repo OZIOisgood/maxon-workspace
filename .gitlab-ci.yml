@@ -75,7 +75,7 @@ variables:
     # Prepare pnpm repository
     - prepare_pnpm
   script:
-    - pnpm prisma migrate deploy --schema=$PRISMA_SCHEMA_PATH
+    - pnpx prisma migrate deploy --schema=$PRISMA_SCHEMA_PATH
 
 # ------------------------------------- BUILD STAGE ------------------------------------
 
@@ -88,6 +88,8 @@ build:
       when: never
     - when: always
   script:
+    # Generate prisma client
+    - pnpx prisma generate --schema=$MAXON_APPS_ZAP_API_PRISMA_SCHEMA_PATH
     # Build all projects
     - pnpm nx run-many --target=build --all
   cache:
