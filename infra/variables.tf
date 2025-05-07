@@ -80,6 +80,11 @@ variable "zap_api_port" {
   default     = 8080
 }
 
+variable "zap_db_url" {
+  description = "Database url for the ZAP API"
+  type        = string
+}
+
 variable "zap_api_image" {
   description = "Docker image for the ZAP API"
   type        = string

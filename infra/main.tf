@@ -14,6 +14,11 @@ resource "google_cloud_run_service" "zap-api" {
           value = tostring(var.zap_api_port)
         }
 
+        env {
+          name = "ZAP_DB_URL"
+          value = var.zap_db_url
+        }
+
         ports {
           container_port = var.zap_api_port
         }
