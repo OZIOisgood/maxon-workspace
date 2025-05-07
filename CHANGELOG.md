@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.8.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.4...0.8.5) (2025-05-07)
+
+
+### 🪲 Bug Fixes
+
+* Copy Prisma schema and migration files in production stage of Dockerfile ([fdabe90](https://gitlab.com/maxon-studios/maxon-workspace/commit/fdabe90c884f02a2f7de9fb5f8927761cb8740d1))
+
 ## [0.8.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.3...0.8.4) (2025-05-06)
 
 
