@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.9.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.5...0.9.0) (2025-05-07)
+
+
+### 🦋 Features
+
+* Add ZAP_DB_URL environment variable and corresponding Terraform variable for ZAP API ([7f8f51a](https://gitlab.com/maxon-studios/maxon-workspace/commit/7f8f51a2e3b0cf4dcf49e9650ddc2cd5eef44b59))
+
 ## [0.8.5](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.4...0.8.5) (2025-05-07)
 
 
