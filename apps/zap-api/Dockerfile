@@ -39,6 +39,9 @@ RUN npm install -g pnpm
 # Install production dependencies only
 RUN pnpm install --prod
 
+# Copy Prisma schema and migration files
+COPY --from=build /app/node_modules/.prisma/ /node_modules/.prisma/
+
 # Copy built application from the build stage
 COPY --from=build /app/dist/apps/zap-api ./dist
 
