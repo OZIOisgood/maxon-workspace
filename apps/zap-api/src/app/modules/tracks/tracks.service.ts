@@ -1,17 +1,13 @@
 import { HttpService } from '@nestjs/axios';
-import { BadGatewayException, Injectable } from '@nestjs/common';
+import {
+  BadGatewayException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { firstValueFrom } from 'rxjs';
 import { PrismaService } from '../../shared/services/prisma.service';
-
-export interface DeezerTrack {
-  id: number;
-  title: string;
-  duration: number;
-  rank: number;
-  preview: string;
-  artist: { id: number; name: string; link: string };
-  album: { id: number; title: string; cover: string };
-}
+import { DeezerTrack } from './models/deezer-track.model';
+import { ZapTrack, ZapTrackDto } from './models/zap-track.model';
 
 @Injectable()
 export class TracksService {
@@ -70,6 +66,28 @@ export class TracksService {
       result.push(result[result.length % seen.size]);
     }
     return result;
+  }
+
+  async getTrackById(id: string): Promise<ZapTrackDto> {
+    // 1. Find the track in the database to get the deezerId
+    const track = await this.prisma.track.findUnique({
+      where: { id },
+    });
+
+    if (!track) {
+      throw new NotFoundException(`Track with ID ${id} not found`);
+    }
+
+    // 2. Call the Deezer API to get the track details
+    try {
+      const url = `${this.DEEZER_BASE}/track/${track.deezerId}`;
+      const { data } = await firstValueFrom(this.http.get<DeezerTrack>(url));
+
+      // 3. Convert to ZapTrack business object and return DTO
+      return ZapTrack.fromDeezerTrack(data, id).toDto();
+    } catch (err) {
+      throw new BadGatewayException(`Deezer error: ${err.message}`);
+    }
   }
 
   async saveDeezerIds(tracks: DeezerTrack[]): Promise<number> {

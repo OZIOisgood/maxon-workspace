@@ -1,15 +1,27 @@
 import {
   BadRequestException,
   Controller,
+  Get,
+  Param,
   ParseIntPipe,
+  ParseUUIDPipe,
   Post,
   Query,
 } from '@nestjs/common';
-import { DeezerTrack, TracksService } from './tracks.service';
+import { DeezerTrack } from './models/deezer-track.model';
+import { ZapTrackDto } from './models/zap-track.model';
+import { TracksService } from './tracks.service';
 
 @Controller('tracks')
 export class TracksController {
   constructor(private readonly tracks: TracksService) {}
+
+  @Get(':id')
+  async getTrackById(
+    @Param('id', ParseUUIDPipe) id: string
+  ): Promise<ZapTrackDto> {
+    return this.tracks.getTrackById(id);
+  }
 
   @Post('fetch')
   async fetchAndSave(
