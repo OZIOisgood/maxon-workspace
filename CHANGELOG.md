@@ -2,6 +2,18 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.10.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.9.0...0.10.0) (2025-05-15)
+
+
+### 🦋 Features
+
+* Implement Track model and related services for Deezer integration ([ea5054b](https://gitlab.com/maxon-studios/maxon-workspace/commit/ea5054ba00c04b40ba044a10be1eb52a4932fe58))
+
+
+### 🧰 Refactors
+
+* Remove unused migration files and the Post model from schema.prisma ([bfe50bb](https://gitlab.com/maxon-studios/maxon-workspace/commit/bfe50bb525c6c96b5520a6629a5e246c82770512))
+
 ## [0.9.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.8.5...0.9.0) (2025-05-07)
 
 
