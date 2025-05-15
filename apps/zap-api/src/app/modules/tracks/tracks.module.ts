@@ -8,5 +8,6 @@ import { TracksService } from './tracks.service';
   imports: [HttpModule],
   controllers: [TracksController],
   providers: [TracksService, PrismaService],
+  exports: [TracksService],
 })
 export class TracksModule {}
