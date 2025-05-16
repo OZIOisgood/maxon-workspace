@@ -7,9 +7,13 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { RouterModule } from '@angular/router';
-import { Post } from '@prisma/client';
 import { map, Observable } from 'rxjs';
 import { EnvService } from './services/env.service';
+
+interface Post {
+  id: number;
+  text: string;
+}
 
 @Component({
   imports: [

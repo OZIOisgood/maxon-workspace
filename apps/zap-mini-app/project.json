@@ -72,7 +72,8 @@
         },
         "development": {
           "buildTarget": "zap-mini-app:build:development",
-          "port": 7001
+          "port": 7001,
+          "disableHostCheck": true
         }
       },
       "defaultConfiguration": "development"
