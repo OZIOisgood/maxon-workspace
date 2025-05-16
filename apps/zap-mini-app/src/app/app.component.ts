@@ -57,6 +57,7 @@ export class AppComponent {
    * @returns {Observable<string>} An observable that emits the hello world message.
    */
   protected getHelloWorld(): Observable<string[]> {
+    console.log('Fetching posts...');
     return this.http.get<Post[]>(this.env.apiUrl).pipe(
       map((dto) => {
         return dto.map((post) => post.text);
