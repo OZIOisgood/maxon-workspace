@@ -2,6 +2,16 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.11.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.10.0...0.11.0) (2025-05-16)
+
+
+### 🦋 Features
+
+* Add DeezerTrack model and integrate with ZapTrack service for fetching track details ([aec1de6](https://gitlab.com/maxon-studios/maxon-workspace/commit/aec1de66a96e6c178395743198232cae74329a99))
+* Add disableHostCheck option to development configuration and move Post interface definition ([359a26d](https://gitlab.com/maxon-studios/maxon-workspace/commit/359a26d33a602684e2334d807387ab3980e5e8b4))
+* Add Recommendations module and service with endpoint for fetching recommended tracks ([f0ef732](https://gitlab.com/maxon-studios/maxon-workspace/commit/f0ef7328bd3d8038b5b9e284d16523f9cc6cba39))
+* Add tgInitDataInterceptor for handling Telegram initialization data ([75c3b4c](https://gitlab.com/maxon-studios/maxon-workspace/commit/75c3b4c4a46855b7028eba9e362819aa1e185894))
+
 ## [0.10.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.9.0...0.10.0) (2025-05-15)
 
 
