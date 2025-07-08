@@ -15,7 +15,10 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@maxon-workspace/zap-home": ["libs/zap-mini-app/zap-home/src/index.ts"]
+      "@maxon-workspace/zap-home": ["libs/zap-mini-app/zap-home/src/index.ts"],
+      "@maxon-workspace/zap-navbar": [
+        "libs/zap-mini-app/zap-navbar/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]

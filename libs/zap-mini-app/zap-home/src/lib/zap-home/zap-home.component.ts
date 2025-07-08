@@ -34,6 +34,36 @@ const MOCKED_POSTS: Post[] = [
       `,
     imageUrls: ['https://material.angular.dev/assets/img/examples/shiba2.jpg'],
   },
+  {
+    id: '2',
+    user: {
+      id: '1',
+      name: 'John Doe',
+      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+    },
+    title: 'First Post',
+    content: `
+      The Shiba Inu is the smallest of the six original and distinct spitz
+      breeds of dog from Japan. A small, agile dog that copes very well with
+      mountainous terrain, the Shiba Inu was originally bred for hunting.
+      `,
+    imageUrls: ['https://material.angular.dev/assets/img/examples/shiba2.jpg'],
+  },
+  {
+    id: '3',
+    user: {
+      id: '1',
+      name: 'John Doe',
+      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+    },
+    title: 'First Post',
+    content: `
+      The Shiba Inu is the smallest of the six original and distinct spitz
+      breeds of dog from Japan. A small, agile dog that copes very well with
+      mountainous terrain, the Shiba Inu was originally bred for hunting.
+      `,
+    imageUrls: ['https://material.angular.dev/assets/img/examples/shiba2.jpg'],
+  },
 ];
 
 @Component({
