@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
 
 interface UserData {
   id: string; //UUID
@@ -37,7 +38,7 @@ const MOCKED_POSTS: Post[] = [
 
 @Component({
   selector: 'lib-zap-home',
-  imports: [CommonModule, MatCardModule, MatButtonModule],
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './zap-home.component.html',
   styleUrl: './zap-home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
