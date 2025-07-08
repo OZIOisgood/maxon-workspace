@@ -21,12 +21,12 @@
       <mat-card-header>
         <div
           mat-card-avatar
-          class="avatar"
+          class="post-card__avatar"
           [style.background-image]="'url(' + post.user.avatarUrl + ')'"
         ></div>
 
-        <mat-card-title class="author">{{ post.title }}</mat-card-title>
-        <mat-card-subtitle class="title">{{ post.user.name }}</mat-card-subtitle>
+        <mat-card-title class="post-card__author">{{ post.title }}</mat-card-title>
+        <mat-card-subtitle class="post-card__title">{{ post.user.name }}</mat-card-subtitle>
 
         <!-- Spacer -->
         <!-- <span class="spacer"></span>
@@ -46,21 +46,31 @@
 
       <!-- Rich content (preserves line breaks) -->
       <mat-card-content>
-        <p class="content" [innerHTML]="post.content"></p>
+        <p class="post-card__content" [innerHTML]="post.content"></p>
       </mat-card-content>
 
       <!-- Example action bar -->
-      <mat-card-actions align="start">
-        <button mat-icon-button extended class="like-button">
+      <mat-card-actions align="start" class="post-card__actions">
+        <button 
+          mat-icon-button 
+          extended 
+          class="post-card__like-button"
+          [class.post-card__like-button--active]="post.reaction === 1"
+        >
           <mat-icon>thumb_up</mat-icon>
         </button>
 
-        <button mat-icon-button extended class="dislike-button">
+        <button 
+          mat-icon-button 
+          extended 
+          class="post-card__dislike-button"
+          [class.post-card__dislike-button--active]="post.reaction === 2"
+        >
           <mat-icon>thumb_down</mat-icon>
         </button>
       </mat-card-actions>
     </mat-card></ng-template>
 
 <ng-template #loadingFragment>
-  <p class="placeholder">Loading posts…</p>
+  <p class="loading__placeholder">Loading posts…</p>
 </ng-template>

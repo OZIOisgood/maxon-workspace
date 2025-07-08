@@ -4,6 +4,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 
+enum PostReaction {
+  NO_REACTION = 0,
+  LIKE = 1,
+  DISLIKE = 2,
+}
+
 interface UserData {
   id: string; //UUID
   name: string;
@@ -15,6 +21,7 @@ interface Post {
   user: UserData;
   title: string;
   content: string;
+  reaction: PostReaction;
 }
 
 const MOCKED_POSTS: Post[] = [
@@ -31,6 +38,7 @@ const MOCKED_POSTS: Post[] = [
       breeds of dog from Japan. A small, agile dog that copes very well with
       mountainous terrain, the Shiba Inu was originally bred for hunting.
       `,
+    reaction: PostReaction.NO_REACTION,
   },
   {
     id: '2',
@@ -46,6 +54,7 @@ const MOCKED_POSTS: Post[] = [
       breeds of dog from Japan. A small, agile dog that copes very well with
       mountainous terrain, the Shiba Inu was originally bred for hunting.
       `,
+    reaction: PostReaction.LIKE,
   },
   {
     id: '3',
@@ -60,6 +69,7 @@ const MOCKED_POSTS: Post[] = [
       breeds of dog from Japan. A small, agile dog that copes very well with
       mountainous terrain, the Shiba Inu was originally bred for hunting.
       `,
+    reaction: PostReaction.DISLIKE,
   },
 ];
 
