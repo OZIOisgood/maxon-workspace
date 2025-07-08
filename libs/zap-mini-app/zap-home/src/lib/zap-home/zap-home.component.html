@@ -27,6 +27,13 @@
 
         <mat-card-title class="author">{{ post.title }}</mat-card-title>
         <mat-card-subtitle class="title">{{ post.user.name }}</mat-card-subtitle>
+
+        <!-- Spacer -->
+        <!-- <span class="spacer"></span>
+
+        <button mat-icon-button class="share-button">
+          <mat-icon>share</mat-icon>
+        </button> -->
       </mat-card-header>
 
       <!-- First image (extend as you please) -->
@@ -44,19 +51,12 @@
 
       <!-- Example action bar -->
       <mat-card-actions align="start">
-        <button mat-stroked-button extended class="like-button">
+        <button mat-icon-button extended class="like-button">
           <mat-icon>thumb_up</mat-icon>
-          Like
         </button>
 
-        <button mat-stroked-button extended class="dislike-button">
+        <button mat-icon-button extended class="dislike-button">
           <mat-icon>thumb_down</mat-icon>
-          Dislike
-        </button>
-
-        <button mat-stroked-button class="share-button">
-          <mat-icon>share</mat-icon>
-          Share
         </button>
       </mat-card-actions>
     </mat-card></ng-template>

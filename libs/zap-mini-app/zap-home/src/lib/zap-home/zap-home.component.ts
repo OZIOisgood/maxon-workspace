@@ -15,7 +15,6 @@ interface Post {
   user: UserData;
   title: string;
   content: string;
-  imageUrls: string[];
 }
 
 const MOCKED_POSTS: Post[] = [
@@ -32,7 +31,6 @@ const MOCKED_POSTS: Post[] = [
       breeds of dog from Japan. A small, agile dog that copes very well with
       mountainous terrain, the Shiba Inu was originally bred for hunting.
       `,
-    imageUrls: ['https://material.angular.dev/assets/img/examples/shiba2.jpg'],
   },
   {
     id: '2',
@@ -40,6 +38,7 @@ const MOCKED_POSTS: Post[] = [
       id: '1',
       name: 'John Doe',
       avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+
     },
     title: 'First Post',
     content: `
@@ -47,7 +46,6 @@ const MOCKED_POSTS: Post[] = [
       breeds of dog from Japan. A small, agile dog that copes very well with
       mountainous terrain, the Shiba Inu was originally bred for hunting.
       `,
-    imageUrls: ['https://material.angular.dev/assets/img/examples/shiba2.jpg'],
   },
   {
     id: '3',
@@ -62,7 +60,6 @@ const MOCKED_POSTS: Post[] = [
       breeds of dog from Japan. A small, agile dog that copes very well with
       mountainous terrain, the Shiba Inu was originally bred for hunting.
       `,
-    imageUrls: ['https://material.angular.dev/assets/img/examples/shiba2.jpg'],
   },
 ];
 
