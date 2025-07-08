@@ -1,23 +1,21 @@
-:host {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 1rem;
-  box-sizing: border-box;
-}
-
-.app-card {
-  max-width: 400px;
+/* zap-home.component.scss (add below any existing rules) */
+.main-content {
+  /* Base / mobile-first */
   width: 100%;
+  margin: 0 auto;          // keeps it centred
 
-  &__divider {
-    margin: 1rem 0;
+  /* ≥ 600 px — “sm” (Small) */
+  @media (min-width: 600px) {
+    width: 70%;
   }
-}
 
-mat-card-content {
-  display: flex;
-  justify-content: center;
-  padding: 1.5rem;
+  /* ≥ 960 px — “md” (Medium) */
+  @media (min-width: 960px) {
+    width: 50%;
+  }
+
+  /* ≥ 1280 px — “lg” (Large) */
+  @media (min-width: 1280px) {
+    width: 35%;
+  }
 }

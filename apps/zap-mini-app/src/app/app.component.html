@@ -1,22 +1,14 @@
-@let messages = posts();
+<!-- TODO: Add navbar -->
+<!-- <zap-mini-app-navbar
+  [isLoggedIn]="authStore.loggedIn()"
+  [user]="authStore.user()"
+/> -->
 
-<mat-card class="app-card" appearance="outlined">
-  <mat-card-content>
-    <mat-list>
-      {{ env.env | json }}
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>
 
-      <mat-divider class="app-card__divider" />
-
-      <button mat-fab extended (click)="onButtonClick()">
-        <mat-icon>cloud_download</mat-icon>
-        Make a request
-      </button>
-
-      @if (messages !== null) {
-      <mat-divider class="app-card__divider" />
-
-      {{ messages | json }}
-      }
-    </mat-list>
-  </mat-card-content>
-</mat-card>
+@defer (on idle) {
+<!-- TODO: Add footer -->
+<!-- <zap-mini-app-footer /> -->
+}

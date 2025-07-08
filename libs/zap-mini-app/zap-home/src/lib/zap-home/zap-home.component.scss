@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  padding: 1rem;
+}
+
+/* Card spacing */
+.post-card {
+  margin-bottom: 1.5rem;
+}
+
+/* Avatar styling */
+.avatar {
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+}
+
+/* Extras — tweak or delete as needed */
+.author {
+  font-weight: 600;
+}
+
+.content {
+  padding: 0.5rem 0;
+}
+
+.title {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.placeholder {
+  text-align: center;
+  opacity: 0.6;
+  margin-top: 2rem;
+}
+
+.share-button {
+  margin-left: 0.5rem;
+}
