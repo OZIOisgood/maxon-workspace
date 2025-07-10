@@ -1,0 +1,13 @@
+{
+  "name": "container",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/shared/ui/container/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["app:alpha", "scope:shared", "type:ui"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

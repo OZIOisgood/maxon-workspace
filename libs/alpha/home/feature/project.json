@@ -1,0 +1,13 @@
+{
+  "name": "home",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/home/feature/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["app:alpha", "scope:home", "type:feature"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

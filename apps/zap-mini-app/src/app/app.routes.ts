@@ -9,6 +9,6 @@ export const appRoutes: Route[] = [
   {
     path: 'home',
     loadComponent: () =>
-      import('@maxon-workspace/zap-home').then((m) => m.ZapHomeComponent),
+      import('@alpha/home/feature').then((m) => m.HomeComponent),
   },
 ];

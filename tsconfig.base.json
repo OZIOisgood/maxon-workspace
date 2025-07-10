@@ -15,10 +15,12 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@maxon-workspace/zap-home": ["libs/zap-mini-app/zap-home/src/index.ts"],
-      "@maxon-workspace/zap-navbar": [
-        "libs/zap-mini-app/zap-navbar/src/index.ts"
-      ]
+      "@alpha/home/feature": ["libs/alpha/home/feature/src/index.ts"],
+      "@alpha/shared/ui/container": [
+        "libs/alpha/shared/ui/container/src/index.ts"
+      ],
+      "@alpha/shell/feature": ["libs/alpha/shell/feature/src/index.ts"],
+      "@alpha/shell/ui/navbar": ["libs/alpha/shell/ui/navbar/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

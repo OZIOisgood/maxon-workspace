@@ -1,0 +1,19 @@
+.toolbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.toolbar {
+  border: 1px solid var(--mat-sys-outline);
+  border-top: none;
+  border-radius: 0 0 var(--mat-sys-corner-medium) var(--mat-sys-corner-medium);
+}
+
+.title {
+  margin-left: 0.5rem;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

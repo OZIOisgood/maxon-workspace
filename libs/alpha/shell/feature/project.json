@@ -1,0 +1,13 @@
+{
+  "name": "shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/shell/feature/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["app:alpha", "scope:shell", "type:feature"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

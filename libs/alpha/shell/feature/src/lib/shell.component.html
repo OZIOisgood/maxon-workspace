@@ -1,0 +1,12 @@
+<lib-alpha-navbar />
+  <!-- [isLoggedIn]="authStore.loggedIn()"
+  [user]="authStore.user()" -->
+
+<lib-alpha-container>
+  <router-outlet></router-outlet>
+</lib-alpha-container>
+
+@defer (on idle) {
+<!-- TODO: Add footer -->
+<!-- <lib-alpha-footer /> -->
+}

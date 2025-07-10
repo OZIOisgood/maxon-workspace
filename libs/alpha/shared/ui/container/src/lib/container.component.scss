@@ -1,0 +1,20 @@
+.container {
+  /* Base / mobile-first */
+  width: 100%;
+  margin: 0 auto;          // keeps it centred
+
+  /* ≥ 600 px — “sm” (Small) */
+  @media (min-width: 600px) {
+    width: 70%;
+  }
+
+  /* ≥ 960 px — “md” (Medium) */
+  @media (min-width: 960px) {
+    width: 50%;
+  }
+
+  /* ≥ 1280 px — “lg” (Large) */
+  @media (min-width: 1280px) {
+    width: 35%;
+  }
+}
