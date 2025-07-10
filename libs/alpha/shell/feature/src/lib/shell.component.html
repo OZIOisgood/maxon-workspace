@@ -2,11 +2,12 @@
   <!-- [isLoggedIn]="authStore.loggedIn()"
   [user]="authStore.user()" -->
 
-<lib-alpha-container>
-  <router-outlet></router-outlet>
-</lib-alpha-container>
+<div class="main-content">
+  <lib-alpha-container>
+    <router-outlet></router-outlet>
+  </lib-alpha-container>
+</div>
 
 @defer (on idle) {
-<!-- TODO: Add footer -->
-<!-- <lib-alpha-footer /> -->
+  <lib-alpha-footer />
 }

@@ -1,0 +1,12 @@
+.footer {
+  border: 1px solid var(--mat-sys-outline);
+  border-bottom: none;
+  border-radius: var(--mat-sys-corner-medium) var(--mat-sys-corner-medium) 0 0;
+}
+
+.footer-content {
+  p {
+    margin: 0;
+    padding: 1rem;
+  }
+}
