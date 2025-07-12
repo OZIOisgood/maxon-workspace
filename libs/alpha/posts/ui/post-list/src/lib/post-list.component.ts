@@ -1,17 +1,16 @@
+import { Post } from '@alpha/posts/data-access';
+import { PostCardComponent } from '@alpha/posts/ui/post-card';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
-import { Post } from '../../../../data-access/src/lib/post.model';
 
 @Component({
   selector: 'lib-alpha-post-list',
-  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, PostCardComponent],
   templateUrl: './post-list.component.html',
   styleUrl: './post-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostListComponent {
+  // Inputs
   public readonly $posts = input.required<Post[]>();
 }
