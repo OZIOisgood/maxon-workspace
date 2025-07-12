@@ -2,6 +2,37 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.12.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.11.0...0.12.0) (2025-07-12)
+
+
+### 🦋 Features
+
+* Add footer component with styling and integrate into shell layout ([44d137b](https://gitlab.com/maxon-studios/maxon-workspace/commit/44d137b3f21fd50a1d38be6b1fb3f12db8886a04))
+* add progress bar component and integrate into shell layout ([567bb7f](https://gitlab.com/maxon-studios/maxon-workspace/commit/567bb7fdbcaf8cb753c3c004f5271627417d5fb0))
+* create post-card component and integrate with post-list component ([230c528](https://gitlab.com/maxon-studios/maxon-workspace/commit/230c52828f29af1f460137ef5f0a9065798c0026))
+* Enhance post actions with Like, Dislike, and Share buttons ([d9a9f16](https://gitlab.com/maxon-studios/maxon-workspace/commit/d9a9f1634353cd884fc75decf842f6205293589c))
+* Enhance post-card component with improved styling and reaction handling ([501a5cc](https://gitlab.com/maxon-studios/maxon-workspace/commit/501a5cc22e5de108d41476c07153909bc03b0b96))
+* implement progress bar component and integrate with loading state management ([ea05eb6](https://gitlab.com/maxon-studios/maxon-workspace/commit/ea05eb611fb82c3870db474e20599e58129d53b0))
+* Implement zap-navbar component with toolbar and action buttons ([f594c2a](https://gitlab.com/maxon-studios/maxon-workspace/commit/f594c2a436646b6a778ab738adbb1616d777a556))
+* refactor home component to use PostListComponent and integrate PostsStore for fetching posts ([7009fe2](https://gitlab.com/maxon-studios/maxon-workspace/commit/7009fe27df6e21dfdf564d1c709b35e618a02ab3))
+* Refactor zap-mini-app structure and add zap-home library with initial components ([76489d6](https://gitlab.com/maxon-studios/maxon-workspace/commit/76489d65d46ccad111e3627852cb77aeab6430db))
+* Refactor zap-navbar and zap-home components for improved layout and styling ([1597715](https://gitlab.com/maxon-studios/maxon-workspace/commit/159771593d0d8c4a6fbb1e2a217b82732d8f470d))
+* Remove tgInitDataInterceptor as it is no longer needed ([19ce333](https://gitlab.com/maxon-studios/maxon-workspace/commit/19ce333521f452e4f24a0e75841b68f3d818923c))
+* simplify post list component by removing nullability from posts input and optimizing template structure ([fa2eb89](https://gitlab.com/maxon-studios/maxon-workspace/commit/fa2eb89c43985bb6bae7c7dea1f87129588a55ae))
+* Update navbar component with new icon and title, and adjust styling ([fb5fa3e](https://gitlab.com/maxon-studios/maxon-workspace/commit/fb5fa3e9669f7f7a16d4583b0c9a0b69ee1f3fdb))
+* update project names to include 'alpha' prefix for consistency ([b271b9a](https://gitlab.com/maxon-studios/maxon-workspace/commit/b271b9aa668b03e8b6d41082d736eeb199e9791e))
+* Update zap-navbar component to include menu functionality and improve structure ([f9b4c6c](https://gitlab.com/maxon-studios/maxon-workspace/commit/f9b4c6c9e455eb5a18cfb819d0b0326152c36ac2))
+
+
+### 🪲 Bug Fixes
+
+* change progress bar position to absolute and adjust pointer events for better interaction ([9c290d5](https://gitlab.com/maxon-studios/maxon-workspace/commit/9c290d595ee0b45ff9445d9780b211952eacc023))
+
+
+### 🧰 Refactors
+
+* migrate zap-mini-app to use alpha libraries ([54bb0d2](https://gitlab.com/maxon-studios/maxon-workspace/commit/54bb0d2828729ba832e65439f3f12af35d02d4cb))
+
 ## [0.11.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.10.0...0.11.0) (2025-05-16)
 
 
