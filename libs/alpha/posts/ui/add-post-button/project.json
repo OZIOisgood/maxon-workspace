@@ -1,0 +1,13 @@
+{
+  "name": "add-post-button",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/posts/ui/add-post-button/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["app:alpha", "scope:posts", "type:ui"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

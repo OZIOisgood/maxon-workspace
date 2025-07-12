@@ -17,6 +17,9 @@
     "paths": {
       "@alpha/home/feature": ["libs/alpha/home/feature/src/index.ts"],
       "@alpha/posts/data-access": ["libs/alpha/posts/data-access/src/index.ts"],
+      "@alpha/posts/ui/add-post-button": [
+        "libs/alpha/posts/ui/add-post-button/src/index.ts"
+      ],
       "@alpha/posts/ui/post-card": [
         "libs/alpha/posts/ui/post-card/src/index.ts"
       ],
