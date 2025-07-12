@@ -1,5 +1,6 @@
+import { ProgressBarStore } from '@alpha/shell/data-access';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
@@ -9,4 +10,10 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
   styleUrl: './progress-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProgressBarComponent {}
+export class ProgressBarComponent {
+  // Stores
+  private readonly progressBarStore = inject(ProgressBarStore);
+
+  // Signals
+  protected readonly $isLoading = this.progressBarStore.$isLoading;
+}

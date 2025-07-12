@@ -1,3 +1,4 @@
+import { ProgressBarStore } from '@alpha/shell/data-access';
 import { setLoaded, setLoading, withCallState, withDevtools } from '@angular-architects/ngrx-toolkit';
 import { inject } from '@angular/core';
 import { tapResponse } from '@ngrx/operators';
@@ -18,17 +19,21 @@ export const PostsStore = signalStore(
     (
       store,
       postsService = inject(PostsService),
+      progressBarStore = inject(ProgressBarStore),
     ) => ({
       /**
        * Fetches posts from the PostsService and updates the store state.
        */
       loadPosts: rxMethod<void>(
         pipe(
-          tap(() => patchState(store, {
-            ...postsInitialState,
-            ...setLoading('getPosts'),
-          })
-          ),
+          tap(() => {
+            patchState(store, {
+              ...postsInitialState,
+              ...setLoading('getPosts'),
+            });
+
+            progressBarStore.show('getPosts');
+          }),
           concatMap(() =>
             postsService.getPosts().pipe(
               tapResponse({
@@ -37,12 +42,14 @@ export const PostsStore = signalStore(
                     posts: posts,
                     ...setLoaded('getPosts')
                   });
+                  progressBarStore.hide('getPosts');
                 },
                 error: () => {
                   patchState(store, {
                     ...postsInitialState,
                     ...setLoaded('getPosts')
                   });
+                  progressBarStore.hide('getPosts');
                 },
               }),
             ),

@@ -50,52 +50,52 @@ const MOCKED_POSTS: Post[] = [
       `,
     reaction: PostReaction.DISLIKE,
   },
-  {
-    id: '4',
-    user: {
-      id: '1',
-      name: 'John Doe',
-      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-    },
-    title: 'First Post',
-    content: `
-      The Shiba Inu is the smallest of the six original and distinct spitz
-      breeds of dog from Japan. A small, agile dog that copes very well with
-      mountainous terrain, the Shiba Inu was originally bred for hunting.
-      `,
-    reaction: PostReaction.NO_REACTION,
-  },
-  {
-    id: '5',
-    user: {
-      id: '1',
-      name: 'John Doe',
-      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+  // {
+  //   id: '4',
+  //   user: {
+  //     id: '1',
+  //     name: 'John Doe',
+  //     avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+  //   },
+  //   title: 'First Post',
+  //   content: `
+  //     The Shiba Inu is the smallest of the six original and distinct spitz
+  //     breeds of dog from Japan. A small, agile dog that copes very well with
+  //     mountainous terrain, the Shiba Inu was originally bred for hunting.
+  //     `,
+  //   reaction: PostReaction.NO_REACTION,
+  // },
+  // {
+  //   id: '5',
+  //   user: {
+  //     id: '1',
+  //     name: 'John Doe',
+  //     avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
 
-    },
-    title: 'First Post',
-    content: `
-      The Shiba Inu is the smallest of the six original and distinct spitz
-      breeds of dog from Japan. A small, agile dog that copes very well with
-      mountainous terrain, the Shiba Inu was originally bred for hunting.
-      `,
-    reaction: PostReaction.LIKE,
-  },
-  {
-    id: '6',
-    user: {
-      id: '1',
-      name: 'John Doe',
-      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-    },
-    title: 'First Post',
-    content: `
-      The Shiba Inu is the smallest of the six original and distinct spitz
-      breeds of dog from Japan. A small, agile dog that copes very well with
-      mountainous terrain, the Shiba Inu was originally bred for hunting.
-      `,
-    reaction: PostReaction.DISLIKE,
-  },
+  //   },
+  //   title: 'First Post',
+  //   content: `
+  //     The Shiba Inu is the smallest of the six original and distinct spitz
+  //     breeds of dog from Japan. A small, agile dog that copes very well with
+  //     mountainous terrain, the Shiba Inu was originally bred for hunting.
+  //     `,
+  //   reaction: PostReaction.LIKE,
+  // },
+  // {
+  //   id: '6',
+  //   user: {
+  //     id: '1',
+  //     name: 'John Doe',
+  //     avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+  //   },
+  //   title: 'First Post',
+  //   content: `
+  //     The Shiba Inu is the smallest of the six original and distinct spitz
+  //     breeds of dog from Japan. A small, agile dog that copes very well with
+  //     mountainous terrain, the Shiba Inu was originally bred for hunting.
+  //     `,
+  //   reaction: PostReaction.DISLIKE,
+  // },
 ];
 
 @Injectable({ providedIn: 'root' })
