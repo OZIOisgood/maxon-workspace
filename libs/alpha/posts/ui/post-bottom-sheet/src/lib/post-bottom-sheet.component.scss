@@ -1,0 +1,30 @@
+mat-nav-list {
+  padding-top: 0;
+  
+  h3 {
+    margin-bottom: 0;
+    padding: 16px 16px 8px 16px;
+  }
+  
+  mat-list-item {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    
+    mat-icon {
+      color: var(--mat-sys-primary);
+    }
+    
+    span[matListItemTitle] {
+      font-weight: 500;
+    }
+    
+    span[matLine] {
+      color: var(--mat-sys-on-surface-variant);
+      font-size: 0.875rem;
+    }
+  }
+}

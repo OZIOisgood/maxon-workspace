@@ -1,0 +1,13 @@
+{
+  "name": "post-bottom-sheet",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/posts/ui/post-bottom-sheet/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["app:alpha", "scope:posts", "type:ui"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

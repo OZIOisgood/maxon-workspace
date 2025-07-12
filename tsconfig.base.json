@@ -20,6 +20,9 @@
       "@alpha/posts/ui/add-post-button": [
         "libs/alpha/posts/ui/add-post-button/src/index.ts"
       ],
+      "@alpha/posts/ui/post-bottom-sheet": [
+        "libs/alpha/posts/ui/post-bottom-sheet/src/index.ts"
+      ],
       "@alpha/posts/ui/post-card": [
         "libs/alpha/posts/ui/post-card/src/index.ts"
       ],
