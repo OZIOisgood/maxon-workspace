@@ -3,51 +3,6 @@
   padding: 1rem;
 }
 
-/* Block: post-card */
-.post-card {
-  margin-bottom: 1.5rem;
-
-  /* Element: post-card__avatar */
-  &__avatar {
-    background-size: cover;
-    background-position: center;
-    border-radius: 50%;
-  }
-
-  /* Element: post-card__author */
-  &__author {
-    font-weight: 600;
-  }
-
-  /* Element: post-card__title */
-  &__title {
-    font-size: 0.9rem;
-    opacity: 0.8;
-  }
-
-  /* Element: post-card__content */
-  &__content {
-    margin-top: 0;
-    padding: 0.5rem 0;
-  }
-
-  /* Element: post-card__like-button */
-  &__like-button {
-    /* Modifier: post-card__like-button--active */
-    &--active {
-      color: var(--mat-sys-primary);
-    }
-  }
-
-  /* Element: post-card__dislike-button */
-  &__dislike-button {
-    /* Modifier: post-card__dislike-button--active */
-    &--active {
-      color: var(--mat-sys-error);
-    }
-  }
-}
-
 /* Block: loading */
 .loading {
   /* Element: loading__placeholder */
@@ -57,13 +12,3 @@
     margin-top: 2rem;
   }
 }
-
-/* Commented out unused styles
-.spacer {
-  flex: 1 1 auto;
-}
-
-.share-button {
-  margin-left: 0.5rem;
-}
-*/

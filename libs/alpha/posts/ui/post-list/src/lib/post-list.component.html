@@ -1,0 +1,72 @@
+@let posts = $posts();
+
+@if (posts && posts.length > 0) {
+  @for (post of posts; track post.id) {
+  <ng-container
+    *ngTemplateOutlet="
+    postFragment;
+    context: {
+      post: post
+    }
+    "
+    />
+  }
+} @else {
+  <ng-container *ngTemplateOutlet="loadingFragment" />
+}
+
+<ng-template #postFragment let-post="post">
+    <mat-card class="post-card" appearance="outlined">
+      <!-- Header with avatar, author and title -->
+      <mat-card-header>
+        <div
+          mat-card-avatar
+          class="post-card__avatar"
+          [style.background-image]="'url(' + post.user.avatarUrl + ')'"
+        ></div>
+
+        <mat-card-title class="post-card__author">{{ post.title }}</mat-card-title>
+        <mat-card-subtitle class="post-card__title">{{ post.user.name }}</mat-card-subtitle>
+
+        <!-- Spacer -->
+        <!-- <span class="spacer"></span>
+
+        <button mat-icon-button class="share-button">
+          <mat-icon>share</mat-icon>
+        </button> -->
+      </mat-card-header>
+
+      <!-- First image (extend as you please) -->
+      <img
+        *ngIf="post.imageUrls?.length"
+        mat-card-image
+        [src]="post.imageUrls[0]"
+        [alt]="post.title"
+      />
+
+      <!-- Rich content (preserves line breaks) -->
+      <mat-card-content>
+        <p class="post-card__content" [innerHTML]="post.content"></p>
+      </mat-card-content>
+
+      <!-- Example action bar -->
+      <mat-card-actions align="start" class="post-card__actions">
+        <button 
+          mat-icon-button 
+          extended 
+          class="post-card__like-button"
+          [class.post-card__like-button--active]="post.reaction === 1"
+        >
+          <mat-icon>thumb_up</mat-icon>
+        </button>
+
+        <button 
+          mat-icon-button 
+          extended 
+          class="post-card__dislike-button"
+          [class.post-card__dislike-button--active]="post.reaction === 2"
+        >
+          <mat-icon>thumb_down</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card></ng-template>

@@ -16,6 +16,10 @@
     "baseUrl": ".",
     "paths": {
       "@alpha/home/feature": ["libs/alpha/home/feature/src/index.ts"],
+      "@alpha/posts/data-access": ["libs/alpha/posts/data-access/src/index.ts"],
+      "@alpha/posts/ui/post-list": [
+        "libs/alpha/posts/ui/post-list/src/index.ts"
+      ],
       "@alpha/shared/ui/container": [
         "libs/alpha/shared/ui/container/src/index.ts"
       ],
