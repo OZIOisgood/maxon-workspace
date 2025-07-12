@@ -13,5 +13,5 @@ import { Post } from '../../../../data-access/src/lib/post.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostListComponent {
-  public readonly $posts = input.required<Post[] | null>();
+  public readonly $posts = input.required<Post[]>();
 }
