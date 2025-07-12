@@ -25,7 +25,10 @@
       ],
       "@alpha/shell/feature": ["libs/alpha/shell/feature/src/index.ts"],
       "@alpha/shell/ui/footer": ["libs/alpha/shell/ui/footer/src/index.ts"],
-      "@alpha/shell/ui/navbar": ["libs/alpha/shell/ui/navbar/src/index.ts"]
+      "@alpha/shell/ui/navbar": ["libs/alpha/shell/ui/navbar/src/index.ts"],
+      "@alpha/shell/ui/progress-bar": [
+        "libs/alpha/shell/ui/progress-bar/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]
