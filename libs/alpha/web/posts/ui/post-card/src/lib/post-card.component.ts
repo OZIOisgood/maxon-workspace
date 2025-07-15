@@ -1,4 +1,4 @@
-import { Post } from '@alpha/posts/data-access';
+import { Post } from '@alpha/web/posts/data-access';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';

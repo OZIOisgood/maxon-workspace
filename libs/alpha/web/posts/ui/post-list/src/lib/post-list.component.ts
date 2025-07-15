@@ -1,5 +1,5 @@
-import { Post } from '@alpha/posts/data-access';
-import { PostCardComponent } from '@alpha/posts/ui/post-card';
+import { Post } from '@alpha/web/posts/data-access';
+import { PostCardComponent } from '@alpha/web/posts/ui/post-card';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 

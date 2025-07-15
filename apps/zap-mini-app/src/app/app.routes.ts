@@ -9,6 +9,6 @@ export const appRoutes: Route[] = [
   {
     path: 'home',
     loadComponent: () =>
-      import('@alpha/home/feature').then((m) => m.HomeComponent),
+      import('@alpha/web/home/feature').then((m) => m.HomeComponent),
   },
 ];

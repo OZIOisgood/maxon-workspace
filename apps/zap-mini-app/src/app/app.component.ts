@@ -1,4 +1,4 @@
-import { ShellComponent } from '@alpha/shell/feature';
+import { ShellComponent } from '@alpha/web/shell/feature';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 

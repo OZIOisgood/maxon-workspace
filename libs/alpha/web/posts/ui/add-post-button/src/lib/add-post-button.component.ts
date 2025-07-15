@@ -1,4 +1,4 @@
-import { PostBottomSheetComponent } from '@alpha/posts/ui/post-bottom-sheet';
+import { PostBottomSheetComponent } from '@alpha/web/posts/ui/post-bottom-sheet';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';

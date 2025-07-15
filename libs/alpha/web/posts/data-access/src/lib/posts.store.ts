@@ -1,4 +1,4 @@
-import { ProgressBarStore } from '@alpha/shell/data-access';
+import { ProgressBarStore } from '@alpha/web/shell/data-access';
 import { setLoaded, setLoading, withCallState, withDevtools } from '@angular-architects/ngrx-toolkit';
 import { inject } from '@angular/core';
 import { tapResponse } from '@ngrx/operators';

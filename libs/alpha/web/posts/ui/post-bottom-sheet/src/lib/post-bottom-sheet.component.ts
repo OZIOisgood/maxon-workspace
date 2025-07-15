@@ -1,4 +1,4 @@
-import { PostsStore } from '@alpha/posts/data-access';
+import { PostsStore } from '@alpha/web/posts/data-access';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';

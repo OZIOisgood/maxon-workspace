@@ -1,4 +1,4 @@
-import { ProgressBarStore } from '@alpha/shell/data-access';
+import { ProgressBarStore } from '@alpha/web/shell/data-access';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatProgressBarModule } from '@angular/material/progress-bar';

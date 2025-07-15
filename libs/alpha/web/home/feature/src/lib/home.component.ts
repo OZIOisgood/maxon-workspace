@@ -1,6 +1,6 @@
-import { PostsStore } from '@alpha/posts/data-access';
-import { AddPostButtonComponent } from '@alpha/posts/ui/add-post-button';
-import { PostListComponent } from '@alpha/posts/ui/post-list';
+import { PostsStore } from '@alpha/web/posts/data-access';
+import { AddPostButtonComponent } from '@alpha/web/posts/ui/add-post-button';
+import { PostListComponent } from '@alpha/web/posts/ui/post-list';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
