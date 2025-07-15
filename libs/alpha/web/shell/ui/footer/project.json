@@ -4,7 +4,7 @@
   "sourceRoot": "libs/alpha/shell/ui/footer/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": ["app:alpha", "scope:shell", "type:ui"],
+  "tags": ["app:alpha-web", "scope:shell", "type:ui"],
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint"

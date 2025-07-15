@@ -4,7 +4,7 @@
   "sourceRoot": "libs/alpha/posts/ui/post-bottom-sheet/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": ["app:alpha", "scope:posts", "type:ui"],
+  "tags": ["app:alpha-web", "scope:posts", "type:ui"],
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint"

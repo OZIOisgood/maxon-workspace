@@ -4,7 +4,7 @@
   "sourceRoot": "libs/alpha/posts/data-access/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": ["app:alpha", "scope:posts", "type:data-access"],
+  "tags": ["app:alpha-web", "scope:posts", "type:data-access"],
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint"
