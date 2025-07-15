@@ -56,6 +56,32 @@ export const PostsStore = signalStore(
           ),
         ),
       ),
+
+      /**
+       * Creates a new post and updates the store state.
+       */
+      createPost: rxMethod<{ title: string; content: string }>(
+        pipe(
+          tap(() => {
+            progressBarStore.show('createPost');
+          }),
+          concatMap(({ title, content }) =>
+            postsService.createPost(title, content).pipe(
+              tapResponse({
+                next: (newPost: Post) => {
+                  patchState(store, {
+                    posts: [newPost, ...store.posts()]
+                  });
+                  progressBarStore.hide('createPost');
+                },
+                error: () => {
+                  progressBarStore.hide('createPost');
+                },
+              }),
+            ),
+          ),
+        ),
+      ),
     }),
   ),
   withDevtools('posts'),

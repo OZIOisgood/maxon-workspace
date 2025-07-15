@@ -112,4 +112,30 @@ export class PostsService {
       }, 1000);
     });
   }
+
+  // TODO: Send to an API
+  createPost(title: string, content: string): Observable<Post> {
+    // Mock creating a new post
+    return new Observable<Post>(subscriber => {
+      setTimeout(() => {
+        const newPost: Post = {
+          id: (MOCKED_POSTS.length + 1).toString(),
+          user: {
+            id: '1',
+            name: 'John Doe',
+            avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+          },
+          title,
+          content,
+          reaction: PostReaction.NO_REACTION,
+        };
+        
+        // Don't add to mocked posts array here - let the store handle it
+        // MOCKED_POSTS.unshift(newPost);
+        
+        subscriber.next(newPost);
+        subscriber.complete();
+      }, 500);
+    });
+  }
 }

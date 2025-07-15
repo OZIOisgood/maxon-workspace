@@ -1,21 +1,45 @@
-<mat-nav-list>
-  <h3 matSubheader>Create New Post</h3>
+<div class="post-form-container">
+  <h3>Create New Post</h3>
   
-  <mat-list-item>
-    <span matListItemTitle>Write a post</span>
-    <span matLine>Share your thoughts with everyone</span>
-    <mat-icon matListItemIcon>edit</mat-icon>
-  </mat-list-item>
+  <form [formGroup]="postForm" (ngSubmit)="onSubmit()" class="post-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Post Title</mat-label>
+      <input matInput formControlName="title" placeholder="Enter a catchy title...">
+      <mat-error *ngIf="postForm.get('title')?.hasError('required')">
+        Title is required
+      </mat-error>
+      <mat-error *ngIf="postForm.get('title')?.hasError('minlength')">
+        Title must be at least 3 characters long
+      </mat-error>
+    </mat-form-field>
 
-  <mat-list-item>
-    <span matListItemTitle>Add photo</span>
-    <span matLine>Include an image with your post</span>
-    <mat-icon matListItemIcon>photo</mat-icon>
-  </mat-list-item>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Content</mat-label>
+      <textarea 
+        matInput 
+        formControlName="content" 
+        placeholder="Share your thoughts..."
+        rows="4">
+      </textarea>
+      <mat-error *ngIf="postForm.get('content')?.hasError('required')">
+        Content is required
+      </mat-error>
+      <mat-error *ngIf="postForm.get('content')?.hasError('minlength')">
+        Content must be at least 10 characters long
+      </mat-error>
+    </mat-form-field>
 
-  <mat-list-item>
-    <span matListItemTitle>Create poll</span>
-    <span matLine>Ask your followers a question</span>
-    <mat-icon matListItemIcon>poll</mat-icon>
-  </mat-list-item>
-</mat-nav-list>
+    <div class="form-actions">
+      <button mat-stroked-button type="button" (click)="onCancel()">
+        Cancel
+      </button>
+      <button 
+        mat-raised-button 
+        color="primary" 
+        type="submit" 
+        [disabled]="postForm.invalid">
+        Post
+      </button>
+    </div>
+  </form>
+</div>
