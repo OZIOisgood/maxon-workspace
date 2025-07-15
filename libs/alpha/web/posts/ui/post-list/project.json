@@ -1,5 +1,5 @@
 {
-  "name": "alpha-posts-post-list",
+  "name": "alpha-web-posts-post-list",
   "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/posts/ui/post-list/src",
   "prefix": "lib",

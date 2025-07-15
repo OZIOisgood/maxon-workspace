@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 @Component({
-  selector: 'lib-alpha-home',
+  selector: 'lib-alpha-web-home',
   imports: [CommonModule, PostListComponent, AddPostButtonComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',

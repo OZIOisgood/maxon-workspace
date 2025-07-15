@@ -8,7 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
   imports: [CommonModule, MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule, ContainerComponent],
-  selector: 'lib-alpha-navbar',
+  selector: 'lib-alpha-web-navbar',
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

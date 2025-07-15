@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'lib-alpha-footer',
+  selector: 'lib-alpha-web-footer',
   imports: [CommonModule, ContainerComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',

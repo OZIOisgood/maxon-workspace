@@ -8,7 +8,7 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   imports: [CommonModule, RouterModule, NavbarComponent, FooterComponent,ProgressBarComponent, ContainerComponent],
-  selector: 'lib-alpha-shell',
+  selector: 'lib-alpha-web-shell',
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

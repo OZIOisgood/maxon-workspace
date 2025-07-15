@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'lib-alpha-post-list',
+  selector: 'lib-alpha-web-post-list',
   imports: [CommonModule, PostCardComponent],
   templateUrl: './post-list.component.html',
   styleUrl: './post-list.component.scss',

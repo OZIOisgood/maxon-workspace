@@ -1,5 +1,5 @@
 {
-  "name": "alpha-shell-data-access",
+  "name": "alpha-web-shell-data-access",
   "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/shell/data-access/src",
   "prefix": "lib",

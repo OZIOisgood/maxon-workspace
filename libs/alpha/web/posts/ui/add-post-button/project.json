@@ -1,5 +1,5 @@
 {
-  "name": "add-post-button",
+  "name": "alpha-web-posts-add-post-button",
   "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/posts/ui/add-post-button/src",
   "prefix": "lib",

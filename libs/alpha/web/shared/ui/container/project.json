@@ -1,5 +1,5 @@
 {
-  "name": "alpha-container",
+  "name": "alpha-web-shared-container",
   "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/shared/ui/container/src",
   "prefix": "lib",

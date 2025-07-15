@@ -6,7 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  selector: 'lib-alpha-post-card',
+  selector: 'lib-alpha-web-post-card',
   imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './post-card.component.html',
   styleUrl: './post-card.component.scss',

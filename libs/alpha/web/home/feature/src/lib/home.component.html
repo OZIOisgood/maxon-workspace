@@ -1,5 +1,5 @@
 @if (!$postsLoading()) {
-  <lib-alpha-post-list [$posts]="$posts()"/>
+  <lib-alpha-web-post-list [$posts]="$posts()"/>
 } @else {
   <ng-container *ngTemplateOutlet="loadingFragment" />
 }
@@ -8,4 +8,4 @@
   <p class="loading__placeholder">Loading posts…</p>
 </ng-template>
 
-<lib-alpha-add-post-button />
+<lib-alpha-web-add-post-button />

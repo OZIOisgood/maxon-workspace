@@ -10,7 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 
 @Component({
-  selector: 'lib-alpha-post-bottom-sheet',
+  selector: 'lib-alpha-web-post-bottom-sheet',
   imports: [
     CommonModule, 
     MatListModule, 
