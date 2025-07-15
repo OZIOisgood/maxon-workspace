@@ -16,6 +16,7 @@
     "baseUrl": ".",
     "paths": {
       "@alpha/api/posts": ["libs/alpha/api/posts/src/index.ts"],
+      "@alpha/shared/database": ["libs/alpha/shared/database/src/index.ts"],
       "@alpha/web/home/feature": ["libs/alpha/web/home/feature/src/index.ts"],
       "@alpha/web/posts/data-access": [
         "libs/alpha/web/posts/data-access/src/index.ts"

@@ -1,0 +1,12 @@
+export interface PostResponseDto {
+  id: string;
+  title: string;
+  content: string;
+  createdAt: Date;
+  updatedAt: Date;
+  user: {
+    id: string;
+    name: string;
+    avatarUrl: string;
+  };
+}

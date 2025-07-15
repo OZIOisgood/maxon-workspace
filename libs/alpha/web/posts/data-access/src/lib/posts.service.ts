@@ -1,141 +1,70 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { Post, PostReaction } from './post.model';
 
-const MOCKED_POSTS: Post[] = [
-  {
-    id: '1',
-    user: {
-      id: '1',
-      name: 'John Doe',
-      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-    },
-    title: 'First Post',
-    content: `
-      The Shiba Inu is the smallest of the six original and distinct spitz
-      breeds of dog from Japan. A small, agile dog that copes very well with
-      mountainous terrain, the Shiba Inu was originally bred for hunting.
-      `,
-    reaction: PostReaction.NO_REACTION,
-  },
-  {
-    id: '2',
-    user: {
-      id: '1',
-      name: 'John Doe',
-      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+// Backend API types
+interface PostResponseDto {
+  id: string;
+  title: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  user: {
+    id: string;
+    name: string;
+    avatarUrl: string;
+  };
+}
 
-    },
-    title: 'First Post',
-    content: `
-      The Shiba Inu is the smallest of the six original and distinct spitz
-      breeds of dog from Japan. A small, agile dog that copes very well with
-      mountainous terrain, the Shiba Inu was originally bred for hunting.
-      `,
-    reaction: PostReaction.LIKE,
-  },
-  {
-    id: '3',
-    user: {
-      id: '1',
-      name: 'John Doe',
-      avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-    },
-    title: 'First Post',
-    content: `
-      The Shiba Inu is the smallest of the six original and distinct spitz
-      breeds of dog from Japan. A small, agile dog that copes very well with
-      mountainous terrain, the Shiba Inu was originally bred for hunting.
-      `,
-    reaction: PostReaction.DISLIKE,
-  },
-  // {
-  //   id: '4',
-  //   user: {
-  //     id: '1',
-  //     name: 'John Doe',
-  //     avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-  //   },
-  //   title: 'First Post',
-  //   content: `
-  //     The Shiba Inu is the smallest of the six original and distinct spitz
-  //     breeds of dog from Japan. A small, agile dog that copes very well with
-  //     mountainous terrain, the Shiba Inu was originally bred for hunting.
-  //     `,
-  //   reaction: PostReaction.NO_REACTION,
-  // },
-  // {
-  //   id: '5',
-  //   user: {
-  //     id: '1',
-  //     name: 'John Doe',
-  //     avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
+interface CreatePostDto {
+  title: string;
+  content: string;
+}
 
-  //   },
-  //   title: 'First Post',
-  //   content: `
-  //     The Shiba Inu is the smallest of the six original and distinct spitz
-  //     breeds of dog from Japan. A small, agile dog that copes very well with
-  //     mountainous terrain, the Shiba Inu was originally bred for hunting.
-  //     `,
-  //   reaction: PostReaction.LIKE,
-  // },
-  // {
-  //   id: '6',
-  //   user: {
-  //     id: '1',
-  //     name: 'John Doe',
-  //     avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-  //   },
-  //   title: 'First Post',
-  //   content: `
-  //     The Shiba Inu is the smallest of the six original and distinct spitz
-  //     breeds of dog from Japan. A small, agile dog that copes very well with
-  //     mountainous terrain, the Shiba Inu was originally bred for hunting.
-  //     `,
-  //   reaction: PostReaction.DISLIKE,
-  // },
-];
+// Environment injection - we'll get this from the app config
+const API_BASE_URL = 'http://localhost:7002/api'; // Development URL
 
 @Injectable({ providedIn: 'root' })
 export class PostsService {
   private readonly http = inject(HttpClient);
 
-  // TODO: Fetch from an API
-  getPosts(): Observable<Post[]> {
-    // send mocked posts for now after 100ms delay
-    return new Observable<Post[]>(subscriber => {
-      setTimeout(() => {
-        subscriber.next(MOCKED_POSTS);
-        subscriber.complete();
-      }, 1000);
-    });
+  /**
+   * Converts a PostResponseDto from the backend to the frontend Post model
+   */
+  private mapPostResponseToPost(dto: PostResponseDto): Post {
+    return {
+      id: dto.id,
+      title: dto.title,
+      content: dto.content,
+      user: {
+        id: dto.user.id,
+        name: dto.user.name,
+        avatarUrl: dto.user.avatarUrl,
+      },
+      reaction: PostReaction.NO_REACTION, // Default, we don't have reactions in backend yet
+    };
   }
 
-  // TODO: Send to an API
+  /**
+   * Fetches posts from the backend API
+   */
+  getPosts(): Observable<Post[]> {
+    return this.http.get<PostResponseDto[]>(`${API_BASE_URL}/posts`)
+      .pipe(
+        map(posts => posts.map(post => this.mapPostResponseToPost(post)))
+      );
+  }
+
+  /**
+   * Creates a new post via the backend API
+   */
   createPost(title: string, content: string): Observable<Post> {
-    // Mock creating a new post
-    return new Observable<Post>(subscriber => {
-      setTimeout(() => {
-        const newPost: Post = {
-          id: (MOCKED_POSTS.length + 1).toString(),
-          user: {
-            id: '1',
-            name: 'John Doe',
-            avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-          },
-          title,
-          content,
-          reaction: PostReaction.NO_REACTION,
-        };
-        
-        // Don't add to mocked posts array here - let the store handle it
-        // MOCKED_POSTS.unshift(newPost);
-        
-        subscriber.next(newPost);
-        subscriber.complete();
-      }, 500);
-    });
+    const createPostDto: CreatePostDto = { title, content };
+    
+    return this.http.post<PostResponseDto>(`${API_BASE_URL}/posts`, createPostDto)
+      .pipe(
+        map(post => this.mapPostResponseToPost(post))
+      );
   }
 }
