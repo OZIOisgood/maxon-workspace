@@ -15,8 +15,11 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@alpha/api/posts": ["libs/alpha/api/posts/src/index.ts"],
       "@alpha/web/home/feature": ["libs/alpha/web/home/feature/src/index.ts"],
-      "@alpha/web/posts/data-access": ["libs/alpha/web/posts/data-access/src/index.ts"],
+      "@alpha/web/posts/data-access": [
+        "libs/alpha/web/posts/data-access/src/index.ts"
+      ],
       "@alpha/web/posts/ui/add-post-button": [
         "libs/alpha/web/posts/ui/add-post-button/src/index.ts"
       ],
@@ -32,10 +35,16 @@
       "@alpha/web/shared/ui/container": [
         "libs/alpha/web/shared/ui/container/src/index.ts"
       ],
-      "@alpha/web/shell/data-access": ["libs/alpha/web/shell/data-access/src/index.ts"],
+      "@alpha/web/shell/data-access": [
+        "libs/alpha/web/shell/data-access/src/index.ts"
+      ],
       "@alpha/web/shell/feature": ["libs/alpha/web/shell/feature/src/index.ts"],
-      "@alpha/web/shell/ui/footer": ["libs/alpha/web/shell/ui/footer/src/index.ts"],
-      "@alpha/web/shell/ui/navbar": ["libs/alpha/web/shell/ui/navbar/src/index.ts"],
+      "@alpha/web/shell/ui/footer": [
+        "libs/alpha/web/shell/ui/footer/src/index.ts"
+      ],
+      "@alpha/web/shell/ui/navbar": [
+        "libs/alpha/web/shell/ui/navbar/src/index.ts"
+      ],
       "@alpha/web/shell/ui/progress-bar": [
         "libs/alpha/web/shell/ui/progress-bar/src/index.ts"
       ]

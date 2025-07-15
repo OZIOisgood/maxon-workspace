@@ -1,0 +1,9 @@
+{
+  "name": "alpha-api-posts",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/api/posts/src",
+  "projectType": "library",
+  "tags": ["app:alpha-api", "scope:posts", "type:ui"],
+  "// targets": "to see all targets run: nx show project posts --web",
+  "targets": {}
+}
