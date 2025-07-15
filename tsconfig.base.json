@@ -15,29 +15,29 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@alpha/home/feature": ["libs/alpha/home/feature/src/index.ts"],
-      "@alpha/posts/data-access": ["libs/alpha/posts/data-access/src/index.ts"],
-      "@alpha/posts/ui/add-post-button": [
-        "libs/alpha/posts/ui/add-post-button/src/index.ts"
+      "@alpha/web/home/feature": ["libs/alpha/web/home/feature/src/index.ts"],
+      "@alpha/web/posts/data-access": ["libs/alpha/web/posts/data-access/src/index.ts"],
+      "@alpha/web/posts/ui/add-post-button": [
+        "libs/alpha/web/posts/ui/add-post-button/src/index.ts"
       ],
-      "@alpha/posts/ui/post-bottom-sheet": [
-        "libs/alpha/posts/ui/post-bottom-sheet/src/index.ts"
+      "@alpha/web/posts/ui/post-bottom-sheet": [
+        "libs/alpha/web/posts/ui/post-bottom-sheet/src/index.ts"
       ],
-      "@alpha/posts/ui/post-card": [
-        "libs/alpha/posts/ui/post-card/src/index.ts"
+      "@alpha/web/posts/ui/post-card": [
+        "libs/alpha/web/posts/ui/post-card/src/index.ts"
       ],
-      "@alpha/posts/ui/post-list": [
-        "libs/alpha/posts/ui/post-list/src/index.ts"
+      "@alpha/web/posts/ui/post-list": [
+        "libs/alpha/web/posts/ui/post-list/src/index.ts"
       ],
-      "@alpha/shared/ui/container": [
-        "libs/alpha/shared/ui/container/src/index.ts"
+      "@alpha/web/shared/ui/container": [
+        "libs/alpha/web/shared/ui/container/src/index.ts"
       ],
-      "@alpha/shell/data-access": ["libs/alpha/shell/data-access/src/index.ts"],
-      "@alpha/shell/feature": ["libs/alpha/shell/feature/src/index.ts"],
-      "@alpha/shell/ui/footer": ["libs/alpha/shell/ui/footer/src/index.ts"],
-      "@alpha/shell/ui/navbar": ["libs/alpha/shell/ui/navbar/src/index.ts"],
-      "@alpha/shell/ui/progress-bar": [
-        "libs/alpha/shell/ui/progress-bar/src/index.ts"
+      "@alpha/web/shell/data-access": ["libs/alpha/web/shell/data-access/src/index.ts"],
+      "@alpha/web/shell/feature": ["libs/alpha/web/shell/feature/src/index.ts"],
+      "@alpha/web/shell/ui/footer": ["libs/alpha/web/shell/ui/footer/src/index.ts"],
+      "@alpha/web/shell/ui/navbar": ["libs/alpha/web/shell/ui/navbar/src/index.ts"],
+      "@alpha/web/shell/ui/progress-bar": [
+        "libs/alpha/web/shell/ui/progress-bar/src/index.ts"
       ]
     }
   },

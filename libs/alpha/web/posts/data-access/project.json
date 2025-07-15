@@ -1,6 +1,6 @@
 {
   "name": "alpha-posts-data-access",
-  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/posts/data-access/src",
   "prefix": "lib",
   "projectType": "library",

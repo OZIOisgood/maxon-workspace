@@ -1,6 +1,6 @@
 {
   "name": "alpha-posts-post-list",
-  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/posts/ui/post-list/src",
   "prefix": "lib",
   "projectType": "library",

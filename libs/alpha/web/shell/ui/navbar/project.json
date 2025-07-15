@@ -1,6 +1,6 @@
 {
   "name": "navbar",
-  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/shell/ui/navbar/src",
   "prefix": "lib",
   "projectType": "library",

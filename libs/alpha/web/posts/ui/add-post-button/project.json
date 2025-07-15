@@ -1,6 +1,6 @@
 {
   "name": "add-post-button",
-  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/posts/ui/add-post-button/src",
   "prefix": "lib",
   "projectType": "library",

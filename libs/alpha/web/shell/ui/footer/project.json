@@ -1,6 +1,6 @@
 {
   "name": "footer",
-  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/shell/ui/footer/src",
   "prefix": "lib",
   "projectType": "library",

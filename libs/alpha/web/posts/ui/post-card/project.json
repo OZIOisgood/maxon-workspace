@@ -1,6 +1,6 @@
 {
   "name": "alpha-posts-post-card",
-  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/posts/ui/post-card/src",
   "prefix": "lib",
   "projectType": "library",

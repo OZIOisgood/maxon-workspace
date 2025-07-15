@@ -1,6 +1,6 @@
 {
   "name": "progress-bar",
-  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/alpha/shell/ui/progress-bar/src",
   "prefix": "lib",
   "projectType": "library",
