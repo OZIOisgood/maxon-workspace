@@ -1,6 +1,6 @@
-import { Post } from '@alpha/web/posts/data-access';
+import { Post, PostsStore } from '@alpha/web/posts/data-access';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,6 +13,18 @@ import { MatIconModule } from '@angular/material/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostCardComponent {
+  // Stores
+  private readonly postsStore = inject(PostsStore);
+
   // Inputs
   public readonly $post = input.required<Post>();
+
+  // Methods
+  onLike(): void {
+    this.postsStore.toggleLike(this.$post().id);
+  }
+
+  onDislike(): void {
+    this.postsStore.toggleDislike(this.$post().id);
+  }
 }

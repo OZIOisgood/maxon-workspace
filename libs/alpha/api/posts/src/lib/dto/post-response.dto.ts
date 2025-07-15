@@ -9,4 +9,7 @@ export interface PostResponseDto {
     name: string;
     avatarUrl: string;
   };
+  userReaction?: 'LIKE' | 'DISLIKE' | null;
+  likesCount: number;
+  dislikesCount: number;
 }

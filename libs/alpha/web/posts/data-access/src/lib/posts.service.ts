@@ -15,11 +15,18 @@ interface PostResponseDto {
     name: string;
     avatarUrl: string;
   };
+  userReaction?: 'LIKE' | 'DISLIKE' | null;
+  likesCount: number;
+  dislikesCount: number;
 }
 
 interface CreatePostDto {
   title: string;
   content: string;
+}
+
+interface UpdateReactionDto {
+  reaction: 'LIKE' | 'DISLIKE' | null;
 }
 
 // Environment injection - we'll get this from the app config
@@ -42,8 +49,36 @@ export class PostsService {
         name: dto.user.name,
         avatarUrl: dto.user.avatarUrl,
       },
-      reaction: PostReaction.NO_REACTION, // Default, we don't have reactions in backend yet
+      reaction: this.mapReactionType(dto.userReaction),
     };
+  }
+
+  /**
+   * Maps backend reaction type to frontend PostReaction enum
+   */
+  private mapReactionType(reaction?: 'LIKE' | 'DISLIKE' | null): PostReaction {
+    switch (reaction) {
+      case 'LIKE':
+        return PostReaction.LIKE;
+      case 'DISLIKE':
+        return PostReaction.DISLIKE;
+      default:
+        return PostReaction.NO_REACTION;
+    }
+  }
+
+  /**
+   * Maps frontend PostReaction enum to backend reaction type
+   */
+  private mapToBackendReaction(reaction: PostReaction): 'LIKE' | 'DISLIKE' | null {
+    switch (reaction) {
+      case PostReaction.LIKE:
+        return 'LIKE';
+      case PostReaction.DISLIKE:
+        return 'DISLIKE';
+      default:
+        return null;
+    }
   }
 
   /**
@@ -63,6 +98,20 @@ export class PostsService {
     const createPostDto: CreatePostDto = { title, content };
     
     return this.http.post<PostResponseDto>(`${API_BASE_URL}/posts`, createPostDto)
+      .pipe(
+        map(post => this.mapPostResponseToPost(post))
+      );
+  }
+
+  /**
+   * Updates a post's reaction via the backend API
+   */
+  updatePostReaction(postId: string, reaction: PostReaction): Observable<Post> {
+    const updateReactionDto: UpdateReactionDto = {
+      reaction: this.mapToBackendReaction(reaction)
+    };
+    
+    return this.http.put<PostResponseDto>(`${API_BASE_URL}/posts/${postId}/reaction`, updateReactionDto)
       .pipe(
         map(post => this.mapPostResponseToPost(post))
       );

@@ -17,6 +17,7 @@ model User {
 
   // Relations
   posts Post[]
+  reactions PostReaction[]
 
   @@map("users")
 }
@@ -31,6 +32,29 @@ model Post {
   // Relations
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reactions PostReaction[]
 
   @@map("posts")
+}
+
+model PostReaction {
+  id     String      @id @default(cuid())
+  type   ReactionType
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  // Ensure one reaction per user per post
+  @@unique([userId, postId])
+  @@map("post_reactions")
+}
+
+enum ReactionType {
+  LIKE
+  DISLIKE
 }
