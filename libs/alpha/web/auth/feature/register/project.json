@@ -1,0 +1,13 @@
+{
+  "name": "alpha-web-auth-register",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/web/auth/feature/register/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["app:alpha-web", "scope:auth", "type:feature"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

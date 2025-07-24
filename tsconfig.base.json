@@ -17,6 +17,12 @@
     "paths": {
       "@alpha/api/posts": ["libs/alpha/api/posts/src/index.ts"],
       "@alpha/shared/database": ["libs/alpha/shared/database/src/index.ts"],
+      "@alpha/web/auth/feature/login": [
+        "libs/alpha/web/auth/feature/login/src/index.ts"
+      ],
+      "@alpha/web/auth/feature/register": [
+        "libs/alpha/web/auth/feature/register/src/index.ts"
+      ],
       "@alpha/web/home/feature": ["libs/alpha/web/home/feature/src/index.ts"],
       "@alpha/web/posts/data-access": [
         "libs/alpha/web/posts/data-access/src/index.ts"

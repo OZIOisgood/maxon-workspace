@@ -1,1 +1,9 @@
-<lib-alpha-web-shell />
+@if (showShell$ | async; as showShell) {
+  @if (showShell) {
+    <lib-alpha-web-shell />
+  } @else {
+    <router-outlet />
+  }
+} @else {
+  <router-outlet />
+}
