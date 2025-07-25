@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.14.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.14.0...0.14.1) (2025-07-25)
+
+
+### 🪲 Bug Fixes
+
+* update Terraform variables in GitLab CI configuration for zap-mini-app build ([b8a943a](https://gitlab.com/maxon-studios/maxon-workspace/commit/b8a943a8fe4a8a7d0f15307a0e5a3ed06a377339))
+
 ## [0.14.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.13.1...0.14.0) (2025-07-25)
 
 
