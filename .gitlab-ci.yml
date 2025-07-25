@@ -210,10 +210,6 @@ zap-mini-app:build-container:
     TF_VAR_project_id: ${GCP_PROJECT_ID}
     TF_VAR_region: ${GCP_REGION}
     TF_VAR_credentials: ${GCP_CREDENTIALS_FILE_PATH}
-    TF_VAR_zap_api_image: ${MAXON_APPS_ZAP_API_IMAGE}
-    TF_VAR_zap_zap_api_auth_jwt_secret: ${MAXON_APPS_ZAP_API_AUTH_JWT_SECRET}
-    TF_VAR_zap_db_url: ${MAXON_APPS_ZAP_DB_URL}
-    TF_VAR_zap_mini_app_image: ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
 
     # Terraform state variables
     TF_VAR_state_name: 'production'
@@ -222,6 +218,12 @@ zap-mini-app:build-container:
     TF_VAR_backend_http_unlock_address: '${TF_VAR_backend_http_address}/lock'
     TF_VAR_backend_http_username: '${GL_TOKEN_NAME}'
     TF_VAR_backend_http_password: '${GL_ACCESS_TOKEN}'
+
+    # Terraform app variables
+    TF_VAR_zap_api_image: ${MAXON_APPS_ZAP_API_IMAGE}
+    TF_VAR_zap_api_auth_jwt_secret: ${MAXON_APPS_ZAP_API_AUTH_JWT_SECRET}
+    TF_VAR_zap_db_url: ${MAXON_APPS_ZAP_DB_URL}
+    TF_VAR_zap_mini_app_image: ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
