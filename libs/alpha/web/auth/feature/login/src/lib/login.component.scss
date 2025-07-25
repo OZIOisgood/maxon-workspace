@@ -35,6 +35,35 @@
     gap: 1.25rem;
     margin-top: 1rem;
   }
+
+  &.form-disabled {
+    opacity: 0.7;
+  }
+}
+
+.loading-bar {
+  margin-bottom: 1rem;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  color: var(--mat-sys-error);
+  
+  mat-icon {
+    font-size: 1.2rem;
+  }
+  
+  span {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
 }
 
 .full-width {

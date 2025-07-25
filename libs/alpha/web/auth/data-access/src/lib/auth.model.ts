@@ -26,4 +26,6 @@ export interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   token: string | null;
+  error: string | null;
+  isLoading: boolean;
 }

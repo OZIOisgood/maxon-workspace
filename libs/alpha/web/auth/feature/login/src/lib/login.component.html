@@ -6,10 +6,21 @@
     </mat-card-header>
     
     <mat-card-content>
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- Loading indicator -->
+      <mat-progress-bar *ngIf="authState.isLoading()" mode="indeterminate" class="loading-bar"></mat-progress-bar>
+      
+      <!-- Error message display -->
+      <div *ngIf="authState.error()" class="error-message">
+        <mat-icon color="warn">error</mat-icon>
+        <span>{{ authState.error() }}</span>
+      </div>
+      
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form"
+            [class.form-disabled]="authState.isLoading()">
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Email</mat-label>
-          <input matInput type="email" formControlName="email" placeholder="Enter your email">
+          <input matInput type="email" formControlName="email" placeholder="Enter your email"
+                 [disabled]="authState.isLoading()">
           <mat-icon matPrefix>email</mat-icon>
           <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
             Email is required
@@ -21,9 +32,11 @@
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Password</mat-label>
-          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Enter your password">
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" 
+                 placeholder="Enter your password" [disabled]="authState.isLoading()">
           <mat-icon matPrefix>lock</mat-icon>
-          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button"
+                  [disabled]="authState.isLoading()">
             <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
           </button>
           <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
@@ -35,8 +48,10 @@
         </mat-form-field>
 
         <div class="auth-actions">
-          <button mat-flat-button color="primary" type="submit" [disabled]="loginForm.invalid" class="full-width">
-            Sign In
+          <button mat-flat-button color="primary" type="submit" 
+                  [disabled]="loginForm.invalid || authState.isLoading()" class="full-width">
+            <span *ngIf="!authState.isLoading()">Sign In</span>
+            <span *ngIf="authState.isLoading()">Signing In...</span>
           </button>
         </div>
       </form>

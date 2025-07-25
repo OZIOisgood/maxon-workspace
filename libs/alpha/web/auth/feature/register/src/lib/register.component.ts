@@ -1,13 +1,16 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AuthStore } from '@alpha/web/auth/data-access';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, effect, inject, OnDestroy } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { AuthStore } from '@alpha/web/auth/data-access';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { RouterModule } from '@angular/router';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'lib-alpha-web-auth-register',
@@ -20,18 +23,25 @@ import { AuthStore } from '@alpha/web/auth/data-access';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
+    MatProgressBarModule,
+    MatSnackBarModule,
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnDestroy {
   private readonly authStore = inject(AuthStore);
   private readonly fb = inject(FormBuilder);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly destroy$ = new Subject<void>();
   
   hidePassword = true;
   hideConfirmPassword = true;
   registerForm: FormGroup;
+
+  // Expose auth store state
+  authState = this.authStore;
 
   constructor() {
     this.registerForm = this.fb.group({
@@ -43,6 +53,25 @@ export class RegisterComponent {
       ]],
       confirmPassword: ['', [Validators.required]],
     }, { validators: this.passwordMatchValidator });
+
+    // Watch for auth errors and show them in snackbar
+    effect(() => {
+      const error = this.authStore.error();
+      if (error) {
+        this.snackBar.open(error, 'Close', {
+          duration: 5000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+        // Clear the error after showing it
+        this.authStore.clearError();
+      }
+    });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
@@ -58,6 +87,8 @@ export class RegisterComponent {
 
   onSubmit() {
     if (this.registerForm.valid) {
+      // Clear any existing errors before attempting registration
+      this.authStore.clearError();
       const { name, email, password } = this.registerForm.value;
       this.authStore.register({ name, email, password });
     } else {

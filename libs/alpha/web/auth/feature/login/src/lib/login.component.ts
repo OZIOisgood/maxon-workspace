@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -7,7 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
 import { AuthStore } from '@alpha/web/auth/data-access';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'lib-alpha-web-auth-login',
@@ -20,27 +23,43 @@ import { AuthStore } from '@alpha/web/auth/data-access';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
+    MatProgressBarModule,
+    MatSnackBarModule,
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginComponent {
+export class LoginComponent implements OnDestroy {
   private readonly authStore = inject(AuthStore);
   private readonly fb = inject(FormBuilder);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly destroy$ = new Subject<void>();
   
   hidePassword = true;
   loginForm: FormGroup;
+
+  // Expose auth store state
+  authState = this.authStore;
 
   constructor() {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
     });
+
+    // Error handling is done in the template through authState.error() signal
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   onSubmit() {
     if (this.loginForm.valid) {
+      // Clear any existing errors before attempting login
+      this.authStore.clearError();
       const { email, password } = this.loginForm.value;
       this.authStore.login({ email, password });
     } else {

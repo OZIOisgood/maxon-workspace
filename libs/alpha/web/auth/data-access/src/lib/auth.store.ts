@@ -12,6 +12,8 @@ const authInitialState: AuthState = {
   user: null,
   isAuthenticated: false,
   token: null,
+  error: null,
+  isLoading: false,
 };
 
 export const AuthStore = signalStore(
@@ -26,8 +28,11 @@ export const AuthStore = signalStore(
       
       const login = rxMethod<LoginRequest>(
         pipe(
-          switchMap((credentials) =>
-            authService.login(credentials).pipe(
+          switchMap((credentials) => {
+            // Clear any previous error and set loading state
+            patchState(store, { error: null, isLoading: true });
+            
+            return authService.login(credentials).pipe(
               tapResponse({
                 next: (response) => {
                   authService.storeToken(response.access_token);
@@ -35,23 +40,43 @@ export const AuthStore = signalStore(
                     user: response.user,
                     isAuthenticated: true,
                     token: response.access_token,
+                    error: null,
+                    isLoading: false,
                   });
                   router.navigate(['/home']);
                 },
-                error: (error) => {
+                error: (error: { status?: number; message?: string }) => {
                   console.error('Login failed:', error);
-                  patchState(store, authInitialState);
+                  
+                  // Determine error message based on status code
+                  let errorMessage = 'Login failed. Please try again.';
+                  if (error?.status === 401) {
+                    errorMessage = 'Invalid email or password. Please check your credentials and try again.';
+                  } else if (error?.status === 0 || (error?.status && error.status >= 500)) {
+                    errorMessage = 'Server connection failed. Please check your internet connection and try again.';
+                  } else if (error?.status === 400) {
+                    errorMessage = 'Invalid login request. Please check your input and try again.';
+                  }
+                  
+                  patchState(store, {
+                    ...authInitialState,
+                    error: errorMessage,
+                    isLoading: false,
+                  });
                 },
               }),
-            ),
-          ),
+            );
+          }),
         ),
       );
 
       const register = rxMethod<RegisterRequest>(
         pipe(
-          switchMap((userData) =>
-            authService.register(userData).pipe(
+          switchMap((userData) => {
+            // Clear any previous error and set loading state
+            patchState(store, { error: null, isLoading: true });
+            
+            return authService.register(userData).pipe(
               tapResponse({
                 next: (response) => {
                   authService.storeToken(response.access_token);
@@ -59,16 +84,33 @@ export const AuthStore = signalStore(
                     user: response.user,
                     isAuthenticated: true,
                     token: response.access_token,
+                    error: null,
+                    isLoading: false,
                   });
                   router.navigate(['/home']);
                 },
-                error: (error) => {
+                error: (error: { status?: number; message?: string }) => {
                   console.error('Registration failed:', error);
-                  patchState(store, authInitialState);
+                  
+                  // Determine error message based on status code
+                  let errorMessage = 'Registration failed. Please try again.';
+                  if (error?.status === 409) {
+                    errorMessage = 'An account with this email already exists. Please use a different email or try logging in.';
+                  } else if (error?.status === 400) {
+                    errorMessage = 'Invalid registration data. Please check your input and try again.';
+                  } else if (error?.status === 0 || (error?.status && error.status >= 500)) {
+                    errorMessage = 'Server connection failed. Please check your internet connection and try again.';
+                  }
+                  
+                  patchState(store, {
+                    ...authInitialState,
+                    error: errorMessage,
+                    isLoading: false,
+                  });
                 },
               }),
-            ),
-          ),
+            );
+          }),
         ),
       );
 
@@ -78,8 +120,14 @@ export const AuthStore = signalStore(
           user: null,
           isAuthenticated: false,
           token: null,
+          error: null,
+          isLoading: false,
         });
         router.navigate(['/login']);
+      };
+
+      const clearError = () => {
+        patchState(store, { error: null });
       };
 
       const loadProfile = rxMethod<void>(
@@ -147,6 +195,7 @@ export const AuthStore = signalStore(
         logout,
         loadProfile,
         initializeAuth,
+        clearError,
       };
     }
   ),
