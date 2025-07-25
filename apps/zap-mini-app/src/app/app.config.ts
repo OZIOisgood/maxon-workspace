@@ -7,6 +7,8 @@ import {
   withViewTransitions,
 } from '@angular/router';
 import { authInterceptor } from '@alpha/web/auth/data-access';
+import { ENVIRONMENT_CONFIG } from '@alpha/web/shared/util/environment';
+import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -19,5 +21,6 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding()
     ),
     provideAnimationsAsync(),
+    { provide: ENVIRONMENT_CONFIG, useValue: environment },
   ],
 };

@@ -1,34 +1,33 @@
+import { ENVIRONMENT_CONFIG } from '@alpha/web/shared/util/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthResponse, LoginRequest, RegisterRequest, User } from './auth.model';
 
-// Environment injection - we'll get this from the app config
-const API_BASE_URL = 'http://localhost:7002/api'; // Development URL
-
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private readonly environment = inject(ENVIRONMENT_CONFIG);
 
   /**
    * Login user with email and password
    */
   login(credentials: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${API_BASE_URL}/auth/login`, credentials);
+    return this.http.post<AuthResponse>(`${this.environment.apiUrl}/auth/login`, credentials);
   }
 
   /**
    * Register new user
    */
   register(userData: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${API_BASE_URL}/auth/register`, userData);
+    return this.http.post<AuthResponse>(`${this.environment.apiUrl}/auth/register`, userData);
   }
 
   /**
    * Get current user profile
    */
   getProfile(): Observable<User> {
-    return this.http.get<User>(`${API_BASE_URL}/auth/profile`);
+    return this.http.get<User>(`${this.environment.apiUrl}/auth/profile`);
   }
 
   /**

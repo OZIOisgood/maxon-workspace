@@ -47,6 +47,9 @@
       "@alpha/web/shared/ui/container": [
         "libs/alpha/web/shared/ui/container/src/index.ts"
       ],
+      "@alpha/web/shared/util/environment": [
+        "libs/alpha/web/shared/util/environment/src/index.ts"
+      ],
       "@alpha/web/shell/data-access": [
         "libs/alpha/web/shell/data-access/src/index.ts"
       ],

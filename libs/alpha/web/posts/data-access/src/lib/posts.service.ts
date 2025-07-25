@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
+import { ENVIRONMENT_CONFIG } from '@alpha/web/shared/util/environment';
 import { Post, PostReaction } from './post.model';
 
 // Backend API types
@@ -29,12 +30,10 @@ interface UpdateReactionDto {
   reaction: 'LIKE' | 'DISLIKE' | null;
 }
 
-// Environment injection - we'll get this from the app config
-const API_BASE_URL = 'http://localhost:7002/api'; // Development URL
-
 @Injectable({ providedIn: 'root' })
 export class PostsService {
   private readonly http = inject(HttpClient);
+  private readonly environment = inject(ENVIRONMENT_CONFIG);
 
   /**
    * Converts a PostResponseDto from the backend to the frontend Post model
@@ -85,7 +84,7 @@ export class PostsService {
    * Fetches posts from the backend API
    */
   getPosts(): Observable<Post[]> {
-    return this.http.get<PostResponseDto[]>(`${API_BASE_URL}/posts`)
+    return this.http.get<PostResponseDto[]>(`${this.environment.apiUrl}/posts`)
       .pipe(
         map(posts => posts.map(post => this.mapPostResponseToPost(post)))
       );
@@ -97,7 +96,7 @@ export class PostsService {
   createPost(title: string, content: string): Observable<Post> {
     const createPostDto: CreatePostDto = { title, content };
     
-    return this.http.post<PostResponseDto>(`${API_BASE_URL}/posts`, createPostDto)
+    return this.http.post<PostResponseDto>(`${this.environment.apiUrl}/posts`, createPostDto)
       .pipe(
         map(post => this.mapPostResponseToPost(post))
       );
@@ -111,7 +110,7 @@ export class PostsService {
       reaction: this.mapToBackendReaction(reaction)
     };
     
-    return this.http.put<PostResponseDto>(`${API_BASE_URL}/posts/${postId}/reaction`, updateReactionDto)
+    return this.http.put<PostResponseDto>(`${this.environment.apiUrl}/posts/${postId}/reaction`, updateReactionDto)
       .pipe(
         map(post => this.mapPostResponseToPost(post))
       );

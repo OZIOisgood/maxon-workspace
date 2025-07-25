@@ -1,0 +1,13 @@
+{
+  "name": "alpha-web-shared-environment",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/web/shared/util/environment/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["app:alpha-web", "scope:shared", "type:util"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}
