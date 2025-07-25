@@ -90,6 +90,11 @@ variable "zap_api_image" {
   type        = string
 }
 
+variable "zap_api_auth_jwt_secret" {
+  description = "JWT token for the ZAP API"
+  type        = string
+}
+
 /* --------------------------------- ZAP MINI APP --------------------------------- */
 
 variable "zap_mini_app_name" {

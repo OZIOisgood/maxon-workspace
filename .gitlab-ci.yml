@@ -211,6 +211,7 @@ zap-mini-app:build-container:
     TF_VAR_region: ${GCP_REGION}
     TF_VAR_credentials: ${GCP_CREDENTIALS_FILE_PATH}
     TF_VAR_zap_api_image: ${MAXON_APPS_ZAP_API_IMAGE}
+    TF_VAR_zap_zap_api_auth_jwt_secret: ${MAXON_APPS_ZAP_API_AUTH_JWT_SECRET}
     TF_VAR_zap_db_url: ${MAXON_APPS_ZAP_DB_URL}
     TF_VAR_zap_mini_app_image: ${MAXON_APPS_ZAP_MINI_APP_IMAGE}
 

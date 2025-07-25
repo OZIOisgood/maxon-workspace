@@ -19,6 +19,11 @@ resource "google_cloud_run_service" "zap-api" {
           value = var.zap_db_url
         }
 
+        env {
+          name = "ZAP_API_AUTH_JWT_SECRET"
+          value = var.zap_api_auth_jwt_secret
+        }
+
         ports {
           container_port = var.zap_api_port
         }
