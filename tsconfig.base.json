@@ -13,10 +13,15 @@
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
+    "strictPropertyInitialization": false,
     "baseUrl": ".",
     "paths": {
+      "@alpha/api/auth": ["libs/alpha/api/auth/src/index.ts"],
       "@alpha/api/posts": ["libs/alpha/api/posts/src/index.ts"],
       "@alpha/shared/database": ["libs/alpha/shared/database/src/index.ts"],
+      "@alpha/web/auth/data-access": [
+        "libs/alpha/web/auth/data-access/src/index.ts"
+      ],
       "@alpha/web/auth/feature/login": [
         "libs/alpha/web/auth/feature/login/src/index.ts"
       ],

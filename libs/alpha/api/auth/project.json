@@ -1,0 +1,8 @@
+{
+  "name": "alpha-api-auth",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/alpha/api/auth/src",
+  "projectType": "library",
+  "tags": ["app:alpha-api", "scope:auth", "type:feature"],
+  "targets": {}
+}

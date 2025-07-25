@@ -37,24 +37,17 @@ export class PostsService {
   }
 
   async create(createPostDto: CreatePostDto): Promise<PostResponseDto> {
-    // For now, we'll use a default user. In a real app, this would come from authentication
-    let defaultUser = await this.prisma.user.findFirst();
+    const userId = createPostDto.userId;
     
-    if (!defaultUser) {
-      // Create a default user if none exists
-      defaultUser = await this.prisma.user.create({
-        data: {
-          name: 'John Doe',
-          avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-        },
-      });
+    if (!userId) {
+      throw new Error('User ID is required');
     }
 
     const post = await this.prisma.post.create({
       data: {
         title: createPostDto.title,
         content: createPostDto.content,
-        userId: defaultUser.id,
+        userId: userId,
       },
       include: {
         user: true,
@@ -76,7 +69,7 @@ export class PostsService {
       },
     });
 
-    return this.mapPostToDto(post, defaultUser.id);
+    return this.mapPostToDto(post, userId);
   }
 
   async findOne(id: string, userId?: string): Promise<PostResponseDto | null> {
@@ -110,20 +103,11 @@ export class PostsService {
   }
 
   async updateReaction(postId: string, userId: string, updateReactionDto: UpdateReactionDto): Promise<PostResponseDto> {
-    // Get or create default user for demo purposes
-    let user = await this.prisma.user.findUnique({ where: { id: userId } });
+    // Verify user exists
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
     
     if (!user) {
-      // If the specific user doesn't exist, find the first existing user (for demo)
-      user = await this.prisma.user.findFirst();
-      if (!user) {
-        user = await this.prisma.user.create({
-          data: {
-            name: 'John Doe',
-            avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-          },
-        });
-      }
+      throw new Error('User not found');
     }
 
     // Remove existing reaction if any
@@ -153,7 +137,20 @@ export class PostsService {
     return updatedPost;
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string, userId: string): Promise<void> {
+    // First, check if the post exists and belongs to the user
+    const post = await this.prisma.post.findUnique({
+      where: { id },
+    });
+
+    if (!post) {
+      throw new Error('Post not found');
+    }
+
+    if (post.userId !== userId) {
+      throw new Error('You can only delete your own posts');
+    }
+
     await this.prisma.post.delete({
       where: { id },
     });

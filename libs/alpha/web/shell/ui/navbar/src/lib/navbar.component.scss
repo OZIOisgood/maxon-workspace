@@ -18,3 +18,21 @@
 .spacer {
   flex: 1 1 auto;
 }
+
+.user-info {
+  .user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    
+    strong {
+      font-size: 0.875rem;
+      color: var(--mat-sys-on-surface);
+    }
+    
+    small {
+      font-size: 0.75rem;
+      color: var(--mat-sys-on-surface-variant);
+    }
+  }
+}

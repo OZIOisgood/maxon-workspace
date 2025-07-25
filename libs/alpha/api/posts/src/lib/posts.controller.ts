@@ -1,5 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
-import { PrismaService } from '@alpha/shared/database';
+import { Body, Controller, Delete, Get, Param, Post, Put, Request } from '@nestjs/common';
 import { CreatePostDto } from './dto/create-post.dto';
 import { PostResponseDto } from './dto/post-response.dto';
 import { UpdateReactionDto } from './dto/update-reaction.dto';
@@ -9,63 +8,40 @@ import { PostsService } from './posts.service';
 export class PostsController {
   constructor(
     private readonly postsService: PostsService,
-    private readonly prisma: PrismaService
   ) {}
 
   @Get()
-  async findAll(): Promise<PostResponseDto[]> {
-    // In a real app, you'd get the user ID from authentication
-    const defaultUserId = await this.getDefaultUserId();
-    return this.postsService.findAll(defaultUserId);
+  async findAll(@Request() req): Promise<PostResponseDto[]> {
+    const userId = req.user.sub;
+    return this.postsService.findAll(userId);
   }
 
   @Post()
-  async create(@Body() createPostDto: CreatePostDto): Promise<PostResponseDto> {
-    return this.postsService.create(createPostDto);
+  async create(@Body() createPostDto: CreatePostDto, @Request() req): Promise<PostResponseDto> {
+    const userId = req.user.sub;
+    return this.postsService.create({ ...createPostDto, userId });
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string): Promise<PostResponseDto | null> {
-    // In a real app, you'd get the user ID from authentication
-    const defaultUserId = await this.getDefaultUserId();
-    return this.postsService.findOne(id, defaultUserId);
+  async findOne(@Param('id') id: string, @Request() req): Promise<PostResponseDto | null> {
+    const userId = req.user.sub;
+    return this.postsService.findOne(id, userId);
   }
 
   @Put(':id/reaction')
   async updateReaction(
     @Param('id') id: string, 
-    @Body() updateReactionDto: UpdateReactionDto
+    @Body() updateReactionDto: UpdateReactionDto,
+    @Request() req
   ): Promise<PostResponseDto> {
-    // In a real app, you'd get the user ID from authentication
-    const defaultUserId = await this.getDefaultUserId();
-    return this.postsService.updateReaction(id, defaultUserId, updateReactionDto);
+    const userId = req.user.sub;
+    return this.postsService.updateReaction(id, userId, updateReactionDto);
   }
 
   @Delete(':id')
-  async remove(@Param('id') id: string): Promise<{ message: string }> {
-    await this.postsService.remove(id);
+  async remove(@Param('id') id: string, @Request() req): Promise<{ message: string }> {
+    const userId = req.user.sub;
+    await this.postsService.remove(id, userId);
     return { message: 'Post deleted successfully' };
-  }
-
-  // Helper method to get default user ID for demo purposes
-  private async getDefaultUserId(): Promise<string> {
-    // This is a simplified approach for the demo
-    // In a real app, you'd get this from JWT token or session
-    
-    // Find the first user in the database
-    const firstUser = await this.prisma.user.findFirst();
-    if (firstUser) {
-      return firstUser.id;
-    }
-    
-    // If no users exist, create one and return its ID
-    const newUser = await this.prisma.user.create({
-      data: {
-        name: 'John Doe',
-        avatarUrl: 'https://material.angular.dev/assets/img/examples/shiba1.jpg',
-      },
-    });
-    
-    return newUser.id;
   }
 }

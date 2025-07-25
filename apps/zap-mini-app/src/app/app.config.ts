@@ -6,11 +6,12 @@ import {
   withComponentInputBinding,
   withViewTransitions,
 } from '@angular/router';
+import { authInterceptor } from '@alpha/web/auth/data-access';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(withInterceptors([])),
+    provideHttpClient(withInterceptors([authInterceptor])),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(
       appRoutes,
