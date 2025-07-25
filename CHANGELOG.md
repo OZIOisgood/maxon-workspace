@@ -2,6 +2,15 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.14.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.13.1...0.14.0) (2025-07-25)
+
+
+### 🦋 Features
+
+* add JWT secret for ZAP API authentication and update related configurations ([435aba9](https://gitlab.com/maxon-studios/maxon-workspace/commit/435aba93e4b03feae4f8d793355960cf6e210a72))
+* change button style from raised to flat for login and registration forms ([e3b6cbe](https://gitlab.com/maxon-studios/maxon-workspace/commit/e3b6cbe1505db928df6fbc9c2502806aad29c47e))
+* enhance authentication flow with loading indicators and error handling in login and registration components ([d14375e](https://gitlab.com/maxon-studios/maxon-workspace/commit/d14375eeaeb6c66958a74c90e63331d4b7b23aae))
+
 ## [0.13.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.13.0...0.13.1) (2025-07-25)
 
 
