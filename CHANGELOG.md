@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.13.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.13.0...0.13.1) (2025-07-25)
+
+
+### 🪲 Bug Fixes
+
+* bump prisma version ([143a588](https://gitlab.com/maxon-studios/maxon-workspace/commit/143a588bcd8e62359d56daab90b68a773b129cd7))
+
 ## [0.13.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.12.0...0.13.0) (2025-07-25)
 
 
