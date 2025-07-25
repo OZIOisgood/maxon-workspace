@@ -2,6 +2,34 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.13.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.12.0...0.13.0) (2025-07-25)
+
+
+### 🦋 Features
+
+* add add-post-button component and integrate into home layout ([713d0ec](https://gitlab.com/maxon-studios/maxon-workspace/commit/713d0ecc3b250cf3f9f941b211d204e9b97d4dfb))
+* add post bottom sheet component and integrate animations ([880c08c](https://gitlab.com/maxon-studios/maxon-workspace/commit/880c08ca592ce963e551fef2cb30a41b4e5754f4))
+* add post reactions feature with like and dislike functionality, update related models and services ([0fedfa9](https://gitlab.com/maxon-studios/maxon-workspace/commit/0fedfa9ff2fe72eedda790e9c9240bd736c9060b))
+* add Posts module with controller and service, update tsconfig and paths ([c647f45](https://gitlab.com/maxon-studios/maxon-workspace/commit/c647f45ee5fc1be71af87e741cea360c74c82ab6))
+* implement create post functionality with form validation in post bottom sheet ([d1b97a4](https://gitlab.com/maxon-studios/maxon-workspace/commit/d1b97a43f099007efa851ca31cc9df81d29068b8))
+* implement environment configuration injection and update services to use environment variables ([08223a5](https://gitlab.com/maxon-studios/maxon-workspace/commit/08223a52cbd708b3f1710f39d7f0f369bf7a27d5))
+* implement login and registration components with forms, validation, and routing ([d056c68](https://gitlab.com/maxon-studios/maxon-workspace/commit/d056c68d753e03a7b579794476ae8d0771ed3b0f))
+* implement users and posts tables, add Prisma service, and create Posts module with CRUD operations ([9f72186](https://gitlab.com/maxon-studios/maxon-workspace/commit/9f72186a04452f27f35e0768a549d2283aaf1310))
+* update tsconfig.base.json to include new path mappings and disable strict property initialization ([a13395e](https://gitlab.com/maxon-studios/maxon-workspace/commit/a13395e6a1426777db193479144832521a62dc5c))
+
+
+### 🧰 Refactors
+
+* add alpha/web subdirectory ([bc7a192](https://gitlab.com/maxon-studios/maxon-workspace/commit/bc7a19242a4bb93e790d45ba0b997b64feb65000))
+* remove recommendations and tracks modules, controllers, and services for cleanup ([3494f6d](https://gitlab.com/maxon-studios/maxon-workspace/commit/3494f6d3fa84f2165421ed2ded3105b5496e1ca7))
+* remove Track model and associated migration files ([b417869](https://gitlab.com/maxon-studios/maxon-workspace/commit/b417869ed68698d02462eee0669404981574fe13))
+* update .gitignore to include new generated files and add VSCode settings ([b894811](https://gitlab.com/maxon-studios/maxon-workspace/commit/b8948116a4f66180a0165c1a3e91956ee30887e1))
+* update component selectors and project names to use alpha-web prefix ([1eeb33a](https://gitlab.com/maxon-studios/maxon-workspace/commit/1eeb33ae9250e79cb8b0eb0d9ed1cd97e9b0f8d9))
+* update import paths in configuration files for web modules ([0b4cfe1](https://gitlab.com/maxon-studios/maxon-workspace/commit/0b4cfe1477161385eda584ca8b8ff56f608cc9a6))
+* update import paths to use the new alpha/web structure ([12730de](https://gitlab.com/maxon-studios/maxon-workspace/commit/12730de6aadc6a46ae5ab28a4fed3410adc07859))
+* update project tags to use alpha-web prefix across multiple project.json files ([fb13835](https://gitlab.com/maxon-studios/maxon-workspace/commit/fb138350db67d28e6aeb35eec90274bd86435500))
+* update TODO comment in PrismaService to indicate shared library replacement ([017f633](https://gitlab.com/maxon-studios/maxon-workspace/commit/017f633e606d6a3f4aa7f2fdb50ac586948d111d))
+
 ## [0.12.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.11.0...0.12.0) (2025-07-12)
 
 
