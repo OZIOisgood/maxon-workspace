@@ -31,6 +31,13 @@ export class AuthService {
   }
 
   /**
+   * Update user profile
+   */
+  updateProfile(updateData: { name: string }): Observable<User> {
+    return this.http.put<User>(`${this.environment.apiUrl}/auth/profile`, updateData);
+  }
+
+  /**
    * Store authentication token in localStorage
    */
   storeToken(token: string): void {

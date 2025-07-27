@@ -3,6 +3,7 @@ import {
   Controller,
   Post,
   Get,
+  Put,
   HttpCode,
   HttpStatus,
   Request,
@@ -33,5 +34,11 @@ export class AuthController {
   async getProfile(@Request() req) {
     const userId = req.user.sub;
     return this.authService.validateUser(userId);
+  }
+
+  @Put('profile')
+  async updateProfile(@Body() updateData: { name: string }, @Request() req) {
+    const userId = req.user.sub;
+    return this.authService.updateUser(userId, updateData);
   }
 }

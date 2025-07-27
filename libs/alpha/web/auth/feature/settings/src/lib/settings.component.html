@@ -1,0 +1,43 @@
+<div class="settings-modal">
+  <div mat-dialog-title>
+    User Settings
+  </div>
+
+  <div mat-dialog-content class="modal-content">
+    <!-- Loading indicator -->
+    <mat-progress-bar *ngIf="authState.isLoading()" mode="indeterminate" class="loading-bar"></mat-progress-bar>
+    
+    <!-- Error message display -->
+    <div *ngIf="authState.error()" class="error-message">
+      <mat-icon color="warn">error</mat-icon>
+      <span>{{ authState.error() }}</span>
+    </div>
+
+    <form [formGroup]="settingsForm" (ngSubmit)="onSubmit()" class="settings-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name" placeholder="Enter your full name"
+               [disabled]="authState.isLoading()">
+        <mat-icon matPrefix>person</mat-icon>
+        <mat-error *ngIf="settingsForm.get('name')?.hasError('required')">
+          Full name is required
+        </mat-error>
+        <mat-error *ngIf="settingsForm.get('name')?.hasError('minlength')">
+          Name must be at least 2 characters long
+        </mat-error>
+      </mat-form-field>
+    </form>
+  </div>
+
+  <div mat-dialog-actions class="modal-actions">
+    <button mat-button type="button" (click)="onCancel()" [disabled]="authState.isLoading()">
+      Cancel
+    </button>
+    <button mat-flat-button color="primary" type="submit" 
+            [disabled]="settingsForm.invalid || authState.isLoading()"
+            (click)="onSubmit()">
+      <span *ngIf="!authState.isLoading()">Save Changes</span>
+      <span *ngIf="authState.isLoading()">Saving...</span>
+    </button>
+  </div>
+</div>

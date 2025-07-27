@@ -1,0 +1,65 @@
+.settings-modal {
+  padding: 0;
+  
+  .modal-content {
+    padding: 24px;
+    min-width: 320px;
+    
+    .loading-bar {
+      margin-bottom: 1rem;
+    }
+    
+    .error-message {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background-color: rgba(244, 67, 54, 0.1);
+      border: 1px solid rgba(244, 67, 54, 0.3);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      color: var(--mat-sys-error);
+      
+      mat-icon {
+        font-size: 1.2rem;
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+      
+      span {
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+    }
+    
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      .full-width {
+        width: 100%;
+      }
+    }
+  }
+  
+  .modal-actions {
+    padding: 16px 24px 24px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+    margin: 0;
+    
+    button {
+      min-width: 80px;
+    }
+  }
+}
+
+mat-form-field {
+  .mat-mdc-form-field-icon-prefix,
+  .mat-mdc-form-field-icon-suffix {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}

@@ -28,6 +28,9 @@
       "@alpha/web/auth/feature/register": [
         "libs/alpha/web/auth/feature/register/src/index.ts"
       ],
+      "@alpha/web/auth/feature/settings": [
+        "libs/alpha/web/auth/feature/settings/src/index.ts"
+      ],
       "@alpha/web/home/feature": ["libs/alpha/web/home/feature/src/index.ts"],
       "@alpha/web/posts/data-access": [
         "libs/alpha/web/posts/data-access/src/index.ts"

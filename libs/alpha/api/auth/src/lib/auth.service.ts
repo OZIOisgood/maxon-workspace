@@ -102,4 +102,22 @@ export class AuthService {
 
     return user;
   }
+
+  async updateUser(userId: string, updateData: { name: string }) {
+    const user = await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        name: updateData.name,
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        avatarUrl: true,
+        createdAt: true,
+      },
+    });
+
+    return user;
+  }
 }

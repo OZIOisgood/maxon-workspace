@@ -130,6 +130,41 @@ export const AuthStore = signalStore(
         patchState(store, { error: null });
       };
 
+      const updateProfile = rxMethod<{ name: string }>(
+        pipe(
+          switchMap((updateData) => {
+            patchState(store, { isLoading: true, error: null });
+            
+            return authService.updateProfile(updateData).pipe(
+              tapResponse({
+                next: (user) => {
+                  patchState(store, {
+                    user,
+                    isLoading: false,
+                    error: null,
+                  });
+                },
+                error: (error: { status?: number; message?: string }) => {
+                  console.error('Update profile failed:', error);
+                  let errorMessage = 'Failed to update profile. Please try again.';
+                  
+                  if (error?.status === 400) {
+                    errorMessage = 'Invalid profile data. Please check your input.';
+                  } else if (error?.status === 0 || (error?.status && error.status >= 500)) {
+                    errorMessage = 'Server connection failed. Please check your internet connection and try again.';
+                  }
+                  
+                  patchState(store, {
+                    isLoading: false,
+                    error: errorMessage,
+                  });
+                },
+              }),
+            );
+          }),
+        ),
+      );
+
       const loadProfile = rxMethod<void>(
         pipe(
           switchMap(() =>
@@ -196,6 +231,7 @@ export const AuthStore = signalStore(
         loadProfile,
         initializeAuth,
         clearError,
+        updateProfile,
       };
     }
   ),
