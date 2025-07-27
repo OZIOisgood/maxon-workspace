@@ -2,6 +2,17 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.15.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.14.1...0.15.0) (2025-07-27)
+
+
+### 🦋 Features
+
+* add user settings feature with profile update functionality and UI components ([214ffc8](https://gitlab.com/maxon-studios/maxon-workspace/commit/214ffc8be9f7bf348238994f623eb1eef41fcd8a))
+* enhance avatar handling by configuring request size limits and updating profile data structure ([1504cbe](https://gitlab.com/maxon-studios/maxon-workspace/commit/1504cbec0d872c4041ded97b18184e07bfbc86b2))
+* enhance avatar upload process with loading indicators and image resizing functionality ([3a95bac](https://gitlab.com/maxon-studios/maxon-workspace/commit/3a95bac3941e5f7dccacf15b2bf5ac23a7f59076))
+* improve form handling by removing loading state disabling for input fields and adding reactive state management ([a74c33b](https://gitlab.com/maxon-studios/maxon-workspace/commit/a74c33b4756b56ba24a38f0754c1cc7635332aaf))
+* update user avatar handling by migrating from URL to base64 format and enhancing profile settings UI ([5842f94](https://gitlab.com/maxon-studios/maxon-workspace/commit/5842f948a8bc63de1047c0c4e05159d311012b56))
+
 ## [0.14.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.14.0...0.14.1) (2025-07-25)
 
 
