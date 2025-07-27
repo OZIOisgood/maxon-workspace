@@ -33,7 +33,7 @@ export class AuthService {
   /**
    * Update user profile
    */
-  updateProfile(updateData: { name: string }): Observable<User> {
+  updateProfile(updateData: { name?: string; avatar?: string | null }): Observable<User> {
     return this.http.put<User>(`${this.environment.apiUrl}/auth/profile`, updateData);
   }
 

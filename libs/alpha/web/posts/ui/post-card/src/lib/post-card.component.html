@@ -6,7 +6,7 @@
     <div
       mat-card-avatar
       class="post-card__avatar"
-      [style.background-image]="'url(' + post.user.avatarUrl + ')'"
+      [style.background-image]="post.user.avatar ? 'url(' + post.user.avatar + ')' : 'url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNFMEUwRTAiLz4KPHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4PSI4IiB5PSI4Ij4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaTTEyIDEzQzguNjg2MjkgMTMgNiAxNS42ODYzIDYgMTlWMjBDNiAyMC41NTIzIDYuNDQ3NzIgMjEgNyAyMUgxN0MxNy41NTIzIDIxIDE4IDIwLjU1MjMgMTggMjBWMTlDMTggMTUuNjg2MyAxNS4zMTM3IDEzIDEyIDEzWiIgZmlsbD0iIzk5OTk5OSIvPgo8L3N2Zz4KPC9zdmc+)'"
     ></div>
 
     <mat-card-title class="post-card__author">{{ post.title }}</mat-card-title>

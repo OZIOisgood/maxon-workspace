@@ -7,7 +7,7 @@ export enum PostReaction {
 export interface UserData {
   id: string; // UUID
   name: string;
-  avatarUrl: string;
+  avatar: string | null;
 }
 
 export interface Post {

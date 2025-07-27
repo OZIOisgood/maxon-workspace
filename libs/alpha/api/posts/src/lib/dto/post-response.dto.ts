@@ -7,7 +7,7 @@ export interface PostResponseDto {
   user: {
     id: string;
     name: string;
-    avatarUrl: string;
+    avatar: string | null;
   };
   userReaction?: 'LIKE' | 'DISLIKE' | null;
   likesCount: number;

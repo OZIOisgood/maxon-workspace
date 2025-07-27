@@ -1,7 +1,7 @@
+import { ENVIRONMENT_CONFIG } from '@alpha/web/shared/util/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { ENVIRONMENT_CONFIG } from '@alpha/web/shared/util/environment';
 import { Post, PostReaction } from './post.model';
 
 // Backend API types
@@ -14,7 +14,7 @@ interface PostResponseDto {
   user: {
     id: string;
     name: string;
-    avatarUrl: string;
+    avatar: string | null;
   };
   userReaction?: 'LIKE' | 'DISLIKE' | null;
   likesCount: number;
@@ -46,7 +46,7 @@ export class PostsService {
       user: {
         id: dto.user.id,
         name: dto.user.name,
-        avatarUrl: dto.user.avatarUrl,
+        avatar: dto.user.avatar,
       },
       reaction: this.mapReactionType(dto.userReaction),
     };

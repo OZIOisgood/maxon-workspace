@@ -165,7 +165,7 @@ export class PostsService {
     user: {
       id: string;
       name: string;
-      avatarUrl: string;
+      avatar: string | null;
     };
     reactions: {
       type: string;
@@ -191,7 +191,7 @@ export class PostsService {
       user: {
         id: post.user.id,
         name: post.user.name,
-        avatarUrl: post.user.avatarUrl,
+        avatar: post.user.avatar,
       },
       userReaction,
       likesCount,

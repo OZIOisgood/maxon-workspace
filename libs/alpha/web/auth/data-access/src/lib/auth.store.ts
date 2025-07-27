@@ -130,7 +130,7 @@ export const AuthStore = signalStore(
         patchState(store, { error: null });
       };
 
-      const updateProfile = rxMethod<{ name: string }>(
+      const updateProfile = rxMethod<{ name?: string; avatar?: string | null }>(
         pipe(
           switchMap((updateData) => {
             patchState(store, { isLoading: true, error: null });

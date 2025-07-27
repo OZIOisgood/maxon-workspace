@@ -1,12 +1,12 @@
+import { PrismaService } from '@alpha/shared/database';
 import {
-  Injectable,
-  UnauthorizedException,
-  ConflictException,
+    ConflictException,
+    Injectable,
+    UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from '@alpha/shared/database';
 import * as bcrypt from 'bcryptjs';
-import { LoginDto, RegisterDto, AuthResponseDto } from './dto/auth.dto';
+import { AuthResponseDto, LoginDto, RegisterDto, UpdateProfileDto } from './dto/auth.dto';
 
 @Injectable()
 export class AuthService {
@@ -43,13 +43,13 @@ export class AuthService {
         id: user.id,
         name: user.name,
         email: user.email,
-        avatarUrl: user.avatarUrl,
+        avatar: user.avatar,
       },
     };
   }
 
   async register(registerDto: RegisterDto): Promise<AuthResponseDto> {
-    const { email, password, name, avatarUrl } = registerDto;
+    const { email, password, name, avatar } = registerDto;
 
     // Check if user already exists
     const existingUser = await this.prisma.user.findUnique({
@@ -69,7 +69,7 @@ export class AuthService {
         name,
         email,
         password: hashedPassword,
-        avatarUrl: avatarUrl || '',
+        avatar: avatar || null,
       },
     });
 
@@ -83,7 +83,7 @@ export class AuthService {
         id: user.id,
         name: user.name,
         email: user.email,
-        avatarUrl: user.avatarUrl,
+        avatar: user.avatar,
       },
     };
   }
@@ -95,7 +95,7 @@ export class AuthService {
         id: true,
         name: true,
         email: true,
-        avatarUrl: true,
+        avatar: true,
         createdAt: true,
       },
     });
@@ -103,17 +103,18 @@ export class AuthService {
     return user;
   }
 
-  async updateUser(userId: string, updateData: { name: string }) {
+  async updateUser(userId: string, updateData: UpdateProfileDto) {
     const user = await this.prisma.user.update({
       where: { id: userId },
       data: {
-        name: updateData.name,
+        ...(updateData.name && { name: updateData.name }),
+        ...(updateData.avatar !== undefined && { avatar: updateData.avatar }),
       },
       select: {
         id: true,
         name: true,
         email: true,
-        avatarUrl: true,
+        avatar: true,
         createdAt: true,
       },
     });

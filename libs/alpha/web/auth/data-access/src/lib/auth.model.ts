@@ -2,7 +2,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  avatarUrl: string;
+  avatar: string | null;
 }
 
 export interface LoginRequest {
@@ -14,7 +14,7 @@ export interface RegisterRequest {
   name: string;
   email: string;
   password: string;
-  avatarUrl?: string;
+  avatar?: string;
 }
 
 export interface AuthResponse {

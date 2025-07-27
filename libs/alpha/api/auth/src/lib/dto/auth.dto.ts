@@ -1,4 +1,4 @@
-import { IsEmail, IsOptional, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsOptional, IsString, MinLength, ValidateIf } from 'class-validator';
 
 export class LoginDto {
   @IsEmail()
@@ -22,7 +22,18 @@ export class RegisterDto {
 
   @IsString()
   @IsOptional()
-  avatarUrl?: string;
+  avatar?: string;
+}
+
+export class UpdateProfileDto {
+  @IsString()
+  @IsOptional()
+  name?: string;
+
+  @ValidateIf((o) => o.avatar !== null)
+  @IsString()
+  @IsOptional()
+  avatar?: string | null;
 }
 
 export class AuthResponseDto {
@@ -31,6 +42,6 @@ export class AuthResponseDto {
     id: string;
     name: string;
     email: string;
-    avatarUrl: string;
+    avatar: string | null;
   };
 }
