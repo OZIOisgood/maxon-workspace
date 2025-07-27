@@ -78,6 +78,33 @@
               outline-offset: 2px;
             }
 
+            &.processing {
+              pointer-events: none;
+              opacity: 0.7;
+            }
+
+            .avatar-loader {
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: var(--mat-sys-surface);
+              border-radius: 50%;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 0.5rem;
+              z-index: 10;
+
+              .loader-text {
+                font-size: 0.75rem;
+                font-weight: 500;
+                color: var(--mat-sys-primary);
+              }
+            }
+
             .avatar-placeholder {
               display: flex;
               flex-direction: column;

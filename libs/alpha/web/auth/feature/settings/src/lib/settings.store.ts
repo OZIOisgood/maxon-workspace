@@ -7,6 +7,7 @@ interface SettingsState {
   previewAvatar: string | null;
   currentAvatar: string | null;
   isAvatarRemoved: boolean;
+  isProcessingImage: boolean;
 }
 
 const settingsInitialState: SettingsState = {
@@ -14,6 +15,7 @@ const settingsInitialState: SettingsState = {
   previewAvatar: null,
   currentAvatar: null,
   isAvatarRemoved: false,
+  isProcessingImage: false,
 };
 
 export const SettingsStore = signalStore(
@@ -49,6 +51,13 @@ export const SettingsStore = signalStore(
         previewAvatar: currentAvatar,
         isAvatarRemoved: false,
         selectedFile: null,
+        isProcessingImage: false,
+      });
+    },
+
+    setProcessingImage(isProcessing: boolean) {
+      patchState(store, {
+        isProcessingImage: isProcessing,
       });
     },
 
@@ -56,12 +65,14 @@ export const SettingsStore = signalStore(
       patchState(store, {
         previewAvatar,
         isAvatarRemoved: false,
+        isProcessingImage: false,
       });
     },
 
     setSelectedFile(file: File | null) {
       patchState(store, {
         selectedFile: file,
+        isProcessingImage: true,
       });
     },
 
@@ -70,6 +81,7 @@ export const SettingsStore = signalStore(
         selectedFile: null,
         previewAvatar: null,
         isAvatarRemoved: true,
+        isProcessingImage: false,
       });
     },
 

@@ -1,5 +1,6 @@
 @let displayAvatar = settingsStore.displayAvatar();
 @let currentAvatar = settingsStore.currentAvatar();
+@let isProcessingImage = settingsStore.isProcessingImage();
 
 <div class="settings-modal">
   <div mat-dialog-title>
@@ -22,12 +23,22 @@
         <div class="avatar-container">
           <div class="avatar-display" 
                [style.background-image]="displayAvatar ? 'url(' + displayAvatar + ')' : 'url(' + defaultAvatarSvg + ')'"
+               [class.processing]="isProcessingImage"
                tabindex="0"
                role="button"
                aria-label="Click to upload profile picture"
                (click)="triggerFileInput()"
                (keyup.enter)="triggerFileInput()"
                (keyup.space)="triggerFileInput()">
+            <!-- Image processing loader -->
+            <div *ngIf="isProcessingImage" class="avatar-loader">
+              <mat-progress-spinner 
+                diameter="32" 
+                mode="indeterminate" 
+                color="primary">
+              </mat-progress-spinner>
+              <span class="loader-text">Processing...</span>
+            </div>
           </div>
           <input 
             type="file" 
@@ -37,12 +48,12 @@
             style="display: none">
         </div>
         <div class="avatar-actions">
-          <button type="button" mat-stroked-button (click)="triggerFileInput()" [disabled]="authState.isLoading()">
+          <button type="button" mat-stroked-button (click)="triggerFileInput()" [disabled]="authState.isLoading() || isProcessingImage">
             <mat-icon>upload</mat-icon>
             Upload Photo
           </button>
           @if (displayAvatar || currentAvatar) {
-            <button type="button" mat-stroked-button color="warn" (click)="removeAvatar()" [disabled]="authState.isLoading()">
+            <button type="button" mat-stroked-button color="warn" (click)="removeAvatar()" [disabled]="authState.isLoading() || isProcessingImage">
               <mat-icon>delete</mat-icon>
               Remove
             </button>

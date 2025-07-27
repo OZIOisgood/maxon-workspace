@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { SettingsStore } from './settings.store';
 
@@ -22,6 +23,7 @@ import { SettingsStore } from './settings.store';
     MatButtonModule,
     MatIconModule,
     MatProgressBarModule,
+    MatProgressSpinnerModule,
     MatSnackBarModule,
   ],
   templateUrl: './settings.component.html',
@@ -114,9 +116,9 @@ export class SettingsComponent {
         return;
       }
       
-      // Validate file size (5MB limit)
-      if (file.size > 5 * 1024 * 1024) {
-        this.snackBar.open('Image size must be less than 5MB', 'Close', {
+      // Validate file size (10MB limit - will be resized to 64x64)
+      if (file.size > 10 * 1024 * 1024) {
+        this.snackBar.open('Image size must be less than 10MB', 'Close', {
           duration: 3000,
           horizontalPosition: 'center',
           verticalPosition: 'top',
@@ -133,10 +135,60 @@ export class SettingsComponent {
     const reader = new FileReader();
     reader.onload = (e) => {
       const result = e.target?.result as string;
-      this.settingsStore.setPreviewAvatar(result);
-      this.cdr.markForCheck();
+      // Resize the image to 64x64 pixels before setting it
+      this.resizeImage(result, 64, 64).then((resizedBase64) => {
+        this.settingsStore.setPreviewAvatar(resizedBase64);
+        this.cdr.markForCheck();
+      }).catch((error) => {
+        console.error('Error resizing image:', error);
+        this.settingsStore.setProcessingImage(false);
+        this.snackBar.open('Error processing image', 'Close', {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+      });
     };
     reader.readAsDataURL(file);
+  }
+
+  private resizeImage(base64: string, width: number, height: number): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        if (!ctx) {
+          reject(new Error('Could not get canvas context'));
+          return;
+        }
+
+        // Set canvas dimensions
+        canvas.width = width;
+        canvas.height = height;
+
+        // Clear canvas with transparent background
+        ctx.clearRect(0, 0, width, height);
+
+        // Enable image smoothing for better quality
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Draw the resized image
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Convert to base64 using PNG to preserve transparency
+        const resizedBase64 = canvas.toDataURL('image/png');
+        resolve(resizedBase64);
+      };
+      
+      img.onerror = () => {
+        reject(new Error('Failed to load image'));
+      };
+      
+      img.src = base64;
+    });
   }
 
   removeAvatar() {
