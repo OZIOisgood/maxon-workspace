@@ -24,7 +24,7 @@ export const SettingsStore = signalStore(
       if (isAvatarRemoved()) {
         return null;
       }
-      return previewAvatar();
+      return previewAvatar() || currentAvatar();
     }),
     
     hasAvatarChanged: computed(() => {

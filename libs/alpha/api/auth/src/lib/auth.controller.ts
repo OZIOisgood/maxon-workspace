@@ -9,7 +9,7 @@ import {
   Request,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { LoginDto, RegisterDto, AuthResponseDto } from './dto/auth.dto';
+import { LoginDto, RegisterDto, AuthResponseDto, UpdateProfileDto } from './dto/auth.dto';
 import { Public } from './decorators/public.decorator';
 
 @Controller('auth')
@@ -37,7 +37,7 @@ export class AuthController {
   }
 
   @Put('profile')
-  async updateProfile(@Body() updateData: { name: string }, @Request() req) {
+  async updateProfile(@Body() updateData: UpdateProfileDto, @Request() req) {
     const userId = req.user.sub;
     return this.authService.updateUser(userId, updateData);
   }
