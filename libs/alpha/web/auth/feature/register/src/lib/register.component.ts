@@ -54,6 +54,16 @@ export class RegisterComponent implements OnDestroy {
       confirmPassword: ['', [Validators.required]],
     }, { validators: this.passwordMatchValidator });
 
+    // Watch for auth state changes and disable/enable form accordingly
+    effect(() => {
+      const isLoading = this.authStore.isLoading();
+      if (isLoading) {
+        this.registerForm.disable();
+      } else {
+        this.registerForm.enable();
+      }
+    });
+
     // Watch for auth errors and show them in snackbar
     effect(() => {
       const error = this.authStore.error();

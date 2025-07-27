@@ -58,6 +58,16 @@ export class SettingsComponent {
       name: [currentUser?.name || '', [Validators.required, Validators.minLength(2)]],
     });
 
+    // Watch for auth state changes and disable/enable form accordingly
+    effect(() => {
+      const isLoading = this.authStore.isLoading();
+      if (isLoading) {
+        this.settingsForm.disable();
+      } else {
+        this.settingsForm.enable();
+      }
+    });
+
     // Watch for successful profile update
     effect(() => {
       const isLoading = this.authStore.isLoading();

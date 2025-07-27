@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
 import { AuthStore } from '@alpha/web/auth/data-access';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'lib-alpha-web-auth-login',
@@ -48,7 +48,15 @@ export class LoginComponent implements OnDestroy {
       password: ['', [Validators.required, Validators.minLength(6)]],
     });
 
-    // Error handling is done in the template through authState.error() signal
+    // Watch for auth state changes and disable/enable form accordingly
+    effect(() => {
+      const isLoading = this.authStore.isLoading();
+      if (isLoading) {
+        this.loginForm.disable();
+      } else {
+        this.loginForm.enable();
+      }
+    });
   }
 
   ngOnDestroy() {
