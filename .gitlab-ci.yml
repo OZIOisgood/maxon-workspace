@@ -28,6 +28,11 @@ include:
 
 # ------------------------------------- COMMON VARIABLES ------------------------------------
 
+# Set default artifact expiration for all jobs
+default:
+  artifacts:
+    expire_in: 1 day
+
 variables:
   # Common variables
   VERSION: ${CI_COMMIT_TAG}
