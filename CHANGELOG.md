@@ -2,6 +2,14 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.16.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.2...0.16.3) (2025-07-28)
+
+
+### 🪲 Bug Fixes
+
+* [#5](https://gitlab.com/maxon-studios/maxon-workspace/issues/5) - correct variable name for ALPHA API image in variables.tf ([ae6fe33](https://gitlab.com/maxon-studios/maxon-workspace/commit/ae6fe33bf1a14c287fcb0df5b6c58c9344421938))
+* [#6](https://gitlab.com/maxon-studios/maxon-workspace/issues/6) - update default artifact expiration for all jobs in .gitlab-ci.yml ([8bdf04f](https://gitlab.com/maxon-studios/maxon-workspace/commit/8bdf04f7372ba8ee4303f62a34a07256f3d0118c))
+
 ## [0.16.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.1...0.16.2) (2025-07-28)
 
 
