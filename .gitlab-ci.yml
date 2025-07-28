@@ -49,18 +49,18 @@ variables:
   GCP_DOCKER_REGISTRY_PATH: '${GCP_DOCKER_REGISTRY}/${GCP_PROJECT_ID}'
 
   # Apps names
-  MAXON_APPS_ALPHA_API_NAME: 'alpha-api'
-  MAXON_APPS_ALPHA_APP_NAME: 'alpha-app'
+  MX_ALPHA_API_NAME: 'alpha-api'
+  MX_ALPHA_APP_NAME: 'alpha-app'
 
   # Apps database URLs
-  MAXON_APPS_ALPHA_DB_URL: ${MAXON_APPS_ALPHA_DB_URL}
+  MX_ALPHA_DB_URL: ${MX_ALPHA_DB_URL}
 
   # Apps prisma schema paths
-  MAXON_APPS_ALPHA_API_PRISMA_SCHEMA_PATH: 'apps/alpha/alpha-api/prisma/schema.prisma'
+  MX_ALPHA_API_PRISMA_SCHEMA_PATH: 'apps/alpha/alpha-api/prisma/schema.prisma'
 
   # Apps image paths
-  MAXON_APPS_ALPHA_API_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ALPHA_API_NAME}:${VERSION}'
-  MAXON_APPS_ALPHA_APP_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MAXON_APPS_ALPHA_APP_NAME}:${VERSION}'
+  MX_ALPHA_API_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_ALPHA_API_NAME}:${VERSION}'
+  MX_ALPHA_APP_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_ALPHA_APP_NAME}:${VERSION}'
 
 # ------------------------------------- COMMON JOBS ------------------------------------
 
@@ -94,7 +94,7 @@ build:
     - when: always
   script:
     # Generate prisma client
-    - pnpx prisma generate --schema=$MAXON_APPS_ALPHA_API_PRISMA_SCHEMA_PATH
+    - pnpx prisma generate --schema=$MX_ALPHA_API_PRISMA_SCHEMA_PATH
     # Build all projects
     - pnpm nx run-many --target=build --all
   cache:
@@ -195,14 +195,14 @@ semantic-release:
 alpha-api:build-container:
   extends: .build-container
   variables:
-    APP_NAME: ${MAXON_APPS_ALPHA_API_NAME}
-    APP_IMAGE_PATH: ${MAXON_APPS_ALPHA_API_IMAGE}
+    APP_NAME: ${MX_ALPHA_API_NAME}
+    APP_IMAGE_PATH: ${MX_ALPHA_API_IMAGE}
 
 alpha-app:build-container:
   extends: .build-container
   variables:
-    APP_NAME: ${MAXON_APPS_ALPHA_APP_NAME}
-    APP_IMAGE_PATH: ${MAXON_APPS_ALPHA_APP_IMAGE}
+    APP_NAME: ${MX_ALPHA_APP_NAME}
+    APP_IMAGE_PATH: ${MX_ALPHA_APP_IMAGE}
 
 # ------------------------------------ INFRA STAGE ------------------------------------
 
@@ -224,10 +224,10 @@ alpha-app:build-container:
     TF_VAR_backend_http_password: '${GL_ACCESS_TOKEN}'
 
     # Terraform app variables
-    TF_VAR_alpha_api_image: ${MAXON_APPS_ALPHA_API_IMAGE}
-    TF_VAR_alpha_api_auth_jwt_secret: ${MAXON_APPS_ALPHA_API_AUTH_JWT_SECRET}
-    TF_VAR_alpha_db_url: ${MAXON_APPS_ALPHA_DB_URL}
-    TF_VAR_alpha_app_image: ${MAXON_APPS_ALPHA_APP_IMAGE}
+    TF_VAR_alpha_api_image: ${MX_ALPHA_API_IMAGE}
+    TF_VAR_alpha_api_auth_jwt_secret: ${MX_ALPHA_API_AUTH_JWT_SECRET}
+    TF_VAR_alpha_db_url: ${MX_ALPHA_DB_URL}
+    TF_VAR_alpha_app_image: ${MX_ALPHA_APP_IMAGE}
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
@@ -261,8 +261,8 @@ alpha-db:migrate:
       when: never
     - when: always
   variables:
-    PRISMA_SCHEMA_PATH: ${MAXON_APPS_ALPHA_API_PRISMA_SCHEMA_PATH}
-    ALPHA_DB_URL: ${MAXON_APPS_ALPHA_DB_URL}
+    PRISMA_SCHEMA_PATH: ${MX_ALPHA_API_PRISMA_SCHEMA_PATH}
+    ALPHA_DB_URL: ${MX_ALPHA_DB_URL}
 
 apply:
   extends: .basic-infra-job
