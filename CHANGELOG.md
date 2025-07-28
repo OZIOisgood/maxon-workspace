@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.16.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.1...0.16.2) (2025-07-28)
+
+
+### 🧰 Refactors
+
+* [#5](https://gitlab.com/maxon-studios/maxon-workspace/issues/5) - update Dockerfile comments for clarity on file copying from workspace root ([b0433f0](https://gitlab.com/maxon-studios/maxon-workspace/commit/b0433f0897b86464ad012e70a99605b2dc3dd881))
+
 ## [0.16.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.0...0.16.1) (2025-07-28)
 
 
