@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.16.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.3...0.16.4) (2025-07-28)
+
+
+### 🧰 Refactors
+
+* [#5](https://gitlab.com/maxon-studios/maxon-workspace/issues/5) - update variable names for consistency in .gitlab-ci.yml ([2566f97](https://gitlab.com/maxon-studios/maxon-workspace/commit/2566f978c2c6101cae9c6b0d568dd83e975319d0))
+
 ## [0.16.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.2...0.16.3) (2025-07-28)
 
 
