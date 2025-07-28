@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.16.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.0...0.16.1) (2025-07-28)
+
+
+### 🧰 Refactors
+
+* [#5](https://gitlab.com/maxon-studios/maxon-workspace/issues/5) - reorganize imports in app.config.ts for better clarity ([3a5bcfd](https://gitlab.com/maxon-studios/maxon-workspace/commit/3a5bcfdf4f25d248ef5c1ac0227382036a7b0270))
+
 ## [0.16.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.15.0...0.16.0) (2025-07-28)
 
 
