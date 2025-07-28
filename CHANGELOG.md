@@ -2,6 +2,14 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.16.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.15.0...0.16.0) (2025-07-28)
+
+
+### 🦋 Features
+
+* [#4](https://gitlab.com/maxon-studios/maxon-workspace/issues/4) - remove unused Telegram app dependencies from package.json and pnpm-lock.yaml ([8069260](https://gitlab.com/maxon-studios/maxon-workspace/commit/8069260232cc38c4665bd8be2867dd3c5726b528))
+* **alpha:** [#5](https://gitlab.com/maxon-studios/maxon-workspace/issues/5) -initialize alpha-api and alpha-app with Docker, Prisma, and NestJS setup ([2eb85ab](https://gitlab.com/maxon-studios/maxon-workspace/commit/2eb85ab3361638e94c33ab6c2945e9b1cc90be23))
+
 ## [0.15.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.14.1...0.15.0) (2025-07-27)
 
 
