@@ -181,11 +181,9 @@ semantic-release:
     # Configure Docker to use gcloud as a credential helper
     - gcloud auth configure-docker --quiet
   script:
-    # Go to the app build path
+    # Build the docker image from workspace root
     # TODO : Should be generic for all app-dirs
-    - cd apps/alpha/${APP_NAME}
-    # Build the docker image
-    - docker build -t $APP_IMAGE_PATH -f Dockerfile ../..
+    - docker build -t $APP_IMAGE_PATH -f apps/alpha/${APP_NAME}/Dockerfile .
     # Push the docker image
     - docker push $APP_IMAGE_PATH
 

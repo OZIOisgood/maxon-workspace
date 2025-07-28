@@ -8,13 +8,13 @@ WORKDIR /app
 # Install pnpm globally
 RUN npm install -g pnpm
 
-# Copy package files
+# Copy package files from workspace root
 COPY package.json pnpm-lock.yaml ./
 
 # Install dependencies
 RUN pnpm install
 
-# Copy source
+# Copy source from workspace root
 COPY . .
 
 # Generate Prisma client
