@@ -85,7 +85,7 @@ variable "alpha_db_url" {
   type        = string
 }
 
-variable "alphaha_api_image" {
+variable "alpha_api_image" {
   description = "Docker image for the ALPHA API"
   type        = string
 }
