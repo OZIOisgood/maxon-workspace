@@ -1,11 +1,11 @@
 generator client {
   provider = "prisma-client-js"
-  output = "../../../node_modules/.prisma/client"
+  output = "../../../../node_modules/.prisma/client"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("ZAP_DB_URL")
+  url      = env("ALPHA_DB_URL")
 }
 
 model User {

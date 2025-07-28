@@ -1,7 +1,7 @@
 {
-  "name": "zap-api",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/zap-api/src",
+  "name": "alpha-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/alpha/alpha-api/src",
   "projectType": "application",
   "tags": [],
   "targets": {
@@ -22,15 +22,15 @@
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "zap-api:build",
+        "buildTarget": "alpha-api:build",
         "runBuildTargetDependencies": false
       },
       "configurations": {
         "development": {
-          "buildTarget": "zap-api:build:development"
+          "buildTarget": "alpha-api:build:development"
         },
         "production": {
-          "buildTarget": "zap-api:build:production"
+          "buildTarget": "alpha-api:build:production"
         }
       }
     }

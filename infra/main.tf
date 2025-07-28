@@ -1,53 +1,53 @@
 /* --------------------------------- GOOGLE CLOUD RUN --------------------------------- */
 
-resource "google_cloud_run_service" "zap-api" {
-  name     = var.zap_api_name
+resource "google_cloud_run_service" "alpha-api" {
+  name     = var.alpha_api_name
   location = var.region
 
   template {
     spec {
       containers {
-        image = var.zap_api_image
+        image = var.alpha_api_image
 
         env {
-          name = "ZAP_API_PORT"
-          value = tostring(var.zap_api_port)
+          name = "ALPHA_API_PORT"
+          value = tostring(var.alpha_api_port)
         }
 
         env {
-          name = "ZAP_DB_URL"
-          value = var.zap_db_url
+          name = "ALPHA_DB_URL"
+          value = var.alpha_db_url
         }
 
         env {
-          name = "ZAP_API_AUTH_JWT_SECRET"
-          value = var.zap_api_auth_jwt_secret
+          name = "ALPHA_API_AUTH_JWT_SECRET"
+          value = var.alpha_api_auth_jwt_secret
         }
 
         ports {
-          container_port = var.zap_api_port
+          container_port = var.alpha_api_port
         }
       }
     }
   }
 }
 
-resource "google_cloud_run_service" "zap-mini-app" {
-  name     = var.zap_mini_app_name
+resource "google_cloud_run_service" "alpha-app" {
+  name     = var.alpha_app_name
   location = var.region
 
   template {
     spec {
       containers {
-        image = var.zap_mini_app_image
+        image = var.alpha_app_image
 
         env {
-          name = "ZAP_MINI_APP_PORT"
-          value = tostring(var.zap_mini_app_port)
+          name = "ALPHA_APP_PORT"
+          value = tostring(var.alpha_app_port)
         }
 
         ports {
-          container_port = var.zap_mini_app_port
+          container_port = var.alpha_app_port
         }
       }
     }
@@ -56,29 +56,29 @@ resource "google_cloud_run_service" "zap-mini-app" {
 
 # /* --------------------------------- DOMAIN MAPPING --------------------------------- */
 
-resource "google_cloud_run_domain_mapping" "zap-api-domain" {
+resource "google_cloud_run_domain_mapping" "alpha-api-domain" {
   location = var.region
-  name     = var.zap_api_domain
+  name     = var.alpha_api_domain
 
   metadata {
     namespace = var.project_id
   }
 
   spec {
-    route_name = google_cloud_run_service.zap-api.name
+    route_name = google_cloud_run_service.alpha-api.name
   }
 }
 
-resource "google_cloud_run_domain_mapping" "zap-mini-app-domain" {
+resource "google_cloud_run_domain_mapping" "alpha-app-domain" {
   location = var.region
-  name     = var.zap_mini_app_domain
+  name     = var.alpha_app_domain
 
   metadata {
     namespace = var.project_id
   }
 
   spec {
-    route_name = google_cloud_run_service.zap-mini-app.name
+    route_name = google_cloud_run_service.alpha-app.name
   }
 }
 
@@ -93,18 +93,18 @@ data "google_iam_policy" "noauth" {
   }
 }
 
-resource "google_cloud_run_service_iam_policy" "zap-api-iam-policy" {
-  location    = google_cloud_run_service.zap-api.location
-  project     = google_cloud_run_service.zap-api.project
-  service     = google_cloud_run_service.zap-api.name
+resource "google_cloud_run_service_iam_policy" "alpha-api-iam-policy" {
+  location    = google_cloud_run_service.alpha-api.location
+  project     = google_cloud_run_service.alpha-api.project
+  service     = google_cloud_run_service.alpha-api.name
 
   policy_data = data.google_iam_policy.noauth.policy_data
 }
 
-resource "google_cloud_run_service_iam_policy" "zap-mini-app-iam-policy" {
-  location    = google_cloud_run_service.zap-mini-app.location
-  project     = google_cloud_run_service.zap-mini-app.project
-  service     = google_cloud_run_service.zap-mini-app.name
+resource "google_cloud_run_service_iam_policy" "alpha-app-iam-policy" {
+  location    = google_cloud_run_service.alpha-app.location
+  project     = google_cloud_run_service.alpha-app.project
+  service     = google_cloud_run_service.alpha-app.name
 
   policy_data = data.google_iam_policy.noauth.policy_data
 }

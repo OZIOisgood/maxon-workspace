@@ -60,62 +60,62 @@ variable "backend_http_retry_wait_min" {
   default     = 5
 }
 
-/* --------------------------------- ZAP API --------------------------------- */
+/* --------------------------------- ALPHA API --------------------------------- */
 
-variable "zap_api_name" {
-  description = "Name for the ZAP API"
+variable "alpha_api_name" {
+  description = "Name for the ALPHA API"
   type        = string
-  default     = "zap-api"
+  default     = "alpha-api"
 }
 
-variable "zap_api_domain" {
-  description = "Domain for the ZAP API"
+variable "alpha_api_domain" {
+  description = "Domain for the ALPHA API"
   type        = string
-  default     = "api.zap.m4xon.com"
+  default     = "api.alpha.m4xon.com"
 }
 
-variable "zap_api_port" {
-  description = "Port for the ZAP API"
+variable "alpha_api_port" {
+  description = "Port for the ALPHA API"
   type        = number
   default     = 8080
 }
 
-variable "zap_db_url" {
-  description = "Database url for the ZAP API"
+variable "alpha_db_url" {
+  description = "Database url for the ALPHA API"
   type        = string
 }
 
-variable "zap_api_image" {
-  description = "Docker image for the ZAP API"
+variable "alphaha_api_image" {
+  description = "Docker image for the ALPHA API"
   type        = string
 }
 
-variable "zap_api_auth_jwt_secret" {
-  description = "JWT token for the ZAP API"
+variable "alpha_api_auth_jwt_secret" {
+  description = "JWT token for the ALPHA API"
   type        = string
 }
 
-/* --------------------------------- ZAP MINI APP --------------------------------- */
+/* --------------------------------- ALPHA  APP --------------------------------- */
 
-variable "zap_mini_app_name" {
-  description = "Name for the ZAP MINI APP"
+variable "alpha_app_name" {
+  description = "Name for the ALPHA  APP"
   type        = string
-  default     = "zap-mini-app"
+  default     = "alpha-app"
 }
 
-variable "zap_mini_app_domain" {
-  description = "Domain for the ZAP MINI APP"
+variable "alpha_app_domain" {
+  description = "Domain for the ALPHA  APP"
   type        = string
-  default     = "mini-app.zap.m4xon.com"
+  default     = "app.alpha.m4xon.com"
 }
 
-variable "zap_mini_app_port" {
-  description = "Port for the ZAP MINI APP"
+variable "alpha_app_port" {
+  description = "Port for the ALPHA  APP"
   type        = number
   default     = 8080
 }
 
-variable "zap_mini_app_image" {
-  description = "Docker image for the ZAP MINI APP"
+variable "alpha_app_image" {
+  description = "Docker image for the ALPHA  APP"
   type        = string
 }

@@ -18,10 +18,10 @@ RUN pnpm install
 COPY . .
 
 # Generate Prisma client
-RUN pnpx prisma generate --schema=apps/zap-api/prisma/schema.prisma
+RUN pnpx prisma generate --schema=apps/alpha/alpha-api/prisma/schema.prisma
 
 # Build the application
-RUN pnpm nx build zap-mini-app
+RUN pnpm nx build alpha-app
 
 
 # --------- Production stage ---------
@@ -30,12 +30,12 @@ RUN pnpm nx build zap-mini-app
 FROM nginx:alpine
 
 # Copy built application from the build stage to nginx serve directory
-COPY --from=build /app/dist/apps/zap-mini-app/browser /usr/share/nginx/html
+COPY --from=build /app/dist/apps/alpha/alpha-app/browser /usr/share/nginx/html
 
 # Copy nginx configuration
-COPY apps/zap-mini-app/nginx.conf /etc/nginx/conf.d/default.conf
+COPY apps/alpha/alpha-app/nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE $ZAP_MINI_APP_PORT
+EXPOSE $ALPHA_APP_PORT
 
 # Start Nginx server (passed as command to entrypoint)
 CMD ["nginx", "-g", "daemon off;"]

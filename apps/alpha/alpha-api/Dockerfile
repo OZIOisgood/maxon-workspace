@@ -18,10 +18,10 @@ RUN pnpm install
 COPY . .
 
 # Generate Prisma client
-RUN pnpx prisma generate --schema=apps/zap-api/prisma/schema.prisma
+RUN pnpx prisma generate --schema=apps/alpha/alpha-api/prisma/schema.prisma
 
 # Build the application
-RUN pnpm nx build zap-api
+RUN pnpm nx build alpha-api
 
 # --------- Production stage ---------
 
@@ -43,13 +43,13 @@ RUN pnpm install --prod
 COPY --from=build /app/node_modules/.prisma/ /node_modules/.prisma/
 
 # Copy built application from the build stage
-COPY --from=build /app/dist/apps/zap-api ./dist
+COPY --from=build /app/dist/apps/alpha/alpha-api ./dist
 
 # Set environment variables
 ENV NODE_ENV production
 
 # Expose the API port
-EXPOSE $ZAP_API_PORT
+EXPOSE $ALPHA_API_PORT
 
 # Start the application
 CMD ["node", "dist/main.js"]
