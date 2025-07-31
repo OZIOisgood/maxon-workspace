@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.18.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.17.1...0.18.0) (2025-07-31)
+
+
+### 🦋 Features
+
+* [#7](https://gitlab.com/maxon-studios/maxon-workspace/issues/7) - update N8N database configuration variables for improved clarity and structure ([fbb8063](https://gitlab.com/maxon-studios/maxon-workspace/commit/fbb806339ad7c38be70ba797ddca7163180e0c46))
+
 ## [0.17.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.17.0...0.17.1) (2025-07-31)
 
 
