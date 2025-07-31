@@ -2,6 +2,15 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.17.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.4...0.17.0) (2025-07-31)
+
+
+### 🦋 Features
+
+* [#7](https://gitlab.com/maxon-studios/maxon-workspace/issues/7) - add application paths for N8N and Alpha services in .gitlab-ci.yml ([09cbe61](https://gitlab.com/maxon-studios/maxon-workspace/commit/09cbe61c7e54d146c69b69b196c7121df16e2ecf))
+* [#7](https://gitlab.com/maxon-studios/maxon-workspace/issues/7) - add N8N service configuration and deployment setup ([a057188](https://gitlab.com/maxon-studios/maxon-workspace/commit/a05718803db079b8835fb12924dd7e0a10f2a6bc))
+* add script to generate random key in package.json ([b02ae49](https://gitlab.com/maxon-studios/maxon-workspace/commit/b02ae49332ad1a4395aa24a71a96abbd76efc05b))
+
 ## [0.16.4](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.3...0.16.4) (2025-07-28)
 
 
