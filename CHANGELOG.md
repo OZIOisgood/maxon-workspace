@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.17.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.17.0...0.17.1) (2025-07-31)
+
+
+### 🪲 Bug Fixes
+
+* [#7](https://gitlab.com/maxon-studios/maxon-workspace/issues/7) - remove unnecessary N8N port environment variable and container port configuration; add startup timeout for migrations ([9a324f0](https://gitlab.com/maxon-studios/maxon-workspace/commit/9a324f0c0cefeed5f1871bf9b30b99324decf745))
+
 ## [0.17.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.16.4...0.17.0) (2025-07-31)
 
 
