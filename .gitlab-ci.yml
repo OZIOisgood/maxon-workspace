@@ -51,9 +51,15 @@ variables:
   # Apps names
   MX_ALPHA_API_NAME: 'alpha-api'
   MX_ALPHA_APP_NAME: 'alpha-app'
+  MX_N8N_NAME: 'n8n'
 
   # Apps database URLs
   MX_ALPHA_DB_URL: ${MX_ALPHA_DB_URL}
+  MX_N8N_DB_URL: ${MX_N8N_DB_URL}
+
+  # N8N settings
+  MX_N8N_ENCRYPTION_KEY: ${MX_N8N_ENCRYPTION_KEY}
+  # MX_N8N_WEBHOOK_URL: ${MX_N8N_WEBHOOK_URL}
 
   # Apps prisma schema paths
   MX_ALPHA_API_PRISMA_SCHEMA_PATH: 'apps/alpha/alpha-api/prisma/schema.prisma'
@@ -61,6 +67,7 @@ variables:
   # Apps image paths
   MX_ALPHA_API_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_ALPHA_API_NAME}:${VERSION}'
   MX_ALPHA_APP_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_ALPHA_APP_NAME}:${VERSION}'
+  MX_N8N_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_N8N_NAME}:${VERSION}'
 
 # ------------------------------------- COMMON JOBS ------------------------------------
 
@@ -188,7 +195,12 @@ semantic-release:
   script:
     # Build the docker image from workspace root
     # TODO : Should be generic for all app-dirs
-    - docker build -t $APP_IMAGE_PATH -f apps/alpha/${APP_NAME}/Dockerfile .
+    - |
+      if [ "$APP_NAME" = "n8n" ]; then
+        docker build -t $APP_IMAGE_PATH -f apps/${APP_NAME}/Dockerfile .
+      else
+        docker build -t $APP_IMAGE_PATH -f apps/alpha/${APP_NAME}/Dockerfile .
+      fi
     # Push the docker image
     - docker push $APP_IMAGE_PATH
 
@@ -203,6 +215,12 @@ alpha-app:build-container:
   variables:
     APP_NAME: ${MX_ALPHA_APP_NAME}
     APP_IMAGE_PATH: ${MX_ALPHA_APP_IMAGE}
+
+n8n:build-container:
+  extends: .build-container
+  variables:
+    APP_NAME: ${MX_N8N_NAME}
+    APP_IMAGE_PATH: ${MX_N8N_IMAGE}
 
 # ------------------------------------ INFRA STAGE ------------------------------------
 
@@ -228,6 +246,10 @@ alpha-app:build-container:
     TF_VAR_alpha_api_auth_jwt_secret: ${MX_ALPHA_API_AUTH_JWT_SECRET}
     TF_VAR_alpha_db_url: ${MX_ALPHA_DB_URL}
     TF_VAR_alpha_app_image: ${MX_ALPHA_APP_IMAGE}
+    TF_VAR_n8n_image: ${MX_N8N_IMAGE}
+    TF_VAR_n8n_db_url: ${MX_N8N_DB_URL}
+    TF_VAR_n8n_encryption_key: ${MX_N8N_ENCRYPTION_KEY}
+    # TF_VAR_n8n_webhook_url: ${MX_N8N_WEBHOOK_URL}
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]

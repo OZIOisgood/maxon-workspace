@@ -119,3 +119,44 @@ variable "alpha_app_image" {
   description = "Docker image for the ALPHA  APP"
   type        = string
 }
+
+/* --------------------------------- N8N --------------------------------- */
+
+variable "n8n_name" {
+  description = "Name for the N8N service"
+  type        = string
+  default     = "n8n"
+}
+
+variable "n8n_domain" {
+  description = "Domain for the N8N service"
+  type        = string
+  default     = "n8n.m4xon.com"
+}
+
+variable "n8n_port" {
+  description = "Port for the N8N service"
+  type        = number
+  default     = 5678
+}
+
+variable "n8n_image" {
+  description = "Docker image for the N8N service"
+  type        = string
+}
+
+variable "n8n_db_url" {
+  description = "Database URL for N8N"
+  type        = string
+}
+
+variable "n8n_encryption_key" {
+  description = "Encryption key for N8N"
+  type        = string
+}
+
+variable "n8n_webhook_url" {
+  description = "Webhook URL for N8N"
+  type        = string
+  default     = "https://n8n.m4xon.com"
+}

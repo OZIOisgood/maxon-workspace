@@ -54,6 +54,58 @@ resource "google_cloud_run_service" "alpha-app" {
   }
 }
 
+resource "google_cloud_run_service" "n8n" {
+  name     = var.n8n_name
+  location = var.region
+
+  template {
+    spec {
+      containers {
+        image = var.n8n_image
+
+        env {
+          name = "N8N_PORT"
+          value = tostring(var.n8n_port)
+        }
+
+        env {
+          name = "DB_TYPE"
+          value = "postgresdb"
+        }
+
+        env {
+          name = "DB_POSTGRESDB_DATABASE"
+          value = var.n8n_db_url
+        }
+
+        env {
+          name = "N8N_ENCRYPTION_KEY"
+          value = var.n8n_encryption_key
+        }
+
+        env {
+          name = "WEBHOOK_URL"
+          value = var.n8n_webhook_url
+        }
+
+        env {
+          name = "GENERIC_TIMEZONE"
+          value = "UTC"
+        }
+
+        env {
+          name = "N8N_METRICS"
+          value = "true"
+        }
+
+        ports {
+          container_port = var.n8n_port
+        }
+      }
+    }
+  }
+}
+
 # /* --------------------------------- DOMAIN MAPPING --------------------------------- */
 
 resource "google_cloud_run_domain_mapping" "alpha-api-domain" {
@@ -82,6 +134,19 @@ resource "google_cloud_run_domain_mapping" "alpha-app-domain" {
   }
 }
 
+resource "google_cloud_run_domain_mapping" "n8n-domain" {
+  location = var.region
+  name     = var.n8n_domain
+
+  metadata {
+    namespace = var.project_id
+  }
+
+  spec {
+    route_name = google_cloud_run_service.n8n.name
+  }
+}
+
 # /* --------------------------------------- IAM -------------------------------------- */
 
 data "google_iam_policy" "noauth" {
@@ -105,6 +170,14 @@ resource "google_cloud_run_service_iam_policy" "alpha-app-iam-policy" {
   location    = google_cloud_run_service.alpha-app.location
   project     = google_cloud_run_service.alpha-app.project
   service     = google_cloud_run_service.alpha-app.name
+
+  policy_data = data.google_iam_policy.noauth.policy_data
+}
+
+resource "google_cloud_run_service_iam_policy" "n8n-iam-policy" {
+  location    = google_cloud_run_service.n8n.location
+  project     = google_cloud_run_service.n8n.project
+  service     = google_cloud_run_service.n8n.name
 
   policy_data = data.google_iam_policy.noauth.policy_data
 }

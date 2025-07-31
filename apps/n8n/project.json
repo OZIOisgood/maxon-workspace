@@ -1,0 +1,23 @@
+{
+  "name": "n8n",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/n8n",
+  "projectType": "application",
+  "tags": ["app:n8n", "type:service"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo 'N8N build - using official Docker image'",
+        "cwd": "apps/n8n"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo 'N8N lint - using official Docker image'",
+        "cwd": "apps/n8n"
+      }
+    }
+  }
+}
