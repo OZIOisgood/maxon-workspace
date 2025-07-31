@@ -64,11 +64,6 @@ resource "google_cloud_run_service" "n8n" {
         image = var.n8n_image
 
         env {
-          name = "N8N_PORT"
-          value = tostring(var.n8n_port)
-        }
-
-        env {
           name = "DB_TYPE"
           value = "postgresdb"
         }
@@ -97,11 +92,10 @@ resource "google_cloud_run_service" "n8n" {
           name = "N8N_METRICS"
           value = "true"
         }
-
-        ports {
-          container_port = var.n8n_port
-        }
       }
+
+      # Add startup timeout for first-boot migrations
+      timeout_seconds = 300
     }
   }
 }
