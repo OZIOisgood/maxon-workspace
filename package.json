@@ -1,7 +1,9 @@
 {
   "name": "@maxon-workspace/source",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "generate:random-key": "node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\""
+  },
   "private": true,
   "dependencies": {
     "@angular-architects/ngrx-toolkit": "19.1.0",
