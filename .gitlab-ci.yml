@@ -60,7 +60,12 @@ variables:
 
   # Apps database URLs
   MX_ALPHA_DB_URL: ${MX_ALPHA_DB_URL}
-  MX_N8N_DB_URL: ${MX_N8N_DB_URL}
+
+  # N8N database settings
+  MX_N8N_DB_DATABASE: ${MX_N8N_DB_DATABASE}
+  MX_N8N_DB_HOST: ${MX_N8N_DB_HOST}
+  MX_N8N_DB_USER: ${MX_N8N_DB_USER}
+  MX_N8N_DB_PASSWORD: ${MX_N8N_DB_PASSWORD}
 
   # N8N settings
   MX_N8N_ENCRYPTION_KEY: ${MX_N8N_ENCRYPTION_KEY}
@@ -246,7 +251,10 @@ n8n:build-container:
     TF_VAR_alpha_db_url: ${MX_ALPHA_DB_URL}
     TF_VAR_alpha_app_image: ${MX_ALPHA_APP_IMAGE}
     TF_VAR_n8n_image: ${MX_N8N_IMAGE}
-    TF_VAR_n8n_db_url: ${MX_N8N_DB_URL}
+    TF_VAR_n8n_db_database: ${MX_N8N_DB_DATABASE}
+    TF_VAR_n8n_db_host: ${MX_N8N_DB_HOST}
+    TF_VAR_n8n_db_user: ${MX_N8N_DB_USER}
+    TF_VAR_n8n_db_password: ${MX_N8N_DB_PASSWORD}
     TF_VAR_n8n_encryption_key: ${MX_N8N_ENCRYPTION_KEY}
   before_script:
     # Includes common scripts

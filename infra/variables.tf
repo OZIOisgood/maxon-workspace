@@ -145,9 +145,37 @@ variable "n8n_image" {
   type        = string
 }
 
-variable "n8n_db_url" {
-  description = "Database URL for N8N"
+variable "n8n_db_database" {
+  description = "Database name for N8N"
   type        = string
+}
+
+variable "n8n_db_host" {
+  description = "Database host for N8N"
+  type        = string
+}
+
+variable "n8n_db_port" {
+  description = "Database port for N8N"
+  type        = number
+  default     = 5432
+}
+
+variable "n8n_db_user" {
+  description = "Database user for N8N"
+  type        = string
+}
+
+variable "n8n_db_schema" {
+  description = "Database schema for N8N"
+  type        = string
+  default     = "public"
+}
+
+variable "n8n_db_password" {
+  description = "Database password for N8N"
+  type        = string
+  sensitive   = true
 }
 
 variable "n8n_encryption_key" {

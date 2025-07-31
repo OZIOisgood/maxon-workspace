@@ -70,7 +70,32 @@ resource "google_cloud_run_service" "n8n" {
 
         env {
           name = "DB_POSTGRESDB_DATABASE"
-          value = var.n8n_db_url
+          value = var.n8n_db_database
+        }
+
+        env {
+          name = "DB_POSTGRESDB_HOST"
+          value = var.n8n_db_host
+        }
+
+        env {
+          name = "DB_POSTGRESDB_PORT"
+          value = tostring(var.n8n_db_port)
+        }
+
+        env {
+          name = "DB_POSTGRESDB_USER"
+          value = var.n8n_db_user
+        }
+
+        env {
+          name = "DB_POSTGRESDB_SCHEMA"
+          value = var.n8n_db_schema
+        }
+
+        env {
+          name = "DB_POSTGRESDB_PASSWORD"
+          value = var.n8n_db_password
         }
 
         env {
