@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.19.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.1...0.19.2) (2025-08-13)
+
+
+### 🪲 Bug Fixes
+
+* remove startup probe from N8N service configuration ([0dbe0a8](https://gitlab.com/maxon-studios/maxon-workspace/commit/0dbe0a88e75bd7fbcbf74b651290b0d115368e93))
+
 ## [0.19.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.0...0.19.1) (2025-08-13)
 
 
