@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.19.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.0...0.19.1) (2025-08-13)
+
+
+### 🪲 Bug Fixes
+
+* adjust N8N service configuration by reordering startup probe and adding timeout for migrations ([c8880c8](https://gitlab.com/maxon-studios/maxon-workspace/commit/c8880c83cfebbed69d9c54d9928f4de8a97a519d))
+
 ## [0.19.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.18.0...0.19.0) (2025-08-13)
 
 
