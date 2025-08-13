@@ -137,7 +137,7 @@ variable "n8n_domain" {
 variable "n8n_port" {
   description = "Port for the N8N service"
   type        = number
-  default     = 5678
+  default     = 8080
 }
 
 variable "n8n_image" {

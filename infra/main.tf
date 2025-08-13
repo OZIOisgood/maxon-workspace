@@ -64,6 +64,16 @@ resource "google_cloud_run_service" "n8n" {
         image = var.n8n_image
 
         env {
+          name = "N8N_PORT"
+          value = tostring(var.n8n_port)
+        }
+        
+        env {
+          name = "N8N_LISTEN_ADDRESS"
+          value = "0.0.0.0"
+        }
+
+        env {
           name = "DB_TYPE"
           value = "postgresdb"
         }
@@ -98,6 +108,12 @@ resource "google_cloud_run_service" "n8n" {
           value = var.n8n_db_password
         }
 
+        # Neon requires TLS (sslmode=require). Enable SSL in n8n:
+        env {
+          name = "DB_POSTGRESDB_SSL_ENABLED"
+          value = "true"
+        }
+
         env {
           name = "N8N_ENCRYPTION_KEY"
           value = var.n8n_encryption_key
@@ -117,10 +133,24 @@ resource "google_cloud_run_service" "n8n" {
           name = "N8N_METRICS"
           value = "true"
         }
+
+        # Align declared container port (not strictly required by Cloud Run, but clearer)
+        ports {
+          container_port = var.n8n_port
+        }
       }
 
       # Add startup timeout for first-boot migrations
       timeout_seconds = 300
+      # You can also add a lenient startup probe if needed:
+      containers {
+        startup_probe {
+          tcp_socket { port = 8080 }
+          period_seconds    = 10
+          timeout_seconds   = 30
+          failure_threshold = 18  # ~3 minutes
+        }
+      }
     }
   }
 }
