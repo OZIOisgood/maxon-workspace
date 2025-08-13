@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.19.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.18.0...0.19.0) (2025-08-13)
+
+
+### 🦋 Features
+
+* update N8N service configuration with environment variables and adjust default port ([948dc38](https://gitlab.com/maxon-studios/maxon-workspace/commit/948dc3886bdd76d1924863bc22f1d1c886d1ff41))
+
 ## [0.18.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.17.1...0.18.0) (2025-07-31)
 
 
