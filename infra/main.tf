@@ -138,12 +138,7 @@ resource "google_cloud_run_service" "n8n" {
         ports {
           container_port = var.n8n_port
         }
-      }
-
-      # Add startup timeout for first-boot migrations
-      timeout_seconds = 300
-      # You can also add a lenient startup probe if needed:
-      containers {
+        
         startup_probe {
           tcp_socket { port = 8080 }
           period_seconds    = 10
@@ -151,6 +146,9 @@ resource "google_cloud_run_service" "n8n" {
           failure_threshold = 18  # ~3 minutes
         }
       }
+
+      # Add startup timeout for first-boot migrations
+      timeout_seconds = 300
     }
   }
 }
