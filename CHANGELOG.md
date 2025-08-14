@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.22.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.22.0...0.22.1) (2025-08-14)
+
+
+### 🧰 Refactors
+
+* remove assets configuration from webpack files for alpha and beta APIs ([8937e7c](https://gitlab.com/maxon-studios/maxon-workspace/commit/8937e7c07cebc3566e4fca2846c9eba95a0d856e))
+
 ## [0.22.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.21.0...0.22.0) (2025-08-14)
 
 
