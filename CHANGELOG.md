@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.22.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.21.0...0.22.0) (2025-08-14)
+
+
+### 🦋 Features
+
+* add beta API prisma schema path and update build dependencies for alpha and beta apps ([75f8650](https://gitlab.com/maxon-studios/maxon-workspace/commit/75f8650857974ec6983e283fe5018f9d59a55624))
+
 ## [0.21.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.20.0...0.21.0) (2025-08-14)
 
 
