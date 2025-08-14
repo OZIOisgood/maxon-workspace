@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.19.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.2...0.19.3) (2025-08-14)
+
+
+### 🧰 Refactors
+
+* remove N8N service configuration and related files ([884b6c6](https://gitlab.com/maxon-studios/maxon-workspace/commit/884b6c6d66c2e0722800260b1a9db99e147f74f8))
+
 ## [0.19.2](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.1...0.19.2) (2025-08-13)
 
 
