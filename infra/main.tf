@@ -54,6 +54,60 @@ resource "google_cloud_run_service" "alpha-app" {
   }
 }
 
+resource "google_cloud_run_service" "beta-api" {
+  name     = var.beta_api_name
+  location = var.region
+
+  template {
+    spec {
+      containers {
+        image = var.beta_api_image
+
+        env {
+          name = "BETA_API_PORT"
+          value = tostring(var.beta_api_port)
+        }
+
+        env {
+          name = "BETA_DB_URL"
+          value = var.beta_db_url
+        }
+
+        env {
+          name = "BETA_API_AUTH_JWT_SECRET"
+          value = var.beta_api_auth_jwt_secret
+        }
+
+        ports {
+          container_port = var.beta_api_port
+        }
+      }
+    }
+  }
+}
+
+resource "google_cloud_run_service" "beta-app" {
+  name     = var.beta_app_name
+  location = var.region
+
+  template {
+    spec {
+      containers {
+        image = var.beta_app_image
+
+        env {
+          name = "BETA_APP_PORT"
+          value = tostring(var.beta_app_port)
+        }
+
+        ports {
+          container_port = var.beta_app_port
+        }
+      }
+    }
+  }
+}
+
 # resource "google_cloud_run_service" "n8n" {
 #   name     = var.n8n_name
 #   location = var.region
@@ -174,6 +228,32 @@ resource "google_cloud_run_domain_mapping" "alpha-app-domain" {
   }
 }
 
+resource "google_cloud_run_domain_mapping" "beta-api-domain" {
+  location = var.region
+  name     = var.beta_api_domain
+
+  metadata {
+    namespace = var.project_id
+  }
+
+  spec {
+    route_name = google_cloud_run_service.beta-api.name
+  }
+}
+
+resource "google_cloud_run_domain_mapping" "beta-app-domain" {
+  location = var.region
+  name     = var.beta_app_domain
+
+  metadata {
+    namespace = var.project_id
+  }
+
+  spec {
+    route_name = google_cloud_run_service.beta-app.name
+  }
+}
+
 # resource "google_cloud_run_domain_mapping" "n8n-domain" {
 #   location = var.region
 #   name     = var.n8n_domain
@@ -210,6 +290,22 @@ resource "google_cloud_run_service_iam_policy" "alpha-app-iam-policy" {
   location    = google_cloud_run_service.alpha-app.location
   project     = google_cloud_run_service.alpha-app.project
   service     = google_cloud_run_service.alpha-app.name
+
+  policy_data = data.google_iam_policy.noauth.policy_data
+}
+
+resource "google_cloud_run_service_iam_policy" "beta-api-iam-policy" {
+  location    = google_cloud_run_service.beta-api.location
+  project     = google_cloud_run_service.beta-api.project
+  service     = google_cloud_run_service.beta-api.name
+
+  policy_data = data.google_iam_policy.noauth.policy_data
+}
+
+resource "google_cloud_run_service_iam_policy" "beta-app-iam-policy" {
+  location    = google_cloud_run_service.beta-app.location
+  project     = google_cloud_run_service.beta-app.project
+  service     = google_cloud_run_service.beta-app.name
 
   policy_data = data.google_iam_policy.noauth.policy_data
 }

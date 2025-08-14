@@ -120,6 +120,66 @@ variable "alpha_app_image" {
   type        = string
 }
 
+/* --------------------------------- BETA API --------------------------------- */
+
+variable "beta_api_name" {
+  description = "Name for the BETA API"
+  type        = string
+  default     = "beta-api"
+}
+
+variable "beta_api_domain" {
+  description = "Domain for the BETA API"
+  type        = string
+  default     = "api.beta.m4xon.com"
+}
+
+variable "beta_api_port" {
+  description = "Port for the BETA API"
+  type        = number
+  default     = 8080
+}
+
+variable "beta_db_url" {
+  description = "Database url for the BETA API"
+  type        = string
+}
+
+variable "beta_api_image" {
+  description = "Docker image for the BETA API"
+  type        = string
+}
+
+variable "beta_api_auth_jwt_secret" {
+  description = "JWT token for the BETA API"
+  type        = string
+}
+
+/* --------------------------------- BETA  APP --------------------------------- */
+
+variable "beta_app_name" {
+  description = "Name for the BETA  APP"
+  type        = string
+  default     = "beta-app"
+}
+
+variable "beta_app_domain" {
+  description = "Domain for the BETA  APP"
+  type        = string
+  default     = "app.beta.m4xon.com"
+}
+
+variable "beta_app_port" {
+  description = "Port for the BETA  APP"
+  type        = number
+  default     = 8080
+}
+
+variable "beta_app_image" {
+  description = "Docker image for the BETA  APP"
+  type        = string
+}
+
 /* --------------------------------- N8N --------------------------------- */
 
 # variable "n8n_name" {

@@ -51,15 +51,20 @@ variables:
   # Apps names
   MX_ALPHA_API_NAME: 'alpha-api'
   MX_ALPHA_APP_NAME: 'alpha-app'
+  MX_BETA_API_NAME: 'beta-api'
+  MX_BETA_APP_NAME: 'beta-app'
   # MX_N8N_NAME: 'n8n'
 
   # Apps paths
   MX_ALPHA_API_PATH: 'apps/alpha/${MX_ALPHA_API_NAME}'
   MX_ALPHA_APP_PATH: 'apps/alpha/${MX_ALPHA_APP_NAME}'
+  MX_BETA_API_PATH: 'apps/beta/${MX_BETA_API_NAME}'
+  MX_BETA_APP_PATH: 'apps/beta/${MX_BETA_APP_NAME}'
   MX_N8N_PATH: 'apps/${MX_N8N_NAME}'
 
   # Apps database URLs
   MX_ALPHA_DB_URL: ${MX_ALPHA_DB_URL}
+  MX_BETA_DB_URL: ${MX_BETA_DB_URL}
 
   # N8N database settings
   MX_N8N_DB_DATABASE: ${MX_N8N_DB_DATABASE}
@@ -76,6 +81,8 @@ variables:
   # Apps image paths
   MX_ALPHA_API_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_ALPHA_API_NAME}:${VERSION}'
   MX_ALPHA_APP_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_ALPHA_APP_NAME}:${VERSION}'
+  MX_BETA_API_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_BETA_API_NAME}:${VERSION}'
+  MX_BETA_APP_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_BETA_APP_NAME}:${VERSION}'
   MX_N8N_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_N8N_NAME}:${VERSION}'
 
 # ------------------------------------- COMMON JOBS ------------------------------------
@@ -100,6 +107,7 @@ variables:
 
 # ------------------------------------- BUILD STAGE ------------------------------------
 
+# TODO: Make this job generic and split it to apps
 build:
   stage: build
   extends: .basic-node-job
@@ -111,6 +119,7 @@ build:
   script:
     # Generate prisma client
     - pnpx prisma generate --schema=$MX_ALPHA_API_PRISMA_SCHEMA_PATH
+    - pnpx prisma generate --schema=$MX_BETA_API_PRISMA_SCHEMA_PATH
     # Build all projects
     - pnpm nx run-many --target=build --all
   cache:
@@ -220,6 +229,18 @@ alpha-app:build-container:
     APP_PATH: ${MX_ALPHA_APP_PATH}
     APP_IMAGE_PATH: ${MX_ALPHA_APP_IMAGE}
 
+beta-api:build-container:
+  extends: .build-container
+  variables:
+    APP_PATH: ${MX_BETA_API_PATH}
+    APP_IMAGE_PATH: ${MX_BETA_API_IMAGE}
+
+beta-app:build-container:
+  extends: .build-container
+  variables:
+    APP_PATH: ${MX_BETA_APP_PATH}
+    APP_IMAGE_PATH: ${MX_BETA_APP_IMAGE}
+
 # n8n:build-container:
 #   extends: .build-container
 #   variables:
@@ -250,6 +271,10 @@ alpha-app:build-container:
     TF_VAR_alpha_api_auth_jwt_secret: ${MX_ALPHA_API_AUTH_JWT_SECRET}
     TF_VAR_alpha_db_url: ${MX_ALPHA_DB_URL}
     TF_VAR_alpha_app_image: ${MX_ALPHA_APP_IMAGE}
+    TF_VAR_beta_api_image: ${MX_BETA_API_IMAGE}
+    TF_VAR_beta_api_auth_jwt_secret: ${MX_BETA_API_AUTH_JWT_SECRET}
+    TF_VAR_beta_db_url: ${MX_BETA_DB_URL}
+    TF_VAR_beta_app_image: ${MX_BETA_APP_IMAGE}
     # TF_VAR_n8n_image: ${MX_N8N_IMAGE}
     # TF_VAR_n8n_db_database: ${MX_N8N_DB_DATABASE}
     # TF_VAR_n8n_db_host: ${MX_N8N_DB_HOST}
@@ -292,9 +317,21 @@ alpha-db:migrate:
     PRISMA_SCHEMA_PATH: ${MX_ALPHA_API_PRISMA_SCHEMA_PATH}
     ALPHA_DB_URL: ${MX_ALPHA_DB_URL}
 
+beta-db:migrate:
+  stage: infra-prod
+  extends: .basic-prisma-migration-job
+  needs: [plan]
+  rules:
+    - if: $CI_COMMIT_TAG == null
+      when: never
+    - when: always
+  variables:
+    PRISMA_SCHEMA_PATH: ${MX_BETA_API_PRISMA_SCHEMA_PATH}
+    BETA_DB_URL: ${MX_BETA_DB_URL}
+
 apply:
   extends: .basic-infra-job
-  needs: [alpha-db:migrate]
+  needs: [alpha-db:migrate, beta-db:migrate, plan]
   # rules:
   #   - if: $CI_COMMIT_TAG == null
   #     when: never
