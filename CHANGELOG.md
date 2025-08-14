@@ -2,6 +2,14 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.21.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.20.0...0.21.0) (2025-08-14)
+
+
+### 🦋 Features
+
+* add beta API and app configurations, including Cloud Run services and domain mappings ([1381e68](https://gitlab.com/maxon-studios/maxon-workspace/commit/1381e68d643689dbc6123f1ca5770e19178dd6e5))
+* add beta-api application with Dockerfile, configuration files, and initial setup ([a3b59ee](https://gitlab.com/maxon-studios/maxon-workspace/commit/a3b59ee5f37f974959ccade177dc965909b6b89f))
+
 ## [0.20.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.3...0.20.0) (2025-08-14)
 
 
