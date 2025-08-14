@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.20.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.3...0.20.0) (2025-08-14)
+
+
+### 🦋 Features
+
+* initialize beta-app with environment configurations and basic structure ([e80a534](https://gitlab.com/maxon-studios/maxon-workspace/commit/e80a534da729d80ce0d24e076fc23ec9ba22117c))
+
 ## [0.19.3](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.19.2...0.19.3) (2025-08-14)
 
 
