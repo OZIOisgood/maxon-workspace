@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.23.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.22.1...0.23.0) (2025-08-14)
+
+
+### 🦋 Features
+
+* implement OnModuleDestroy lifecycle hook in PrismaService for proper disconnection ([5ce26c6](https://gitlab.com/maxon-studios/maxon-workspace/commit/5ce26c609d821fd80987e59f497d10a83bdc6ca3))
+
 ## [0.22.1](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.22.0...0.22.1) (2025-08-14)
 
 
