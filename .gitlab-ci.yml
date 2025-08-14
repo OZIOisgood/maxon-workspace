@@ -77,6 +77,7 @@ variables:
 
   # Apps prisma schema paths
   MX_ALPHA_API_PRISMA_SCHEMA_PATH: '${MX_ALPHA_API_PATH}/prisma/schema.prisma'
+  MX_BETA_API_PRISMA_SCHEMA_PATH: '${MX_BETA_API_PATH}/prisma/schema.prisma'
 
   # Apps image paths
   MX_ALPHA_API_IMAGE: '${GCP_DOCKER_REGISTRY_PATH}/${MX_ALPHA_API_NAME}:${VERSION}'
@@ -219,24 +220,32 @@ semantic-release:
 
 alpha-api:build-container:
   extends: .build-container
+  needs:
+    - build
   variables:
     APP_PATH: ${MX_ALPHA_API_PATH}
     APP_IMAGE_PATH: ${MX_ALPHA_API_IMAGE}
 
 alpha-app:build-container:
   extends: .build-container
+  needs:
+    - build
   variables:
     APP_PATH: ${MX_ALPHA_APP_PATH}
     APP_IMAGE_PATH: ${MX_ALPHA_APP_IMAGE}
 
 beta-api:build-container:
   extends: .build-container
+  needs:
+    - build
   variables:
     APP_PATH: ${MX_BETA_API_PATH}
     APP_IMAGE_PATH: ${MX_BETA_API_IMAGE}
 
 beta-app:build-container:
   extends: .build-container
+  needs:
+    - build
   variables:
     APP_PATH: ${MX_BETA_APP_PATH}
     APP_IMAGE_PATH: ${MX_BETA_APP_IMAGE}
