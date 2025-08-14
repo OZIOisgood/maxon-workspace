@@ -51,7 +51,7 @@ variables:
   # Apps names
   MX_ALPHA_API_NAME: 'alpha-api'
   MX_ALPHA_APP_NAME: 'alpha-app'
-  MX_N8N_NAME: 'n8n'
+  # MX_N8N_NAME: 'n8n'
 
   # Apps paths
   MX_ALPHA_API_PATH: 'apps/alpha/${MX_ALPHA_API_NAME}'
@@ -220,11 +220,11 @@ alpha-app:build-container:
     APP_PATH: ${MX_ALPHA_APP_PATH}
     APP_IMAGE_PATH: ${MX_ALPHA_APP_IMAGE}
 
-n8n:build-container:
-  extends: .build-container
-  variables:
-    APP_PATH: ${MX_N8N_PATH}
-    APP_IMAGE_PATH: ${MX_N8N_IMAGE}
+# n8n:build-container:
+#   extends: .build-container
+#   variables:
+#     APP_PATH: ${MX_N8N_PATH}
+#     APP_IMAGE_PATH: ${MX_N8N_IMAGE}
 
 # ------------------------------------ INFRA STAGE ------------------------------------
 
@@ -250,12 +250,12 @@ n8n:build-container:
     TF_VAR_alpha_api_auth_jwt_secret: ${MX_ALPHA_API_AUTH_JWT_SECRET}
     TF_VAR_alpha_db_url: ${MX_ALPHA_DB_URL}
     TF_VAR_alpha_app_image: ${MX_ALPHA_APP_IMAGE}
-    TF_VAR_n8n_image: ${MX_N8N_IMAGE}
-    TF_VAR_n8n_db_database: ${MX_N8N_DB_DATABASE}
-    TF_VAR_n8n_db_host: ${MX_N8N_DB_HOST}
-    TF_VAR_n8n_db_user: ${MX_N8N_DB_USER}
-    TF_VAR_n8n_db_password: ${MX_N8N_DB_PASSWORD}
-    TF_VAR_n8n_encryption_key: ${MX_N8N_ENCRYPTION_KEY}
+    # TF_VAR_n8n_image: ${MX_N8N_IMAGE}
+    # TF_VAR_n8n_db_database: ${MX_N8N_DB_DATABASE}
+    # TF_VAR_n8n_db_host: ${MX_N8N_DB_HOST}
+    # TF_VAR_n8n_db_user: ${MX_N8N_DB_USER}
+    # TF_VAR_n8n_db_password: ${MX_N8N_DB_PASSWORD}
+    # TF_VAR_n8n_encryption_key: ${MX_N8N_ENCRYPTION_KEY}
   before_script:
     # Includes common scripts
     - !reference [.common-scripts]
