@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [0.24.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.23.0...0.24.0) (2025-08-18)
+
+
+### 🦋 Features
+
+* refactor database service structure and update Prisma client paths for alpha API ([0f92504](https://gitlab.com/maxon-studios/maxon-workspace/commit/0f92504d087f669642c1d968c153c0791d372ac6))
+
 ## [0.23.0](https://gitlab.com/maxon-studios/maxon-workspace/compare/0.22.1...0.23.0) (2025-08-14)
 
 
