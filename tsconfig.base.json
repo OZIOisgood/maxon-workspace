@@ -18,7 +18,7 @@
     "paths": {
       "@alpha/api/auth": ["libs/alpha/api/auth/src/index.ts"],
       "@alpha/api/posts": ["libs/alpha/api/posts/src/index.ts"],
-      "@alpha/shared/database": ["libs/alpha/shared/database/src/index.ts"],
+      "@alpha/api/database": ["libs/alpha/api/database/src/index.ts"],
       "@alpha/web/auth/data-access": [
         "libs/alpha/web/auth/data-access/src/index.ts"
       ],
@@ -65,7 +65,7 @@
       ],
       "@alpha/web/shell/ui/progress-bar": [
         "libs/alpha/web/shell/ui/progress-bar/src/index.ts"
-      ]
+      ],
     }
   },
   "exclude": ["node_modules", "tmp"]

@@ -1,4 +1,4 @@
-import { PrismaService } from '@alpha/shared/database';
+import { AlphaPrismaService } from '@alpha/api/database';
 import { Injectable } from '@nestjs/common';
 import { CreatePostDto } from './dto/create-post.dto';
 import { PostResponseDto } from './dto/post-response.dto';
@@ -6,7 +6,7 @@ import { UpdateReactionDto } from './dto/update-reaction.dto';
 
 @Injectable()
 export class PostsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: AlphaPrismaService) {}
 
   async findAll(userId?: string): Promise<PostResponseDto[]> {
     const posts = await this.prisma.post.findMany({

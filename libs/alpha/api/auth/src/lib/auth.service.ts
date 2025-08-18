@@ -1,4 +1,4 @@
-import { PrismaService } from '@alpha/shared/database';
+import { AlphaPrismaService } from '@alpha/api/database';
 import {
     ConflictException,
     Injectable,
@@ -11,7 +11,7 @@ import { AuthResponseDto, LoginDto, RegisterDto, UpdateProfileDto } from './dto/
 @Injectable()
 export class AuthService {
   constructor(
-    private prisma: PrismaService,
+    private prisma: AlphaPrismaService,
     private jwtService: JwtService,
   ) {}
 
